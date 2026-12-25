@@ -1,0 +1,15 @@
+{
+  "name": "4xlabs-ha-monochrome-cards",
+  "version": "0.1.0",
+  "description": "Custom Lovelace cards for the 4Xlabs Monochrome Cyberpunk visual identity (thermal manifest, mil-spec ordnance, swiss hex matrix, e-ink alert frame, and chamfered chassis wrapper).",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/core.test.mjs && node tests/validate.mjs",
+    "preview": "node scripts/build-preview.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
