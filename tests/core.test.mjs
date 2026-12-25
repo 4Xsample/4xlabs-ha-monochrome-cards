@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getAvailableLanguages, resolveLanguage, t } from "../src/core/i18n.js";
+import { extractReleaseNotes } from "../scripts/extract-release-notes.mjs";
 import {
   buildDataMatrixBits,
   buildLiveTelemetryBytes,
@@ -250,4 +251,13 @@ test("all locale JSON files maintain strict key parity and non-empty values", ()
       assert.ok(v.trim().length > 0, `Empty translation in ${file}: ${k}`);
     }
   }
+});
+
+test("extractReleaseNotes parses CHANGELOG.md sections cleanly", () => {
+  const changelogPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../CHANGELOG.md");
+  const changelog = fs.readFileSync(changelogPath, "utf8");
+  const notes = extractReleaseNotes(changelog, "v0.2.0");
+  assert.ok(notes.includes("### Afegit"), "Expected ### Afegit in v0.2.0 release notes");
+  assert.ok(!notes.includes("## [v0.1.3]"), "Should stop before previous version heading");
+  assert.equal(extractReleaseNotes(changelog, "v9.9.9"), "");
 });

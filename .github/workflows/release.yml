@@ -20,7 +20,20 @@ jobs:
         run: |
           npm run build
           npm test
+      - name: Extract release notes from CHANGELOG.md
+        id: notes
+        run: |
+          if node scripts/extract-release-notes.mjs "${GITHUB_REF_NAME}" > /tmp/release-notes.md; then
+            echo "has_notes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_notes=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "${GITHUB_REF_NAME}" dist/4xlabs-monochrome-cards.js --title "${GITHUB_REF_NAME}" --generate-notes
+        run: |
+          if [ "${{ steps.notes.outputs.has_notes }}" = "true" ]; then
+            gh release create "${GITHUB_REF_NAME}" dist/4xlabs-monochrome-cards.js --title "${GITHUB_REF_NAME}" --notes-file /tmp/release-notes.md
+          else
+            gh release create "${GITHUB_REF_NAME}" dist/4xlabs-monochrome-cards.js --title "${GITHUB_REF_NAME}" --generate-notes
+          fi

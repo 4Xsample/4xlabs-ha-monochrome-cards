@@ -33,14 +33,16 @@ Per instal·lar a Home Assistant via HACS (Plugin) o manualment amb `/local/4xla
 2. [Guia de traduccions i creació d’idiomes](docs/guides/translations.md) — plantilla JSON, descripció de tots els camps i consells per afegir idiomes nous.
 3. [Referència de targetes i opcions](docs/reference/cards-reference.md) — paràmetres, arquetips, tokens `--mc-*` i exemples YAML de `mc-panel-card` i `mc-frame-card`.
 4. [Decisions de disseny](docs/decision-log.md) — separació respecte al tema, Web Components sense dependències i estratègia d’idiomes, xamflans i editors.
-5. [Fonts i referències](docs/SOURCES.md) — identitat visual 4Xlabs, API de Lovelace Custom Cards i HACS.
-6. [Context de treball](docs/PROJECT_CONTEXT.md) — estat actual i següents passos.
+5. [Registre de canvis](CHANGELOG.md) — històric de versions i notes de llançament usades per GitHub Releases i HACS.
+6. [Fonts i referències](docs/SOURCES.md) — identitat visual 4Xlabs, API de Lovelace Custom Cards i HACS.
+7. [Context de treball](docs/PROJECT_CONTEXT.md) — estat actual i següents passos.
 
 ## Estructura del repositori
 
 ```text
 .
 ├── AGENTS.md
+├── CHANGELOG.md
 ├── LICENSE
 ├── README.md
 ├── hacs.json
@@ -49,7 +51,8 @@ Per instal·lar a Home Assistant via HACS (Plugin) o manualment amb `/local/4xla
 │   └── 4xlabs-monochrome-cards.js
 ├── scripts/
 │   ├── build.mjs
-│   └── build-preview.mjs
+│   ├── build-preview.mjs
+│   └── extract-release-notes.mjs
 ├── src/
 │   ├── core/            # Telemetria, i18n, codificació hex, SVG i accions HA
 │   ├── locales/         # Fitxers d’idioma (ca.json, en.json)
