@@ -4,6 +4,7 @@ import {
   buildDataMatrixBits,
   buildLiveTelemetryBytes,
   escapeHtml,
+  getRotatingHexWindow,
   resolveFlags,
   resolveMetric,
   resolveStatus,
@@ -11,11 +12,14 @@ import {
   xorChecksum,
 } from "../src/core/telemetry.js";
 import {
+  CODE128_PATTERNS,
+  encodeCode128B,
   generateBarcodeSvg,
   generateDataMatrixSvg,
   generateSignatureSvg,
   generateThermalTicksHtml,
   getChamferPolygons,
+  selectBarcodePayload,
 } from "../src/core/graphics.js";
 
 test("toHexByte clamps and formats uppercase 2-digit hex", () => {
@@ -124,7 +128,7 @@ test("graphics generators produce clean monochrome SVG/CSS without hardcoded col
     const poly = getChamferPolygons(style, 14);
     assert.ok(poly.borderWidth);
   }
-  const bc = generateBarcodeSvg("NODE-01-4A", 20);
+  const bc = generateBarcodeSvg(380, 20);
   assert.ok(bc.includes("<svg") && bc.includes('fill="currentColor"'));
   assert.ok(!/#[0-9a-fA-F]{3,6}\b/.test(bc));
 
@@ -136,4 +140,67 @@ test("graphics generators produce clean monochrome SVG/CSS without hardcoded col
 
   const sig = generateSignatureSvg(64);
   assert.ok(sig.includes('fill="currentColor"'));
+});
+
+test("Code 128B table and SVG round-trip decode cleanly for all width tiers", () => {
+  assert.equal(CODE128_PATTERNS.length, 107);
+  for (let i = 0; i < 106; i++) {
+    const digits = [...CODE128_PATTERNS[i]].map(Number);
+    assert.equal(digits.reduce((a, b) => a + b, 0), 11, `Pattern ${i} must sum to 11`);
+    const barSum = digits[0] + digits[2] + digits[4];
+    assert.equal(barSum % 2, 0, `Pattern ${i} bar sum must be even`);
+  }
+  assert.equal([...CODE128_PATTERNS[106]].map(Number).reduce((a, b) => a + b, 0), 13);
+
+  assert.equal(selectBarcodePayload(200), "4Xlabs_");
+  assert.equal(selectBarcodePayload(280), "4Xsample");
+  assert.equal(selectBarcodePayload(400), "4Xsample.cat");
+
+  // Full round-trip decode from generated SVG rects back to ASCII + checksum validation
+  const patToCode = new Map(CODE128_PATTERNS.map((p, idx) => [p, idx]));
+  for (const width of [200, 280, 400]) {
+    const expected = selectBarcodePayload(width);
+    const svg = generateBarcodeSvg(width, 22);
+    const bars = [...svg.matchAll(/x="(\d+)" y="0" width="(\d+)"/g)].map((m) => ({
+      x: Number(m[1]),
+      w: Number(m[2]),
+    }));
+    // Quiet zone starts at x=10
+    assert.equal(bars[0].x, 10);
+    // Reconstruct bar/space module widths
+    const runs = [];
+    for (let i = 0; i < bars.length; i++) {
+      runs.push(bars[i].w);
+      if (i + 1 < bars.length) {
+        runs.push(bars[i + 1].x - (bars[i].x + bars[i].w));
+      }
+    }
+    const decodedCodes = [];
+    let pos = 0;
+    while (pos + 7 < runs.length) {
+      const sym = runs.slice(pos, pos + 6).join("");
+      assert.ok(patToCode.has(sym), `Unknown Code128 symbol: ${sym}`);
+      decodedCodes.push(patToCode.get(sym));
+      pos += 6;
+    }
+    assert.equal(runs.slice(pos).join(""), "2331112"); // Stop symbol
+    assert.equal(decodedCodes[0], 104); // Start B
+    const dataCodes = decodedCodes.slice(1, -1);
+    const checkCode = decodedCodes[decodedCodes.length - 1];
+    const calcCheck = (104 + dataCodes.reduce((acc, c, i) => acc + c * (i + 1), 0)) % 103;
+    assert.equal(checkCode, calcCheck);
+    const decodedText = dataCodes.map((c) => String.fromCharCode(c + 32)).join("");
+    assert.equal(decodedText, expected);
+    assert.deepEqual(encodeCode128B(expected), [...decodedCodes, 106]);
+  }
+});
+
+test("rotating hex ring encodes clean ASCII bytes and wraps circularly", () => {
+  const full = getRotatingHexWindow(21, 0);
+  const ascii = full.bytes.map((h) => String.fromCharCode(parseInt(h, 16))).join("");
+  assert.equal(ascii, "https://4xsample.cat ");
+
+  const shifted = getRotatingHexWindow(8, 3);
+  assert.deepEqual(shifted.bytes, full.bytes.slice(3, 11));
+  assert.equal(shifted.checksum, xorChecksum(shifted.bytes));
 });

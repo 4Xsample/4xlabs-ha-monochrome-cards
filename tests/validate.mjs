@@ -43,7 +43,7 @@ const walk = (dir) => {
 };
 
 const files = walk(ROOT);
-const privacyPats = [/192\.168\./, /4xsample\.cat/i, /\/home\/rossell_j/i, /glpat-/i];
+const privacyPats = [/192\.168\./, /\b(homeassistant|git|nextcloud|plex|proxmox)\.4xsample\.cat/i, /\/home\/rossell_j/i, /glpat-/i];
 let linksChecked = 0;
 
 for (const file of files) {

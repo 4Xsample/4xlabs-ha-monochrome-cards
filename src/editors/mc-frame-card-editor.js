@@ -52,10 +52,6 @@ const FRAME_EDITOR_SCHEMA = [
       { name: "seamless_children", selector: { boolean: {} } },
     ],
   },
-  {
-    name: "hex_entities",
-    selector: { entity: { multiple: true } },
-  },
 ];
 
 const FRAME_LABELS = {
@@ -71,7 +67,6 @@ const FRAME_LABELS = {
   registration_marks: "Marques de registre (+)",
   signature: "Signatura 4Xsample",
   seamless_children: "Integrar targetes filles (sense doble vora)",
-  hex_entities: "Entitats per alimentar el hex del peu",
 };
 
 export class McFrameCardEditor extends HTMLElement {

@@ -1,11 +1,7 @@
 import {
   JP_GLYPHS,
-  buildLiveTelemetryBytes,
   escapeHtml,
-  readEntityNumeric,
-  resolveFlags,
-  resolveMetric,
-  resolveStatus,
+  getRotatingHexWindow,
 } from "../core/telemetry.js";
 import {
   SHARED_THEME_CSS,
@@ -45,7 +41,7 @@ const FRAME_CSS = `
     margin-top: -10px;
     margin-bottom: 6px;
     background: var(--ink);
-    clip-path: polygon(0 14px, 62% 14px, calc(62% + 14px) 0, 100% 0, 100% 1.5px, calc(62% + 14.6px) 1.5px, calc(62% + 0.6px) 15.5px, 0 15.5px);
+    clip-path: polygon(0 14px, calc(62% + 1.66px) 14px, calc(62% + 15.66px) 0, 100% 0, 100% 1.5px, calc(62% + 16.28px) 1.5px, calc(62% + 2.28px) 15.5px, 0 15.5px);
   }
   .fr-body {
     padding: 10px 12px;
@@ -108,6 +104,37 @@ export class McFrameCard extends HTMLElement {
     this._childElements = [];
     this._childrenSignature = "";
     this._mounted = false;
+    this._hexTimer = null;
+    this._resizeObserver = null;
+    this._hostWidth = 360;
+  }
+
+  connectedCallback() {
+    if (typeof ResizeObserver !== "undefined" && !this._resizeObserver) {
+      this._resizeObserver = new ResizeObserver((entries) => {
+        const w = Math.round(entries[0]?.contentRect?.width || 0);
+        if (w > 0 && Math.abs(w - this._hostWidth) > 20) {
+          this._hostWidth = w;
+          this._updateLiveFooter();
+        }
+      });
+      this._resizeObserver.observe(this);
+    }
+    const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (!reduced && !this._hexTimer) {
+      this._hexTimer = setInterval(() => this._updateLiveFooter(), 3500);
+    }
+  }
+
+  disconnectedCallback() {
+    if (this._hexTimer) {
+      clearInterval(this._hexTimer);
+      this._hexTimer = null;
+    }
+    if (this._resizeObserver) {
+      this._resizeObserver.disconnect();
+      this._resizeObserver = null;
+    }
   }
 
   static getConfigElement() {
@@ -187,16 +214,7 @@ export class McFrameCard extends HTMLElement {
   }
 
   _computeTelemetry() {
-    const c = this._config;
-    const metrics = (c.hex_entities || []).map((eid, i) =>
-      resolveMetric(this._hass, typeof eid === "string" ? { entity: eid } : eid, i)
-    );
-    const flags = resolveFlags(this._hass, c.flags || []);
-    const status = resolveStatus(this._hass, c);
-    const heroVal = c.hex_entities?.[0]
-      ? (readEntityNumeric(this._hass, typeof c.hex_entities[0] === "string" ? c.hex_entities[0] : c.hex_entities[0].entity, 0) ?? 0)
-      : 0;
-    return buildLiveTelemetryBytes({ metrics, flags, heroNumeric: heroVal, status });
+    return getRotatingHexWindow(8);
   }
 
   _renderChrome() {
@@ -268,7 +286,8 @@ export class McFrameCard extends HTMLElement {
       `);
     }
     if (c.barcode) {
-      parts.push(`<div>${generateBarcodeSvg(`${c.title}-${tele.checksum}`, 18)}</div>`);
+      const bw = Math.max(180, (this._hostWidth || 360) - 48);
+      parts.push(`<div>${generateBarcodeSvg(bw, 20)}</div>`);
     }
     footer.style.display = parts.length ? "grid" : "none";
     footer.innerHTML = parts.join("");

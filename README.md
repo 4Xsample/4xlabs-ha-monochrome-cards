@@ -11,8 +11,8 @@ Inclou dues targetes amb editor visual natiu (**`custom:mc-panel-card`** i **`cu
 ## Estat del projecte
 
 - **Maduresa:** projecte mantingut (primera versió verificada localment).
-- **Versió interna:** `0.1.1`.
-- **Funciona:** targeta `mc-panel-card` (4 arquetips: `ordnance`, `manifest`, `hex-matrix`, `alert`), targeta embolcall `mc-frame-card` (`stepped` a 45° exactes, `ordnance`, `manifest`, amb mode `seamless_children`), editors visuals natius (incloent selector i editor de targetes filles a `mc-frame-card`), disseny responsiu amb `@container`, proves unitàries, validador d’integritat i previsualitzacions renderitzades amb Chromium.
+- **Versió interna:** `0.1.2`.
+- **Funciona:** targeta `mc-panel-card` (4 arquetips: `ordnance`, `manifest`, `hex-matrix`, `alert`), targeta embolcall `mc-frame-card` (`stepped` a 45° exactes amb filet paral·lel compensat, `ordnance`, `manifest`, amb mode `seamless_children`), codi de barres Code 128B adaptatiu a l’amplada, visors hex rotatius, editors visuals natius (incloent selector i editor de targetes filles a `mc-frame-card`), disseny responsiu amb `@container`, proves unitàries, validador d’integritat i previsualitzacions renderitzades amb Chromium.
 - **Pendent:** verificació en viu de la instal·lació via HACS des del mirror públic de GitHub sobre una instància de Home Assistant 2026.12.
 
 ## Instal·lació i execució ràpida

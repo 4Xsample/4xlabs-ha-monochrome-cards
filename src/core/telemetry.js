@@ -1,4 +1,26 @@
-export const CARD_VERSION = "0.1.1";
+export const CARD_VERSION = "0.1.2";
+
+const HEX_RING_BYTES = Object.freeze([
+  0x68, 0x74, 0x74, 0x70, 0x73, 0x3a, 0x2f, 0x2f,
+  0x34, 0x78, 0x73, 0x61, 0x6d, 0x70, 0x6c, 0x65,
+  0x2e, 0x63, 0x61, 0x74, 0x20,
+]);
+
+export function getRotatingHexWindow(length = 16, offset = null) {
+  const n = HEX_RING_BYTES.length;
+  const step = offset === null
+    ? Math.floor(Date.now() / 3500) % n
+    : (((Math.floor(Number(offset)) || 0) % n) + n) % n;
+  const bytes = [];
+  for (let i = 0; i < length; i++) {
+    bytes.push(toHexByte(HEX_RING_BYTES[(step + i) % n]));
+  }
+  return {
+    bytes,
+    checksum: xorChecksum(bytes),
+    offset: step,
+  };
+}
 
 export const JP_GLYPHS = Object.freeze({
   online: "稼働",

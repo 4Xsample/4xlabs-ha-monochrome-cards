@@ -1,6 +1,6 @@
 # Referència de targetes — 4Xlabs Monochrome Cyberpunk Cards
 
-Data de verificació: **25 de desembre de 2026** (v0.1.1).
+Data de verificació: **25 de desembre de 2026** (v0.1.2).
 
 **Índex:** [Tokens CSS compatibilitzats](#tokens-css-compatibilitzats) · [`custom:mc-panel-card`](#custommc-panel-card) · [Arquetips de `mc-panel-card`](#arquetips-de-mc-panel-card) · [`custom:mc-frame-card`](#custommc-frame-card) · [Accions i interacció](#accions-i-interacció) · [Notes d’ús](#notes-dús)
 
@@ -44,9 +44,9 @@ Targeta de telemetria i estat amb editor visual natiu.
 | `footer_entities` | list | `[]` | Llista `{ label, entity, decimals }` al peu. |
 | `negative_header` | boolean | `false` | Força capçalera invertida (`true` per defecte a `manifest`). |
 | `hatch_bands` | boolean | `true` | Bandes diagonals a 45°. |
-| `hex_dump` | boolean | `true` | Mostra l’array de bytes hex vius i el checksum XOR. |
+| `hex_dump` | boolean | `true` | Mostra l’array de bytes hex rotatiu i el checksum XOR. |
 | `datamatrix` | boolean | `true` | DataMatrix 2D SVG viu (`ordnance`). |
-| `barcode` | boolean | `true` | Codi de barres 1D SVG (`manifest`). |
+| `barcode` | boolean | `true` | Codi de barres 1D Code 128B SVG adaptatiu (`manifest`). |
 | `jp_glyphs` | boolean | `true` | Activa o oculta els micro-glifs japonesos. |
 | `registration_marks` | boolean | `true` | Marques `+` exteriors i interiors (`alert`). |
 | `signature` | boolean | `false` | Mostra la signatura vectorial `4Xsample` (`true` a `alert`). |
@@ -123,9 +123,8 @@ Targeta embolcall que encapsula qualsevol targeta nativa o de HACS dins un xass�
 | `title` / `code` / `jp_tag` | string | `MODULE` / `MOD.01` | Textos de capçalera. |
 | `negative_header` | boolean | `true` | Inverteix la capçalera (`ordnance` / `manifest`). |
 | `hatch_bands` | boolean | `true` | Banda diagonal sota la capçalera. |
-| `hex_dump` | boolean | `true` | Mostra bytes hex vius i checksum al peu. |
-| `hex_entities` | list | `[]` | Llista d’entitats que alimenten els bytes hex del peu. |
-| `barcode` | boolean | `false` | Afegeix un codi de barres SVG al peu. |
+| `hex_dump` | boolean | `true` | Mostra l’array de bytes hex rotatiu i el checksum al peu. |
+| `barcode` | boolean | `false` | Afegeix un codi de barres 1D Code 128B SVG adaptatiu al peu. |
 | `registration_marks` | boolean | `true` | Marques `+` exteriors (`stepped`). |
 | `signature` | boolean | `false` | Signatura vectorial `4Xsample` al peu. |
 | `seamless_children` | boolean | `true` | Fa transparent el fons i posa a `0px` la vora de les targetes filles per evitar doble caixa. |

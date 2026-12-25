@@ -1,8 +1,8 @@
 import {
   JP_GLYPHS,
   buildDataMatrixBits,
-  buildLiveTelemetryBytes,
   escapeHtml,
+  getRotatingHexWindow,
   readEntityNumeric,
   readEntityText,
   resolveFlags,
@@ -271,7 +271,7 @@ const PANEL_CSS = `
     height: 16px;
     margin-top: -10px;
     background: var(--ink);
-    clip-path: polygon(0 14px, 62% 14px, calc(62% + 14px) 0, 100% 0, 100% 1.5px, calc(62% + 14.6px) 1.5px, calc(62% + 0.6px) 15.5px, 0 15.5px);
+    clip-path: polygon(0 14px, calc(62% + 1.66px) 14px, calc(62% + 15.66px) 0, 100% 0, 100% 1.5px, calc(62% + 16.28px) 1.5px, calc(62% + 2.28px) 15.5px, 0 15.5px);
   }
   .al-center-outer {
     position: relative;
@@ -383,6 +383,9 @@ export class McPanelCard extends HTMLElement {
     this._config = null;
     this._hass = null;
     this._unbindPointer = null;
+    this._hexTimer = null;
+    this._resizeObserver = null;
+    this._hostWidth = 360;
   }
 
   static getConfigElement() {
@@ -453,11 +456,74 @@ export class McPanelCard extends HTMLElement {
     return this._config?.archetype === "alert" ? 5 : 3;
   }
 
+  connectedCallback() {
+    this._startAmbientTimers();
+  }
+
   disconnectedCallback() {
     if (this._unbindPointer) {
       this._unbindPointer();
       this._unbindPointer = null;
     }
+    if (this._hexTimer) {
+      clearInterval(this._hexTimer);
+      this._hexTimer = null;
+    }
+    if (this._resizeObserver) {
+      this._resizeObserver.disconnect();
+      this._resizeObserver = null;
+    }
+  }
+
+  _startAmbientTimers() {
+    if (typeof ResizeObserver !== "undefined" && !this._resizeObserver) {
+      this._resizeObserver = new ResizeObserver((entries) => {
+        const w = Math.round(entries[0]?.contentRect?.width || 0);
+        if (w > 0 && Math.abs(w - this._hostWidth) > 20) {
+          this._hostWidth = w;
+          this._updateBarcodeOnly();
+        }
+      });
+      this._resizeObserver.observe(this);
+    }
+    const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (!reduced && !this._hexTimer) {
+      this._hexTimer = setInterval(() => this._updateHexOnly(), 3500);
+    }
+  }
+
+  _updateBarcodeOnly() {
+    const slot = this.shadowRoot?.querySelector("[data-mc-barcode]");
+    if (slot) {
+      const w = Math.round(slot.getBoundingClientRect?.().width || this._hostWidth || 360);
+      slot.innerHTML = generateBarcodeSvg(w, 22);
+    }
+  }
+
+  _updateHexOnly() {
+    if (!this.shadowRoot || !this._config || this._config.hex_dump === false) return;
+    const tele = getRotatingHexWindow(16);
+    const elOrd = this.shadowRoot.querySelector("[data-hex-ord]");
+    if (elOrd) {
+      elOrd.textContent = `+ HEX[${tele.bytes.slice(0, 4).join("")}-${tele.bytes.slice(4, 8).join("")}] CHK:${tele.checksum} +`;
+    }
+    const elMan = this.shadowRoot.querySelector("[data-hex-man]");
+    if (elMan) {
+      elMan.innerHTML = `<span style="color:var(--dim);">0x00:</span> <b style="color:var(--ink);">${tele.bytes.slice(0, 8).join(" ")}</b> <span style="color:var(--dim);">CHK:${tele.checksum}</span>`;
+    }
+    const elMem = this.shadowRoot.querySelector("[data-hex-mem]");
+    if (elMem) {
+      elMem.innerHTML = `
+        <div><span style="color:var(--dim);">00:</span> <b style="color:var(--ink);">${tele.bytes.slice(0, 4).join(" ")}</b></div>
+        <div><span style="color:var(--dim);">04:</span> <b style="color:var(--ink);">${tele.bytes.slice(4, 8).join(" ")}</b></div>
+        <div><span style="color:var(--dim);">08:</span> <b style="color:var(--ink);">${tele.bytes.slice(8, 12).join(" ")}</b></div>
+        <div><span style="color:var(--dim);">0C:</span> <b style="color:var(--ink);">${tele.bytes.slice(12, 16).join(" ")}</b></div>
+      `;
+    }
+    const elChk = this.shadowRoot.querySelector("[data-hex-chk]");
+    if (elChk) elChk.textContent = `0x${tele.checksum}`;
+    const elAlert = this.shadowRoot.querySelector("[data-hex-alert]");
+    if (elAlert) elAlert.textContent = `HEX ${tele.bytes.slice(0, 4).join(" ")}`;
   }
 
   _resolveChamfer() {
@@ -507,7 +573,7 @@ export class McPanelCard extends HTMLElement {
       return `${cfg.label || ""}${cfg.label ? " " : ""}${val}`.trim();
     });
 
-    const tele = buildLiveTelemetryBytes({ metrics, flags, heroNumeric, status });
+    const tele = getRotatingHexWindow(16);
     const dmBits = buildDataMatrixBits({ metrics, flags, status, heroNumeric });
 
     return { status, metrics, flags, heroNumeric, heroUnit, heroFormatted, heroSubs, footerExtras, tele, dmBits };
@@ -539,7 +605,7 @@ export class McPanelCard extends HTMLElement {
 
     const flagsHtml = m.flags.map((f) => `<span class="mc-flag ${f.on ? "on" : ""}">${escapeHtml(f.label)}</span>`).join(" ");
     const hexLine = c.hex_dump !== false
-      ? `<span style="color:var(--ink);font-weight:700;">+ HEX[${m.tele.bytes.slice(0, 4).join("")}-${m.tele.bytes.slice(4, 8).join("")}] CHK:${m.tele.checksum} +</span>`
+      ? `<span data-hex-ord style="color:var(--ink);font-weight:700;">+ HEX[${m.tele.bytes.slice(0, 4).join("")}-${m.tele.bytes.slice(4, 8).join("")}] CHK:${m.tele.checksum} +</span>`
       : `<span>${escapeHtml(c.code)}</span>`;
 
     return `
@@ -593,7 +659,8 @@ export class McPanelCard extends HTMLElement {
       </div>
     `).join("");
 
-    const bc = c.barcode !== false ? generateBarcodeSvg(`${c.title}-${m.tele.checksum}`, 22) : "";
+    const bcWidth = Math.max(180, (this._hostWidth || 360) - 96);
+    const bc = c.barcode !== false ? `<div data-mc-barcode>${generateBarcodeSvg(bcWidth, 22)}</div>` : "";
     const flagsHtml = m.flags.map((f) => `${f.on ? "■" : "□"}${escapeHtml(f.label)}`).join(" ");
     const sig = c.signature ? generateSignatureSvg(62) : "";
 
@@ -631,7 +698,7 @@ export class McPanelCard extends HTMLElement {
 
           ${c.hex_dump !== false ? `
             <div class="man-hex-strip">
-              <span><span style="color:var(--dim);">0x00:</span> <b style="color:var(--ink);">${m.tele.bytes.slice(0, 8).join(" ")}</b> <span style="color:var(--dim);">CHK:${m.tele.checksum}</span></span>
+              <span data-hex-man><span style="color:var(--dim);">0x00:</span> <b style="color:var(--ink);">${m.tele.bytes.slice(0, 8).join(" ")}</b> <span style="color:var(--dim);">CHK:${m.tele.checksum}</span></span>
               ${m.footerExtras.length > 1 ? `<span style="font-weight:700;">${escapeHtml(m.footerExtras.slice(1).join(" · "))}</span>` : ""}
             </div>
           ` : ""}
@@ -692,14 +759,14 @@ export class McPanelCard extends HTMLElement {
                 <span>${jpOn ? m.status.jp : escapeHtml(m.status.label)}</span>
               </div>
               ${c.hex_dump !== false ? `
-                <div class="sw-hex-lines">
+                <div class="sw-hex-lines" data-hex-mem>
                   <div><span style="color:var(--dim);">00:</span> <b style="color:var(--ink);">${m.tele.bytes.slice(0, 4).join(" ")}</b></div>
                   <div><span style="color:var(--dim);">04:</span> <b style="color:var(--ink);">${m.tele.bytes.slice(4, 8).join(" ")}</b></div>
                   <div><span style="color:var(--dim);">08:</span> <b style="color:var(--ink);">${m.tele.bytes.slice(8, 12).join(" ")}</b></div>
                   <div><span style="color:var(--dim);">0C:</span> <b style="color:var(--ink);">${m.tele.bytes.slice(12, 16).join(" ")}</b></div>
                 </div>
                 <div style="margin-top:5px;padding-top:4px;border-top:1px dashed var(--rule);font-size:8px;color:var(--dim);display:flex;justify-content:space-between;">
-                  <span>XOR CHK</span><b style="color:var(--ink);">0x${m.tele.checksum}</b>
+                  <span>XOR CHK</span><b data-hex-chk style="color:var(--ink);">0x${m.tele.checksum}</b>
                 </div>
               ` : ""}
             </div>
@@ -769,7 +836,7 @@ export class McPanelCard extends HTMLElement {
             </div>
 
             <div class="al-bottom-bar">
-              <span>${escapeHtml(m.footerExtras.join(" · ") || (c.hex_dump !== false ? `HEX ${m.tele.bytes.slice(0, 4).join(" ")}` : c.code))}</span>
+              ${m.footerExtras.length ? `<span>${escapeHtml(m.footerExtras.join(" · "))}</span>` : (c.hex_dump !== false ? `<span data-hex-alert>HEX ${m.tele.bytes.slice(0, 4).join(" ")}</span>` : `<span>${escapeHtml(c.code)}</span>`)}
               ${c.signature !== false ? generateSignatureSvg(64) : `<span>${escapeHtml(c.code)}</span>`}
             </div>
           </div>
