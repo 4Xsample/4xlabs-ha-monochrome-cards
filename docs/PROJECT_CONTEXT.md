@@ -6,4 +6,5 @@ Versió `0.1.3` implementada, compilada a `dist/4xlabs-monochrome-cards.js`, ver
 
 ## Següent increment
 
-- Provar en viu la instal·lació via HACS i la integració de targetes filles heterogènies dins `mc-frame-card` en mòbil i escriptori.
+- Provar en viu la integració de targetes filles heterogènies dins `mc-frame-card` en mòbil i escriptori.
+- **Exploració pendent (via soft de variables CSS per a controls fills):** provar la propagació dins `mc-frame-card` de variables CSS heretables de forma a `0px` (`--ha-border-radius-sm`, `--ha-border-radius-md`, `--ha-border-radius-lg`, `--ha-border-radius-pill`, `--control-border-radius`, `--mdc-shape-small`, `--mdc-shape-medium`, `--chip-border-radius`) perquè els botons i xips de targetes natives i compatibles perdin l’arrodoniment *pill* automàticament. Es descarta la injecció agressiva d’estils dins el Shadow DOM de targetes de tercers per evitar trencar icones circulars o actualitzacions externes.
