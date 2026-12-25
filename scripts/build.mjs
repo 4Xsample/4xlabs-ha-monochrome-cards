@@ -5,11 +5,12 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "src");
+const LOCALES_DIR = path.join(SRC, "locales");
 const DIST = path.join(ROOT, "dist");
 const OUT_FILE = path.join(DIST, "4xlabs-monochrome-cards.js");
 
-// Topological module order for zero-dependency ES module bundle
 const MODULES = [
+  "core/i18n.js",
   "core/telemetry.js",
   "core/graphics.js",
   "core/actions.js",
@@ -20,9 +21,25 @@ const MODULES = [
   "index.js",
 ];
 
-function stripImportsAndExports(source, isEntry) {
-  let out = source.replace(/^import[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm, "");
-  if (!isEntry) {
+function buildEmbeddedLocalesCode() {
+  const localeFiles = fs
+    .readdirSync(LOCALES_DIR)
+    .filter((f) => f.endsWith(".json"))
+    .sort();
+  const entries = localeFiles.map((file) => {
+    const code = path.basename(file, ".json").toLowerCase();
+    const json = JSON.parse(fs.readFileSync(path.join(LOCALES_DIR, file), "utf8"));
+    return `  ${JSON.stringify(code)}: ${JSON.stringify(json)}`;
+  });
+  return `const LOCALES = {\n${entries.join(",\n")}\n};`;
+}
+
+function stripImportsAndExports(source, rel) {
+  let out = source.replace(/^import[\s\S]*?from\s+["'][^"']+["'](?:\s+with\s+\{[^}]*\})?;?\s*$/gm, "");
+  if (rel === "core/i18n.js") {
+    out = out.replace(/export\s+const\s+LOCALES\s*=\s*\{[\s\S]*?\};/, buildEmbeddedLocalesCode());
+  }
+  if (rel !== "index.js") {
     out = out.replace(/^export\s+(?=(const|let|var|function|class|async)\b)/gm, "");
     out = out.replace(/^export\s*\{[\s\S]*?\};?\s*$/gm, "");
   }
@@ -36,11 +53,11 @@ const chunks = [
 for (const rel of MODULES) {
   const full = path.join(SRC, rel);
   const raw = fs.readFileSync(full, "utf8");
-  const isEntry = rel === "index.js";
-  chunks.push(`// --- ${rel} ---\n${stripImportsAndExports(raw, isEntry)}`);
+  chunks.push(`// --- ${rel} ---\n${stripImportsAndExports(raw, rel)}`);
 }
 
 fs.mkdirSync(DIST, { recursive: true });
 const bundle = chunks.join("\n\n") + "\n";
 fs.writeFileSync(OUT_FILE, bundle, "utf8");
-console.log(`Built ${path.relative(ROOT, OUT_FILE)} (${(Buffer.byteLength(bundle, "utf8") / 1024).toFixed(1)} KB)`);
+const langs = fs.readdirSync(LOCALES_DIR).filter((f) => f.endsWith(".json")).map((f) => path.basename(f, ".json")).sort();
+console.log(`Built ${path.relative(ROOT, OUT_FILE)} (${(Buffer.byteLength(bundle, "utf8") / 1024).toFixed(1)} KB, locales: ${langs.join(", ")})`);

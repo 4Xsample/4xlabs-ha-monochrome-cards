@@ -1,5 +1,9 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
+import { getAvailableLanguages, resolveLanguage, t } from "../src/core/i18n.js";
 import {
   buildDataMatrixBits,
   buildLiveTelemetryBytes,
@@ -203,4 +207,47 @@ test("rotating hex ring encodes clean ASCII bytes and wraps circularly", () => {
   const shifted = getRotatingHexWindow(8, 3);
   assert.deepEqual(shifted.bytes, full.bytes.slice(3, 11));
   assert.equal(shifted.checksum, xorChecksum(shifted.bytes));
+});
+
+function flattenKeys(obj, prefix = "") {
+  const out = [];
+  for (const [k, v] of Object.entries(obj)) {
+    const full = prefix ? `${prefix}.${k}` : k;
+    if (v && typeof v === "object" && !Array.isArray(v)) {
+      out.push(...flattenKeys(v, full));
+    } else {
+      out.push([full, v]);
+    }
+  }
+  return out;
+}
+
+test("i18n resolves Home Assistant languages with clean English fallback", () => {
+  assert.deepEqual(getAvailableLanguages(), ["ca", "en"]);
+  assert.equal(resolveLanguage({ locale: { language: "ca" } }), "ca");
+  assert.equal(resolveLanguage({ locale: { language: "ca-ES" } }), "ca");
+  assert.equal(resolveLanguage({ language: "en-GB" }), "en");
+  assert.equal(resolveLanguage({ locale: { language: "zz" } }), "en");
+  assert.equal(t({ locale: { language: "ca" } }, "editor.panel.section_metrics"), "Mètriques");
+  assert.equal(t({ locale: { language: "en" } }, "editor.panel.section_metrics"), "Metrics");
+  assert.equal(t({ locale: { language: "zz" } }, "editor.panel.section_metrics"), "Metrics");
+});
+
+test("all locale JSON files maintain strict key parity and non-empty values", () => {
+  const localesDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src/locales");
+  const files = fs.readdirSync(localesDir).filter((f) => f.endsWith(".json")).sort();
+  assert.ok(files.includes("en.json") && files.includes("ca.json"));
+
+  const baseEntries = flattenKeys(JSON.parse(fs.readFileSync(path.join(localesDir, "en.json"), "utf8")));
+  const baseKeys = baseEntries.map(([k]) => k).sort();
+
+  for (const file of files) {
+    const entries = flattenKeys(JSON.parse(fs.readFileSync(path.join(localesDir, file), "utf8")));
+    const keys = entries.map(([k]) => k).sort();
+    assert.deepEqual(keys, baseKeys, `Key mismatch in src/locales/${file}`);
+    for (const [k, v] of entries) {
+      assert.equal(typeof v, "string", `Non-string translation in ${file}: ${k}`);
+      assert.ok(v.trim().length > 0, `Empty translation in ${file}: ${k}`);
+    }
+  }
 });

@@ -1,3 +1,4 @@
+import { t } from "../core/i18n.js";
 import {
   JP_GLYPHS,
   escapeHtml,
@@ -162,7 +163,7 @@ export class McFrameCard extends HTMLElement {
 
   setConfig(config) {
     if (!config || typeof config !== "object") {
-      throw new Error("Cal una configuració vàlida per a mc-frame-card.");
+      throw new Error(t(this._hass, "card.invalid_frame_config"));
     }
     this._config = {
       frame_style: "stepped",

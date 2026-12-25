@@ -1,4 +1,5 @@
 import { fireEvent } from "../core/actions.js";
+import { resolveLanguage, t } from "../core/i18n.js";
 import { JP_GLYPHS, escapeHtml } from "../core/telemetry.js";
 
 const EDITOR_CSS = `
@@ -50,126 +51,101 @@ const EDITOR_CSS = `
   }
 `;
 
-const PANEL_FORM_SCHEMA = [
-  {
-    name: "archetype",
-    selector: {
-      select: {
-        mode: "dropdown",
-        options: [
-          { value: "ordnance", label: "Mil-Spec Ordnance (octogonal + DataMatrix)" },
-          { value: "manifest", label: "Thermal Logistics Manifest (etiqueta + barcode)" },
-          { value: "hex-matrix", label: "Swiss Hex Matrix (retícula 2/3 + memòria hex)" },
-          { value: "alert", label: "E-Ink Alert Frame (capçalera esglaonada + marques +)" },
-        ],
-      },
-    },
-  },
-  {
-    type: "grid",
-    name: "",
-    schema: [
-      { name: "title", selector: { text: {} } },
-      { name: "code", selector: { text: {} } },
-      { name: "subtitle", selector: { text: {} } },
-      { name: "jp_tag", selector: { text: {} } },
-    ],
-  },
-  {
-    type: "grid",
-    name: "",
-    schema: [
-      {
-        name: "chamfer",
-        selector: {
-          select: {
-            mode: "dropdown",
-            options: [
-              { value: "auto", label: "Automàtic segons arquetip" },
-              { value: "oct", label: "Octogonal (4 cantons 45°)" },
-              { value: "asym", label: "Asimètric (dalt-dret / baix-esquerre)" },
-              { value: "asym-rev", label: "Asimètric invers (dalt-esquerre / baix-dret)" },
-              { value: "step", label: "Tall únic superior dret" },
-              { value: "rect", label: "Recte (0px)" },
-            ],
-          },
+function buildPanelFormSchema(hass) {
+  return [
+    {
+      name: "archetype",
+      selector: {
+        select: {
+          mode: "dropdown",
+          options: [
+            { value: "ordnance", label: t(hass, "editor.panel.archetype_ordnance") },
+            { value: "manifest", label: t(hass, "editor.panel.archetype_manifest") },
+            { value: "hex-matrix", label: t(hass, "editor.panel.archetype_hex_matrix") },
+            { value: "alert", label: t(hass, "editor.panel.archetype_alert") },
+          ],
         },
       },
-      { name: "chamfer_size", selector: { number: { min: 4, max: 28, mode: "box" } } },
-    ],
-  },
-  {
-    type: "grid",
-    name: "",
-    schema: [
-      { name: "hero_entity", selector: { entity: {} } },
-      { name: "hero_label", selector: { text: {} } },
-      { name: "status_entity", selector: { entity: {} } },
-      { name: "lock_entity", selector: { entity: {} } },
-      { name: "activity_entity", selector: { entity: {} } },
-      { name: "alert_entity", selector: { entity: {} } },
-    ],
-  },
-  {
-    type: "grid",
-    name: "",
-    schema: [
-      { name: "negative_header", selector: { boolean: {} } },
-      { name: "hatch_bands", selector: { boolean: {} } },
-      { name: "hex_dump", selector: { boolean: {} } },
-      { name: "datamatrix", selector: { boolean: {} } },
-      { name: "barcode", selector: { boolean: {} } },
-      { name: "jp_glyphs", selector: { boolean: {} } },
-      { name: "registration_marks", selector: { boolean: {} } },
-      { name: "signature", selector: { boolean: {} } },
-    ],
-  },
-  {
-    type: "grid",
-    name: "",
-    schema: [
-      { name: "action_header", selector: { text: {} } },
-      { name: "action_text", selector: { text: {} } },
-    ],
-  },
-  { name: "tap_action", selector: { ui_action: {} } },
-  { name: "hold_action", selector: { ui_action: {} } },
-];
-
-const LABELS = {
-  archetype: "Arquetip visual",
-  title: "Títol / Matrícula",
-  code: "Codi tècnic",
-  subtitle: "Subtítol",
-  jp_tag: "Glif japonès (ex: 機密 / 出荷)",
-  chamfer: "Estil de xamflà 45°",
-  chamfer_size: "Mida xamflà (px)",
-  hero_entity: "Entitat principal (hero)",
-  hero_label: "Etiqueta principal",
-  status_entity: "Entitat estat online/offline",
-  lock_entity: "Entitat bloqueig",
-  activity_entity: "Entitat activitat / joc",
-  alert_entity: "Entitat alerta / reinici",
-  negative_header: "Capçalera en negatiu",
-  hatch_bands: "Bandes diagonals 45°",
-  hex_dump: "Array de bytes hex vius",
-  datamatrix: "DataMatrix 2D SVG",
-  barcode: "Codi de barres 1D SVG",
-  jp_glyphs: "Micro-glifs japonesos",
-  registration_marks: "Marques de registre (+)",
-  signature: "Signatura 4Xsample",
-  action_header: "Capçalera caixa d'acció (Alert)",
-  action_text: "Text d'acció (Alert)",
-  tap_action: "Acció toc curt",
-  hold_action: "Acció pulsació llarga",
-};
+    },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "title", selector: { text: {} } },
+        { name: "code", selector: { text: {} } },
+        { name: "subtitle", selector: { text: {} } },
+        { name: "jp_tag", selector: { text: {} } },
+      ],
+    },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        {
+          name: "chamfer",
+          selector: {
+            select: {
+              mode: "dropdown",
+              options: [
+                { value: "auto", label: t(hass, "editor.common.chamfer_auto") },
+                { value: "oct", label: t(hass, "editor.common.chamfer_oct") },
+                { value: "asym", label: t(hass, "editor.common.chamfer_asym") },
+                { value: "asym-rev", label: t(hass, "editor.common.chamfer_asym_rev") },
+                { value: "step", label: t(hass, "editor.common.chamfer_step") },
+                { value: "rect", label: t(hass, "editor.common.chamfer_rect") },
+              ],
+            },
+          },
+        },
+        { name: "chamfer_size", selector: { number: { min: 4, max: 28, mode: "box" } } },
+      ],
+    },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "hero_entity", selector: { entity: {} } },
+        { name: "hero_label", selector: { text: {} } },
+        { name: "status_entity", selector: { entity: {} } },
+        { name: "lock_entity", selector: { entity: {} } },
+        { name: "activity_entity", selector: { entity: {} } },
+        { name: "alert_entity", selector: { entity: {} } },
+      ],
+    },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "negative_header", selector: { boolean: {} } },
+        { name: "hatch_bands", selector: { boolean: {} } },
+        { name: "hex_dump", selector: { boolean: {} } },
+        { name: "datamatrix", selector: { boolean: {} } },
+        { name: "barcode", selector: { boolean: {} } },
+        { name: "jp_glyphs", selector: { boolean: {} } },
+        { name: "registration_marks", selector: { boolean: {} } },
+        { name: "signature", selector: { boolean: {} } },
+      ],
+    },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "action_header", selector: { text: {} } },
+        { name: "action_text", selector: { text: {} } },
+      ],
+    },
+    { name: "tap_action", selector: { ui_action: {} } },
+    { name: "hold_action", selector: { ui_action: {} } },
+  ];
+}
 
 export class McPanelCardEditor extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-    this._config = {};
+    this._config = { metrics: [], flags: [] };
     this._hass = null;
+    this._lang = null;
   }
 
   setConfig(config) {
@@ -179,6 +155,11 @@ export class McPanelCardEditor extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    const nextLang = resolveLanguage(hass);
+    if (this._lang && this._lang !== nextLang) {
+      this._render();
+      return;
+    }
     const form = this.shadowRoot?.querySelector("ha-form");
     if (form) form.hass = hass;
   }
@@ -210,6 +191,9 @@ export class McPanelCardEditor extends HTMLElement {
 
   _render() {
     if (!this.shadowRoot) return;
+    this._lang = resolveLanguage(this._hass);
+    const tr = (k) => t(this._hass, k);
+
     const jpOptions = Object.entries(JP_GLYPHS)
       .map(([k, v]) => `<option value="${v}">${v} (${k})</option>`)
       .join("");
@@ -217,21 +201,21 @@ export class McPanelCardEditor extends HTMLElement {
     const metricsHtml = (this._config.metrics || []).map((m, i) => `
       <div class="ed-row" data-metric-idx="${i}">
         <div class="ed-grid-3">
-          <label>Codi<input data-m-key="code" value="${escapeHtml(m.code || "")}" placeholder="CPU.01"/></label>
-          <label>Etiqueta<input data-m-key="label" value="${escapeHtml(m.label || "")}" placeholder="CPU"/></label>
-          <label>Glif JP<input data-m-key="jp" list="jp-list" value="${escapeHtml(m.jp || "")}" placeholder="演算"/></label>
+          <label>${escapeHtml(tr("editor.panel.metric.code"))}<input data-m-key="code" value="${escapeHtml(m.code || "")}" placeholder="CPU.01"/></label>
+          <label>${escapeHtml(tr("editor.panel.metric.label"))}<input data-m-key="label" value="${escapeHtml(m.label || "")}" placeholder="CPU"/></label>
+          <label>${escapeHtml(tr("editor.panel.metric.jp"))}<input data-m-key="jp" list="jp-list" value="${escapeHtml(m.jp || "")}" placeholder="演算"/></label>
         </div>
         <div class="ed-grid-2">
-          <label>Entitat<input data-m-key="entity" value="${escapeHtml(m.entity || "")}" placeholder="sensor.cpu_usage"/></label>
-          <label>Entitat secundària (ex: °C)<input data-m-key="secondary_entity" value="${escapeHtml(m.secondary_entity || "")}" placeholder="sensor.cpu_temp"/></label>
+          <label>${escapeHtml(tr("editor.panel.metric.entity"))}<input data-m-key="entity" value="${escapeHtml(m.entity || "")}" placeholder="sensor.cpu_usage"/></label>
+          <label>${escapeHtml(tr("editor.panel.metric.secondary_entity"))}<input data-m-key="secondary_entity" value="${escapeHtml(m.secondary_entity || "")}" placeholder="sensor.cpu_temp"/></label>
         </div>
         <div class="ed-grid-3">
-          <label>Mín<input type="number" data-m-key="min" data-num="1" value="${m.min ?? 0}"/></label>
-          <label>Màx<input type="number" data-m-key="max" data-num="1" value="${m.max ?? 100}"/></label>
-          <label>Alerta &gt;=<input type="number" data-m-key="alert_above" data-num="1" value="${m.alert_above ?? ""}"/></label>
+          <label>${escapeHtml(tr("editor.panel.metric.min"))}<input type="number" data-m-key="min" data-num="1" value="${m.min ?? 0}"/></label>
+          <label>${escapeHtml(tr("editor.panel.metric.max"))}<input type="number" data-m-key="max" data-num="1" value="${m.max ?? 100}"/></label>
+          <label>${escapeHtml(tr("editor.panel.metric.alert_above"))}<input type="number" data-m-key="alert_above" data-num="1" value="${m.alert_above ?? ""}"/></label>
         </div>
         <div class="ed-btn-row">
-          <button type="button" data-del-metric="${i}">Eliminar mètrica</button>
+          <button type="button" data-del-metric="${i}">${escapeHtml(tr("editor.panel.metric.remove"))}</button>
         </div>
       </div>
     `).join("");
@@ -241,11 +225,11 @@ export class McPanelCardEditor extends HTMLElement {
       return `
         <div class="ed-row" data-flag-idx="${i}">
           <div class="ed-grid-2">
-            <label>Etiqueta (3-4 lletres)<input data-f-key="label" value="${escapeHtml(f.label || "")}" placeholder="K3S"/></label>
-            <label>Entitat switch/binary<input data-f-key="entity" value="${escapeHtml(f.entity || "")}" placeholder="switch.service"/></label>
+            <label>${escapeHtml(tr("editor.panel.flag.label"))}<input data-f-key="label" value="${escapeHtml(f.label || "")}" placeholder="K3S"/></label>
+            <label>${escapeHtml(tr("editor.panel.flag.entity"))}<input data-f-key="entity" value="${escapeHtml(f.entity || "")}" placeholder="switch.service"/></label>
           </div>
           <div class="ed-btn-row">
-            <button type="button" data-del-flag="${i}">Eliminar flag</button>
+            <button type="button" data-del-flag="${i}">${escapeHtml(tr("editor.panel.flag.remove"))}</button>
           </div>
         </div>
       `;
@@ -255,18 +239,18 @@ export class McPanelCardEditor extends HTMLElement {
       <style>${EDITOR_CSS}</style>
       <datalist id="jp-list">${jpOptions}</datalist>
       <div class="ed-section">
-        <div class="ed-heading">Configuració general i estètica</div>
+        <div class="ed-heading">${escapeHtml(tr("editor.panel.section_general"))}</div>
         <div id="ha-form-host"></div>
       </div>
       <div class="ed-section">
-        <div class="ed-heading">Mètriques (${(this._config.metrics || []).length})</div>
+        <div class="ed-heading">${escapeHtml(tr("editor.panel.section_metrics"))} (${(this._config.metrics || []).length})</div>
         ${metricsHtml}
-        <button type="button" class="primary" id="add-metric">+ Afegir mètrica</button>
+        <button type="button" class="primary" id="add-metric">${escapeHtml(tr("editor.panel.metric.add"))}</button>
       </div>
       <div class="ed-section">
-        <div class="ed-heading">Flags binaris (${(this._config.flags || []).length})</div>
+        <div class="ed-heading">${escapeHtml(tr("editor.panel.section_flags"))} (${(this._config.flags || []).length})</div>
         ${flagsHtml}
-        <button type="button" class="primary" id="add-flag">+ Afegir flag</button>
+        <button type="button" class="primary" id="add-flag">${escapeHtml(tr("editor.panel.flag.add"))}</button>
       </div>
     `;
 
@@ -275,23 +259,22 @@ export class McPanelCardEditor extends HTMLElement {
       const form = document.createElement("ha-form");
       form.hass = this._hass;
       form.data = this._config;
-      form.schema = PANEL_FORM_SCHEMA;
-      form.computeLabel = (s) => LABELS[s.name] || s.name;
+      form.schema = buildPanelFormSchema(this._hass);
+      form.computeLabel = (s) => t(this._hass, `editor.panel.fields.${s.name}`, s.name);
       form.addEventListener("value-changed", (ev) => {
         const next = { ...this._config, ...(ev.detail?.value || {}) };
         this._emit(next);
       });
       formHost.appendChild(form);
     } else {
-      // Lightweight fallback form outside HA runtime
       formHost.innerHTML = `
         <div class="ed-grid-2">
-          <label>Arquetip
+          <label>${escapeHtml(tr("editor.panel.fields.archetype"))}
             <select id="fb-archetype">
               ${["ordnance", "manifest", "hex-matrix", "alert"].map((a) => `<option value="${a}" ${this._config.archetype === a ? "selected" : ""}>${a}</option>`).join("")}
             </select>
           </label>
-          <label>Títol<input id="fb-title" value="${escapeHtml(this._config.title || "")}"/></label>
+          <label>${escapeHtml(tr("editor.panel.fields.title"))}<input id="fb-title" value="${escapeHtml(this._config.title || "")}"/></label>
         </div>
       `;
       formHost.querySelector("#fb-archetype")?.addEventListener("change", (ev) => {
@@ -324,7 +307,7 @@ export class McPanelCardEditor extends HTMLElement {
       const n = (this._config.metrics || []).length + 1;
       const metrics = [
         ...(this._config.metrics || []),
-        { code: `M0${n}`, label: `METRIC ${n}`, jp: JP_GLYPHS.load, entity: "", min: 0, max: 100 },
+        { code: `M0${n}`, label: `${tr("editor.panel.metric.default_label")} ${n}`, jp: JP_GLYPHS.load, entity: "", min: 0, max: 100 },
       ];
       this._emit({ ...this._config, metrics });
       this._render();

@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "panel_card_name": "4Xlabs Monochrome Cyberpunk Panel",
+    "panel_card_description": "Targeta modular monocroma (Ordnance, Manifest, Swiss Hex Matrix i Alert Frame) amb xamflans a 45°, DataMatrix viu, codi de barres Code 128B i bytes hex rotatius.",
+    "frame_card_name": "4Xlabs Monochrome Cyberpunk Frame",
+    "frame_card_description": "Xassís embolcallant amb xamflans a 45°, capçalera esglaonada, marques de registre, peu hex rotatiu i codi de barres Code 128B per a qualsevol targeta de Home Assistant."
+  },
+  "card": {
+    "action_default_header": "ACCIÓ",
+    "invalid_panel_config": "Cal una configuració vàlida per a mc-panel-card.",
+    "invalid_frame_config": "Cal una configuració vàlida per a mc-frame-card."
+  },
+  "editor": {
+    "common": {
+      "chamfer_auto": "Automàtic (segons arquetip)",
+      "chamfer_oct": "Octogonal (4 cantons 45°)",
+      "chamfer_asym": "Asimètric (dalt-dret / baix-esquerre)",
+      "chamfer_asym_rev": "Asimètric invers (dalt-esquerre / baix-dret)",
+      "chamfer_step": "Tall únic superior dret",
+      "chamfer_rect": "Recte (0px)",
+      "json_array_error": "Ha de ser un array JSON de targetes.",
+      "json_parse_error": "Error JSON:"
+    },
+    "panel": {
+      "section_general": "Configuració general i estètica",
+      "section_metrics": "Mètriques",
+      "section_flags": "Flags binaris",
+      "archetype_ordnance": "Mil-Spec Ordnance (octogonal + DataMatrix)",
+      "archetype_manifest": "Thermal Logistics Manifest (etiqueta + barcode)",
+      "archetype_hex_matrix": "Swiss Hex Matrix (retícula 2/3 + memòria hex)",
+      "archetype_alert": "Alert Frame (capçalera esglaonada 45° + marques +)",
+      "fields": {
+        "archetype": "Arquetip visual",
+        "title": "Títol / Matrícula",
+        "code": "Codi tècnic",
+        "subtitle": "Subtítol",
+        "jp_tag": "Glif japonès (ex: 機密 / 出荷)",
+        "chamfer": "Estil de xamflà 45°",
+        "chamfer_size": "Mida xamflà (px)",
+        "hero_entity": "Entitat principal (hero)",
+        "hero_label": "Etiqueta principal",
+        "status_entity": "Entitat estat online/offline",
+        "lock_entity": "Entitat bloqueig",
+        "activity_entity": "Entitat activitat / app en curs",
+        "alert_entity": "Entitat alerta / reinici",
+        "negative_header": "Capçalera en negatiu",
+        "hatch_bands": "Bandes diagonals 45°",
+        "hex_dump": "Array de bytes hex rotatiu",
+        "datamatrix": "DataMatrix 2D SVG viu",
+        "barcode": "Codi de barres Code 128B adaptatiu",
+        "jp_glyphs": "Micro-glifs japonesos dels 80",
+        "registration_marks": "Marques de registre (+)",
+        "signature": "Signatura 4Xsample",
+        "action_header": "Capçalera caixa d'acció (Alert)",
+        "action_text": "Text caixa d'acció (Alert)",
+        "tap_action": "Acció toc curt",
+        "hold_action": "Acció pulsació llarga"
+      },
+      "metric": {
+        "code": "Codi",
+        "label": "Etiqueta",
+        "jp": "Glif JP",
+        "entity": "Entitat",
+        "secondary_entity": "Entitat secundària (ex: °C)",
+        "min": "Mín",
+        "max": "Màx",
+        "alert_above": "Alerta >=",
+        "add": "+ Afegir mètrica",
+        "remove": "Eliminar mètrica",
+        "default_label": "MÈTRICA"
+      },
+      "flag": {
+        "label": "Etiqueta (3-4 lletres)",
+        "entity": "Entitat switch/binary",
+        "add": "+ Afegir flag",
+        "remove": "Eliminar flag"
+      }
+    },
+    "frame": {
+      "section_chassis": "Xassís Monochrome Cyberpunk",
+      "section_children": "Targetes dins del xassís",
+      "style_stepped": "Esglaonat 45° (xassís industrial)",
+      "style_ordnance": "Mil-Spec Octogonal",
+      "style_manifest": "Etiqueta Tèrmica Asimètrica",
+      "fallback_hint": "Editor de reserva fora de Home Assistant (a HA es carrega el selector visual natiu de targetes).",
+      "fields": {
+        "frame_style": "Estil de xassís",
+        "title": "Títol de capçalera",
+        "code": "Codi del mòdul",
+        "jp_tag": "Glif japonès",
+        "chamfer": "Xamflà a 45°",
+        "negative_header": "Capçalera en negatiu",
+        "hatch_bands": "Bandes diagonals 45°",
+        "hex_dump": "Peu amb array hex rotatiu",
+        "barcode": "Codi de barres Code 128B SVG",
+        "registration_marks": "Marques de registre (+)",
+        "signature": "Signatura 4Xsample",
+        "seamless_children": "Integrar targetes filles (sense doble vora)"
+      }
+    }
+  }
+}

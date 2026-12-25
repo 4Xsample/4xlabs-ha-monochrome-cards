@@ -1,79 +1,67 @@
 import { fireEvent } from "../core/actions.js";
+import { resolveLanguage, t } from "../core/i18n.js";
 import { escapeHtml } from "../core/telemetry.js";
 
-const FRAME_EDITOR_SCHEMA = [
-  {
-    name: "frame_style",
-    selector: {
-      select: {
-        mode: "dropdown",
-        options: [
-          { value: "stepped", label: "Esglaonat 45° (xassís industrial)" },
-          { value: "ordnance", label: "Mil-Spec Octogonal" },
-          { value: "manifest", label: "Etiqueta Tèrmica Asimètrica" },
-        ],
-      },
-    },
-  },
-  {
-    type: "grid",
-    name: "",
-    schema: [
-      { name: "title", selector: { text: {} } },
-      { name: "code", selector: { text: {} } },
-      { name: "jp_tag", selector: { text: {} } },
-      {
-        name: "chamfer",
-        selector: {
-          select: {
-            mode: "dropdown",
-            options: [
-              { value: "auto", label: "Automàtic" },
-              { value: "oct", label: "Octogonal" },
-              { value: "asym", label: "Asimètric" },
-              { value: "step", label: "Tall superior dret" },
-              { value: "rect", label: "Recte (0px)" },
-            ],
-          },
+function buildFrameEditorSchema(hass) {
+  return [
+    {
+      name: "frame_style",
+      selector: {
+        select: {
+          mode: "dropdown",
+          options: [
+            { value: "stepped", label: t(hass, "editor.frame.style_stepped") },
+            { value: "ordnance", label: t(hass, "editor.frame.style_ordnance") },
+            { value: "manifest", label: t(hass, "editor.frame.style_manifest") },
+          ],
         },
       },
-    ],
-  },
-  {
-    type: "grid",
-    name: "",
-    schema: [
-      { name: "negative_header", selector: { boolean: {} } },
-      { name: "hatch_bands", selector: { boolean: {} } },
-      { name: "hex_dump", selector: { boolean: {} } },
-      { name: "barcode", selector: { boolean: {} } },
-      { name: "registration_marks", selector: { boolean: {} } },
-      { name: "signature", selector: { boolean: {} } },
-      { name: "seamless_children", selector: { boolean: {} } },
-    ],
-  },
-];
-
-const FRAME_LABELS = {
-  frame_style: "Estil de xassís",
-  title: "Títol de capçalera",
-  code: "Codi del mòdul",
-  jp_tag: "Glif japonès",
-  chamfer: "Xamflà a 45°",
-  negative_header: "Capçalera en negatiu",
-  hatch_bands: "Bandes diagonals 45°",
-  hex_dump: "Peu amb array hex viu",
-  barcode: "Codi de barres SVG",
-  registration_marks: "Marques de registre (+)",
-  signature: "Signatura 4Xsample",
-  seamless_children: "Integrar targetes filles (sense doble vora)",
-};
+    },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "title", selector: { text: {} } },
+        { name: "code", selector: { text: {} } },
+        { name: "jp_tag", selector: { text: {} } },
+        {
+          name: "chamfer",
+          selector: {
+            select: {
+              mode: "dropdown",
+              options: [
+                { value: "auto", label: t(hass, "editor.common.chamfer_auto") },
+                { value: "oct", label: t(hass, "editor.common.chamfer_oct") },
+                { value: "asym", label: t(hass, "editor.common.chamfer_asym") },
+                { value: "step", label: t(hass, "editor.common.chamfer_step") },
+                { value: "rect", label: t(hass, "editor.common.chamfer_rect") },
+              ],
+            },
+          },
+        },
+      ],
+    },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "negative_header", selector: { boolean: {} } },
+        { name: "hatch_bands", selector: { boolean: {} } },
+        { name: "hex_dump", selector: { boolean: {} } },
+        { name: "barcode", selector: { boolean: {} } },
+        { name: "registration_marks", selector: { boolean: {} } },
+        { name: "signature", selector: { boolean: {} } },
+        { name: "seamless_children", selector: { boolean: {} } },
+      ],
+    },
+  ];
+}
 
 export class McFrameCardEditor extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-    this._config = { cards: [], hex_entities: [] };
+    this._config = { cards: [] };
     this._hass = null;
     this._lovelace = null;
     this._mounted = false;
@@ -81,10 +69,11 @@ export class McFrameCardEditor extends HTMLElement {
     this._stackEditor = null;
     this._stackLoading = false;
     this._lastCardsJson = "";
+    this._lang = null;
   }
 
   setConfig(config) {
-    this._config = { cards: [], hex_entities: [], ...config };
+    this._config = { cards: [], ...config };
     if (!this._mounted) {
       this._mount();
     } else {
@@ -95,6 +84,11 @@ export class McFrameCardEditor extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    const nextLang = resolveLanguage(hass);
+    if (this._mounted && this._lang !== nextLang) {
+      this._lang = nextLang;
+      this._updateLabels();
+    }
     if (this._haForm) this._haForm.hass = hass;
     if (this._stackEditor) this._stackEditor.hass = hass;
   }
@@ -109,8 +103,21 @@ export class McFrameCardEditor extends HTMLElement {
     fireEvent(this, "config-changed", { config: next });
   }
 
+  _updateLabels() {
+    if (!this.shadowRoot) return;
+    const hChassis = this.shadowRoot.getElementById("hdr-chassis");
+    const hChildren = this.shadowRoot.getElementById("hdr-children");
+    if (hChassis) hChassis.textContent = t(this._hass, "editor.frame.section_chassis");
+    if (hChildren) hChildren.textContent = t(this._hass, "editor.frame.section_children");
+    if (this._haForm) {
+      this._haForm.schema = buildFrameEditorSchema(this._hass);
+      this._haForm.computeLabel = (s) => t(this._hass, `editor.frame.fields.${s.name}`, s.name);
+    }
+  }
+
   _mount() {
     if (!this.shadowRoot) return;
+    this._lang = resolveLanguage(this._hass);
     this.shadowRoot.innerHTML = `
       <style>
         :host { display: block; font-family: var(--ha-font-family-body, sans-serif); }
@@ -121,11 +128,11 @@ export class McFrameCardEditor extends HTMLElement {
         .err { font-size: 11px; color: var(--error-color, #f28b82); margin-top: 4px; }
       </style>
       <div class="box">
-        <div class="hdr">Xassís Monochrome Cyberpunk</div>
+        <div class="hdr" id="hdr-chassis">${escapeHtml(t(this._hass, "editor.frame.section_chassis"))}</div>
         <div id="ha-form-host"></div>
       </div>
       <div class="box">
-        <div class="hdr">Targetes dins del xassís</div>
+        <div class="hdr" id="hdr-children">${escapeHtml(t(this._hass, "editor.frame.section_children"))}</div>
         <div id="children-host"></div>
       </div>
     `;
@@ -136,8 +143,8 @@ export class McFrameCardEditor extends HTMLElement {
       const form = document.createElement("ha-form");
       form.hass = this._hass;
       form.data = this._config;
-      form.schema = FRAME_EDITOR_SCHEMA;
-      form.computeLabel = (s) => FRAME_LABELS[s.name] || s.name;
+      form.schema = buildFrameEditorSchema(this._hass);
+      form.computeLabel = (s) => t(this._hass, `editor.frame.fields.${s.name}`, s.name);
       form.addEventListener("value-changed", (ev) => {
         this._emit({ ...this._config, ...(ev.detail?.value || {}) });
       });
@@ -192,7 +199,6 @@ export class McFrameCardEditor extends HTMLElement {
       }
     }
 
-    // Fallback when running outside Home Assistant runtime
     this._renderJsonFallback(host);
   }
 
@@ -213,7 +219,7 @@ export class McFrameCardEditor extends HTMLElement {
     const cardsJson = JSON.stringify(this._config.cards || [], null, 2);
     this._lastCardsJson = JSON.stringify(this._config.cards || []);
     host.innerHTML = `
-      <div class="hint">Editor de reserva fora de Home Assistant (a HA es carrega l'editor visual natiu de targetes).</div>
+      <div class="hint">${escapeHtml(t(this._hass, "editor.frame.fallback_hint"))}</div>
       <textarea id="cards-json">${escapeHtml(cardsJson)}</textarea>
       <div class="err" id="json-err"></div>
     `;
@@ -222,12 +228,12 @@ export class McFrameCardEditor extends HTMLElement {
     ta?.addEventListener("change", () => {
       try {
         const parsed = JSON.parse(ta.value);
-        if (!Array.isArray(parsed)) throw new Error("Ha de ser un array de targetes.");
+        if (!Array.isArray(parsed)) throw new Error(t(this._hass, "editor.common.json_array_error"));
         errEl.textContent = "";
         this._lastCardsJson = JSON.stringify(parsed);
         this._emit({ ...this._config, cards: parsed });
       } catch (e) {
-        errEl.textContent = `Error JSON: ${e.message}`;
+        errEl.textContent = `${t(this._hass, "editor.common.json_parse_error")} ${e.message}`;
       }
     });
   }

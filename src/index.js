@@ -1,3 +1,4 @@
+import { t } from "./core/i18n.js";
 import { CARD_VERSION } from "./core/telemetry.js";
 import { McPanelCard } from "./cards/mc-panel-card.js";
 import { McFrameCard } from "./cards/mc-frame-card.js";
@@ -24,14 +25,14 @@ if (typeof window !== "undefined") {
   };
   registerMeta({
     type: "mc-panel-card",
-    name: "4Xlabs Monochrome Cyberpunk Panel",
-    description: "Targeta modular monocroma (Ordnance, Manifest, Swiss Hex Matrix i E-Ink Alert) amb xamflans a 45°, hex viu, DataMatrix i barcode SVG.",
+    name: t(null, "meta.panel_card_name"),
+    description: t(null, "meta.panel_card_description"),
     preview: true,
   });
   registerMeta({
     type: "mc-frame-card",
-    name: "4Xlabs Monochrome Cyberpunk Frame",
-    description: "Xassís embolcallant amb xamflans a 45°, capçalera esglaonada, marques de registre i peu hex/barcode per a qualsevol targeta de Home Assistant.",
+    name: t(null, "meta.frame_card_name"),
+    description: t(null, "meta.frame_card_description"),
     preview: true,
   });
   // eslint-disable-next-line no-console

@@ -11,8 +11,8 @@ Inclou dues targetes amb editor visual natiu (**`custom:mc-panel-card`** i **`cu
 ## Estat del projecte
 
 - **Maduresa:** projecte mantingut (primera versió verificada localment).
-- **Versió interna:** `0.1.3`.
-- **Funciona:** targeta `mc-panel-card` (4 arquetips: `ordnance`, `manifest`, `hex-matrix`, `alert`), targeta embolcall `mc-frame-card` (`stepped` a 45° exactes amb filet paral·lel compensat, `ordnance`, `manifest`, amb mode `seamless_children`), codi de barres Code 128B adaptatiu a l’amplada, visors hex rotatius, editors visuals natius (incloent selector i editor de targetes filles a `mc-frame-card`), disseny responsiu amb `@container`, proves unitàries, validador d’integritat i previsualitzacions renderitzades amb Chromium.
+- **Versió interna:** `0.2.0`.
+- **Funciona:** targeta `mc-panel-card` (4 arquetips: `ordnance`, `manifest`, `hex-matrix`, `alert`), targeta embolcall `mc-frame-card` (`stepped` a 45° exactes amb filet paral·lel compensat, `ordnance`, `manifest`, amb mode `seamless_children`), codi de barres Code 128B adaptatiu a l’amplada, visors hex rotatius, internacionalització automàtica (`ca` i `en`, amb reserva en anglès), editors visuals natius (incloent selector i editor de targetes filles a `mc-frame-card`), disseny responsiu amb `@container`, proves unitàries, validador d’integritat i previsualitzacions renderitzades amb Chromium.
 - **Pendent:** verificació en viu de la instal·lació via HACS des del mirror públic de GitHub sobre una instància de Home Assistant 2026.12.
 
 ## Instal·lació i execució ràpida
@@ -30,10 +30,11 @@ Per instal·lar a Home Assistant via HACS (Plugin) o manualment amb `/local/4xla
 ## Documentació
 
 1. [Guia d’instal·lació i configuració](docs/guides/install.md) — instal·lació via HACS, instal·lació manual i ús de l’editor visual.
-2. [Referència de targetes i opcions](docs/reference/cards-reference.md) — paràmetres, arquetips, tokens `--mc-*` i exemples YAML de `mc-panel-card` i `mc-frame-card`.
-3. [Decisions de disseny](docs/decision-log.md) — separació respecte al tema, Web Components sense dependències i estratègia de xamflans i editors.
-4. [Fonts i referències](docs/SOURCES.md) — identitat visual 4Xlabs, API de Lovelace Custom Cards i HACS.
-5. [Context de treball](docs/PROJECT_CONTEXT.md) — estat actual i següents passos.
+2. [Guia de traduccions i creació d’idiomes](docs/guides/translations.md) — plantilla JSON, descripció de tots els camps i consells per afegir idiomes nous.
+3. [Referència de targetes i opcions](docs/reference/cards-reference.md) — paràmetres, arquetips, tokens `--mc-*` i exemples YAML de `mc-panel-card` i `mc-frame-card`.
+4. [Decisions de disseny](docs/decision-log.md) — separació respecte al tema, Web Components sense dependències i estratègia d’idiomes, xamflans i editors.
+5. [Fonts i referències](docs/SOURCES.md) — identitat visual 4Xlabs, API de Lovelace Custom Cards i HACS.
+6. [Context de treball](docs/PROJECT_CONTEXT.md) — estat actual i següents passos.
 
 ## Estructura del repositori
 
@@ -50,7 +51,8 @@ Per instal·lar a Home Assistant via HACS (Plugin) o manualment amb `/local/4xla
 │   ├── build.mjs
 │   └── build-preview.mjs
 ├── src/
-│   ├── core/            # Telemetria, codificació hex, SVG i accions HA
+│   ├── core/            # Telemetria, i18n, codificació hex, SVG i accions HA
+│   ├── locales/         # Fitxers d’idioma (ca.json, en.json)
 │   ├── cards/           # mc-panel-card i mc-frame-card
 │   ├── editors/         # Editors visuals amb ha-form
 │   └── index.js
@@ -61,7 +63,9 @@ Per instal·lar a Home Assistant via HACS (Plugin) o manualment amb `/local/4xla
     ├── PROJECT_CONTEXT.md
     ├── SOURCES.md
     ├── decision-log.md
-    ├── guides/install.md
+    ├── guides/
+    │   ├── install.md
+    │   └── translations.md
     ├── reference/cards-reference.md
     └── screenshots/
 ```

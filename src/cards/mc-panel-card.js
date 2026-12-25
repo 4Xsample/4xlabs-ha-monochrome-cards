@@ -1,3 +1,4 @@
+import { t } from "../core/i18n.js";
 import {
   JP_GLYPHS,
   buildDataMatrixBits,
@@ -421,7 +422,7 @@ export class McPanelCard extends HTMLElement {
 
   setConfig(config) {
     if (!config || typeof config !== "object") {
-      throw new Error("Cal una configuració vàlida per a mc-panel-card.");
+      throw new Error(t(this._hass, "card.invalid_panel_config"));
     }
     this._config = {
       archetype: "ordnance",
@@ -823,7 +824,7 @@ export class McPanelCard extends HTMLElement {
 
             ${c.action_text ? `
               <div class="al-action-box">
-                <div class="al-action-head">// ${escapeHtml(c.action_header || "ACCIÓ")}</div>
+                <div class="al-action-head">// ${escapeHtml(c.action_header || t(this._hass, "card.action_default_header"))}</div>
                 <div class="al-action-body">
                   <span style="font-size:12px;font-weight:900;color:var(--ink);letter-spacing:0.04em;">${escapeHtml(c.action_text)}</span>
                   <span style="font-size:16px;font-weight:900;color:var(--ink);">&gt;&gt;</span>

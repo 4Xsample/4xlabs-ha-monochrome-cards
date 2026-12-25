@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "panel_card_name": "4Xlabs Monochrome Cyberpunk Panel",
+    "panel_card_description": "Modular monochrome card (Ordnance, Manifest, Swiss Hex Matrix, and Alert Frame) with 45-degree chamfers, live DataMatrix, Code 128B barcode, and rotating hex bytes.",
+    "frame_card_name": "4Xlabs Monochrome Cyberpunk Frame",
+    "frame_card_description": "Industrial 45-degree chamfered chassis wrapper with stepped header, registration marks, rotating hex footer, and Code 128B barcode for any Home Assistant card."
+  },
+  "card": {
+    "action_default_header": "ACTION",
+    "invalid_panel_config": "A valid configuration object is required for mc-panel-card.",
+    "invalid_frame_config": "A valid configuration object is required for mc-frame-card."
+  },
+  "editor": {
+    "common": {
+      "chamfer_auto": "Automatic (by archetype)",
+      "chamfer_oct": "Octagonal (4 corners 45°)",
+      "chamfer_asym": "Asymmetric (top-right / bottom-left)",
+      "chamfer_asym_rev": "Reverse asymmetric (top-left / bottom-right)",
+      "chamfer_step": "Single top-right notch",
+      "chamfer_rect": "Straight (0px)",
+      "json_array_error": "Must be a JSON array of card objects.",
+      "json_parse_error": "JSON error:"
+    },
+    "panel": {
+      "section_general": "General settings and visual style",
+      "section_metrics": "Metrics",
+      "section_flags": "Binary flags",
+      "archetype_ordnance": "Mil-Spec Ordnance (octagonal + DataMatrix)",
+      "archetype_manifest": "Thermal Logistics Manifest (label + barcode)",
+      "archetype_hex_matrix": "Swiss Hex Matrix (2/3 grid + hex memory)",
+      "archetype_alert": "Alert Frame (stepped 45° header + crosshairs)",
+      "fields": {
+        "archetype": "Visual archetype",
+        "title": "Title / Identifier",
+        "code": "Technical code",
+        "subtitle": "Subtitle",
+        "jp_tag": "Japanese micro-glyph (e.g. 機密 / 出荷)",
+        "chamfer": "45° chamfer style",
+        "chamfer_size": "Chamfer size (px)",
+        "hero_entity": "Hero entity",
+        "hero_label": "Hero label",
+        "status_entity": "Online/offline status entity",
+        "lock_entity": "Lock state entity",
+        "activity_entity": "Activity / running app entity",
+        "alert_entity": "Alert / reboot entity",
+        "negative_header": "Inverted header",
+        "hatch_bands": "45° diagonal hatch bands",
+        "hex_dump": "Rotating hex byte array",
+        "datamatrix": "Live 2D DataMatrix SVG",
+        "barcode": "Adaptive Code 128B barcode",
+        "jp_glyphs": "1980s Japanese micro-glyphs",
+        "registration_marks": "Registration crosshairs (+)",
+        "signature": "4Xsample signature",
+        "action_header": "Action box header (Alert)",
+        "action_text": "Action box text (Alert)",
+        "tap_action": "Tap action",
+        "hold_action": "Hold action"
+      },
+      "metric": {
+        "code": "Code",
+        "label": "Label",
+        "jp": "JP glyph",
+        "entity": "Entity",
+        "secondary_entity": "Secondary entity (e.g. °C)",
+        "min": "Min",
+        "max": "Max",
+        "alert_above": "Alert >=",
+        "add": "+ Add metric",
+        "remove": "Remove metric",
+        "default_label": "METRIC"
+      },
+      "flag": {
+        "label": "Label (3-4 chars)",
+        "entity": "Switch / binary entity",
+        "add": "+ Add flag",
+        "remove": "Remove flag"
+      }
+    },
+    "frame": {
+      "section_chassis": "Monochrome Cyberpunk chassis",
+      "section_children": "Cards inside chassis",
+      "style_stepped": "Stepped 45° (industrial chassis)",
+      "style_ordnance": "Mil-Spec Octagonal",
+      "style_manifest": "Asymmetric Thermal Label",
+      "fallback_hint": "Fallback editor outside Home Assistant (HA loads the native visual card picker).",
+      "fields": {
+        "frame_style": "Chassis style",
+        "title": "Header title",
+        "code": "Module code",
+        "jp_tag": "Japanese micro-glyph",
+        "chamfer": "45° chamfer",
+        "negative_header": "Inverted header",
+        "hatch_bands": "45° diagonal hatch bands",
+        "hex_dump": "Rotating hex footer",
+        "barcode": "Code 128B barcode SVG",
+        "registration_marks": "Registration crosshairs (+)",
+        "signature": "4Xsample signature",
+        "seamless_children": "Seamless child cards (no inner border)"
+      }
+    }
+  }
+}

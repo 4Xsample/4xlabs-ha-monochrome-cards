@@ -22,3 +22,10 @@
 - **Context:** aplicar `border` i `clip-path: polygon(...)` al mateix node HTML retalla la vora en les diagonals.
 - **Decisió:** emprar un contenidor exterior pintat amb `var(--ink)` i `padding` igual al gruix de la vora, que envolta un contenidor interior amb el polígon retallat en `var(--paper)`.
 - **Conseqüències:** vora contínua i nítida sobre tots els xamflans sense recórrer a `filter: drop-shadow` ni imatges de fons.
+
+## 2026-12-25 · Internacionalització per fitxers JSON incrustats al bundle
+
+- **Estat:** adoptada (`v0.2.0`).
+- **Context:** la distribució via HACS empaqueta el plugin en un únic fitxer JS (`dist/4xlabs-monochrome-cards.js`); carregar JSON d’idiomes per `fetch` en temps d’execució depèn de rutes fràgils entre HACS i `/local/`.
+- **Decisió:** mantenir fitxers d’idioma independents a `src/locales/*.json` (`ca.json` i `en.json` com a reserva universal), incrustar-los automàticament al bundle des de `scripts/build.mjs` i llegir `hass.locale.language` a `src/core/i18n.js`, amb prova automàtica de paritat de claus.
+- **Conseqüències:** afegir un idioma nou és només crear un JSON i recompilar; zero peticions HTTP addicionals i cap traducció incompleta possible sense fer fallar `npm test`.
