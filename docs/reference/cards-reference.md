@@ -1,6 +1,6 @@
 # Referència de targetes — 4Xlabs Monochrome Cyberpunk Cards
 
-Data de verificació: **25 de desembre de 2026** (v0.1.2).
+Data de verificació: **25 de desembre de 2026** (v0.1.3).
 
 **Índex:** [Tokens CSS compatibilitzats](#tokens-css-compatibilitzats) · [`custom:mc-panel-card`](#custommc-panel-card) · [Arquetips de `mc-panel-card`](#arquetips-de-mc-panel-card) · [`custom:mc-frame-card`](#custommc-frame-card) · [Accions i interacció](#accions-i-interacció) · [Notes d’ús](#notes-dús)
 

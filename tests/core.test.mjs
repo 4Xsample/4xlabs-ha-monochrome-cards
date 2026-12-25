@@ -165,8 +165,8 @@ test("Code 128B table and SVG round-trip decode cleanly for all width tiers", ()
       x: Number(m[1]),
       w: Number(m[2]),
     }));
-    // Quiet zone starts at x=10
-    assert.equal(bars[0].x, 10);
+    // Quiet zone starts at x=2 (card padding supplies outer scanner quiet zone)
+    assert.equal(bars[0].x, 2);
     // Reconstruct bar/space module widths
     const runs = [];
     for (let i = 0; i < bars.length; i++) {

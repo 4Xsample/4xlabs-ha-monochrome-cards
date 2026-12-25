@@ -1,4 +1,4 @@
-export const CARD_VERSION = "0.1.2";
+export const CARD_VERSION = "0.1.3";
 
 const HEX_RING_BYTES = Object.freeze([
   0x68, 0x74, 0x74, 0x70, 0x73, 0x3a, 0x2f, 0x2f,

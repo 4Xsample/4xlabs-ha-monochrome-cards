@@ -80,7 +80,7 @@ export function encodeCode128B(text) {
 export function generateBarcodeSvg(widthPx = 360, height = 22, explicitText = null) {
   const payload = explicitText ?? selectBarcodePayload(widthPx);
   const codes = encodeCode128B(payload);
-  const quiet = 10;
+  const quiet = 2;
   let x = quiet;
   const rects = [];
   for (const code of codes) {
@@ -94,7 +94,7 @@ export function generateBarcodeSvg(widthPx = 360, height = 22, explicitText = nu
     }
   }
   const totalWidth = x + quiet;
-  return `<svg viewBox="0 0 ${totalWidth} ${height}" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" class="mc-barcode" aria-hidden="true">${rects.join("")}</svg>`;
+  return `<svg viewBox="0 0 ${totalWidth} ${height}" preserveAspectRatio="none" shape-rendering="crispEdges" class="mc-barcode" aria-hidden="true">${rects.join("")}</svg>`;
 }
 
 export function generateDataMatrixSvg(bits, pxSize = 32) {
