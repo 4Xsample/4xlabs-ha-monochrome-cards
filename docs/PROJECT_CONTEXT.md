@@ -2,9 +2,8 @@
 
 ## Estat actual
 
-Primera versió `0.1.0` implementada, compilada a `dist/4xlabs-monochrome-cards.js`, verificada amb proves unitàries (`node:test`), validador de contracte/higiene i previsualitzacions renderitzades amb Chromium en mode fòsfor verd i en mode paper tèrmic B/N.
+Versió `0.1.1` implementada, compilada a `dist/4xlabs-monochrome-cards.js`, verificada amb proves unitàries (`node:test`), validador de contracte/higiene i previsualitzacions renderitzades amb Chromium en mode fòsfor verd i en mode paper tèrmic B/N. Inclou esglaonat geomètric exacte a 45° en píxels, editor visual natiu de targetes filles dins `mc-frame-card` i integració `seamless_children`.
 
 ## Següent increment
 
-- Provar la instal·lació real via HACS sobre una instància de Home Assistant i revisar l’editor visual `<ha-form>` en mòbil i escriptori.
-- Valorar suport d’editor visual natiu (`hui-card-picker`) dins `mc-frame-card-editor` per afegir targetes filles sense editar JSON/YAML.
+- Provar en viu la instal·lació via HACS i la integració de targetes filles heterogènies dins `mc-frame-card` en mòbil i escriptori.

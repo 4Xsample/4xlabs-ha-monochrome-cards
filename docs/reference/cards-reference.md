@@ -1,6 +1,6 @@
 # Referència de targetes — 4Xlabs Monochrome Cyberpunk Cards
 
-Data de verificació: **25 de desembre de 2026** (v0.1.0).
+Data de verificació: **25 de desembre de 2026** (v0.1.1).
 
 **Índex:** [Tokens CSS compatibilitzats](#tokens-css-compatibilitzats) · [`custom:mc-panel-card`](#custommc-panel-card) · [Arquetips de `mc-panel-card`](#arquetips-de-mc-panel-card) · [`custom:mc-frame-card`](#custommc-frame-card) · [Accions i interacció](#accions-i-interacció) · [Notes d’ús](#notes-dús)
 
@@ -128,7 +128,8 @@ Targeta embolcall que encapsula qualsevol targeta nativa o de HACS dins un xass�
 | `barcode` | boolean | `false` | Afegeix un codi de barres SVG al peu. |
 | `registration_marks` | boolean | `true` | Marques `+` exteriors (`stepped`). |
 | `signature` | boolean | `false` | Signatura vectorial `4Xsample` al peu. |
-| `cards` | list | `[]` | Llista de configuracions de targetes filles de HA. |
+| `seamless_children` | boolean | `true` | Fa transparent el fons i posa a `0px` la vora de les targetes filles per evitar doble caixa. |
+| `cards` | list | `[]` | Llista de configuracions de targetes filles de HA (editable visualment dins l’editor de la targeta). |
 
 ### Exemple YAML
 

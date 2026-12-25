@@ -8,7 +8,7 @@ const FRAME_EDITOR_SCHEMA = [
       select: {
         mode: "dropdown",
         options: [
-          { value: "stepped", label: "Esglaonat 45° (estil LilyGO T5)" },
+          { value: "stepped", label: "Esglaonat 45° (xassís industrial)" },
           { value: "ordnance", label: "Mil-Spec Octogonal" },
           { value: "manifest", label: "Etiqueta Tèrmica Asimètrica" },
         ],
@@ -49,6 +49,7 @@ const FRAME_EDITOR_SCHEMA = [
       { name: "barcode", selector: { boolean: {} } },
       { name: "registration_marks", selector: { boolean: {} } },
       { name: "signature", selector: { boolean: {} } },
+      { name: "seamless_children", selector: { boolean: {} } },
     ],
   },
   {
@@ -69,6 +70,7 @@ const FRAME_LABELS = {
   barcode: "Codi de barres SVG",
   registration_marks: "Marques de registre (+)",
   signature: "Signatura 4Xsample",
+  seamless_children: "Integrar targetes filles (sense doble vora)",
   hex_entities: "Entitats per alimentar el hex del peu",
 };
 
@@ -76,19 +78,35 @@ export class McFrameCardEditor extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-    this._config = {};
+    this._config = { cards: [], hex_entities: [] };
     this._hass = null;
+    this._lovelace = null;
+    this._mounted = false;
+    this._haForm = null;
+    this._stackEditor = null;
+    this._stackLoading = false;
+    this._lastCardsJson = "";
   }
 
   setConfig(config) {
     this._config = { cards: [], hex_entities: [], ...config };
-    this._render();
+    if (!this._mounted) {
+      this._mount();
+    } else {
+      this._syncForm();
+      this._syncStackEditor();
+    }
   }
 
   set hass(hass) {
     this._hass = hass;
-    const form = this.shadowRoot?.querySelector("ha-form");
-    if (form) form.hass = hass;
+    if (this._haForm) this._haForm.hass = hass;
+    if (this._stackEditor) this._stackEditor.hass = hass;
+  }
+
+  set lovelace(lovelace) {
+    this._lovelace = lovelace;
+    if (this._stackEditor) this._stackEditor.lovelace = lovelace;
   }
 
   _emit(next) {
@@ -96,10 +114,8 @@ export class McFrameCardEditor extends HTMLElement {
     fireEvent(this, "config-changed", { config: next });
   }
 
-  _render() {
+  _mount() {
     if (!this.shadowRoot) return;
-    const cardsJson = JSON.stringify(this._config.cards || [], null, 2);
-
     this.shadowRoot.innerHTML = `
       <style>
         :host { display: block; font-family: var(--ha-font-family-body, sans-serif); }
@@ -114,14 +130,13 @@ export class McFrameCardEditor extends HTMLElement {
         <div id="ha-form-host"></div>
       </div>
       <div class="box">
-        <div class="hdr">Targetes filles (JSON / YAML)</div>
-        <div class="hint">Defineix les targetes que van dins del xassís (o edita l'array cards directament a l'editor de codi YAML de HA).</div>
-        <textarea id="cards-json">${escapeHtml(cardsJson)}</textarea>
-        <div class="err" id="json-err"></div>
+        <div class="hdr">Targetes dins del xassís</div>
+        <div id="children-host"></div>
       </div>
     `;
+    this._mounted = true;
 
-    const host = this.shadowRoot.getElementById("ha-form-host");
+    const formHost = this.shadowRoot.getElementById("ha-form-host");
     if (typeof customElements !== "undefined" && customElements.get("ha-form")) {
       const form = document.createElement("ha-form");
       form.hass = this._hass;
@@ -131,16 +146,90 @@ export class McFrameCardEditor extends HTMLElement {
       form.addEventListener("value-changed", (ev) => {
         this._emit({ ...this._config, ...(ev.detail?.value || {}) });
       });
-      host.appendChild(form);
+      formHost.appendChild(form);
+      this._haForm = form;
     }
 
-    const ta = this.shadowRoot.getElementById("cards-json");
-    const errEl = this.shadowRoot.getElementById("json-err");
+    this._initStackEditor();
+  }
+
+  _syncForm() {
+    if (this._haForm) {
+      this._haForm.data = this._config;
+      if (this._hass) this._haForm.hass = this._hass;
+    }
+  }
+
+  async _initStackEditor() {
+    if (this._stackEditor || this._stackLoading) return;
+    const host = this.shadowRoot?.getElementById("children-host");
+    if (!host) return;
+
+    if (typeof window !== "undefined" && typeof window.loadCardHelpers === "function") {
+      this._stackLoading = true;
+      try {
+        const helpers = await window.loadCardHelpers();
+        const vstack = await helpers.createCardElement({ type: "vertical-stack", cards: [] });
+        if (vstack?.constructor && typeof vstack.constructor.getConfigElement === "function") {
+          const stackEditor = await vstack.constructor.getConfigElement();
+          stackEditor.hass = this._hass;
+          stackEditor.lovelace = this._lovelace;
+          const cards = Array.isArray(this._config.cards) ? this._config.cards : [];
+          this._lastCardsJson = JSON.stringify(cards);
+          stackEditor.setConfig({ type: "vertical-stack", cards });
+          stackEditor.addEventListener("config-changed", (ev) => {
+            ev.stopPropagation();
+            const updatedCards = ev.detail?.config?.cards;
+            if (Array.isArray(updatedCards)) {
+              this._lastCardsJson = JSON.stringify(updatedCards);
+              this._emit({ ...this._config, cards: updatedCards });
+            }
+          });
+          host.innerHTML = "";
+          host.appendChild(stackEditor);
+          this._stackEditor = stackEditor;
+          return;
+        }
+      } catch (_err) {
+        // Fall through to JSON fallback below
+      } finally {
+        this._stackLoading = false;
+      }
+    }
+
+    // Fallback when running outside Home Assistant runtime
+    this._renderJsonFallback(host);
+  }
+
+  _syncStackEditor() {
+    const cards = Array.isArray(this._config.cards) ? this._config.cards : [];
+    const nextJson = JSON.stringify(cards);
+    if (nextJson === this._lastCardsJson) return;
+    this._lastCardsJson = nextJson;
+    if (this._stackEditor) {
+      this._stackEditor.setConfig({ type: "vertical-stack", cards });
+    } else {
+      const ta = this.shadowRoot?.getElementById("cards-json");
+      if (ta) ta.value = JSON.stringify(cards, null, 2);
+    }
+  }
+
+  _renderJsonFallback(host) {
+    const cardsJson = JSON.stringify(this._config.cards || [], null, 2);
+    this._lastCardsJson = JSON.stringify(this._config.cards || []);
+    host.innerHTML = `
+      <div class="hint">Editor de reserva fora de Home Assistant (a HA es carrega l'editor visual natiu de targetes).</div>
+      <textarea id="cards-json">${escapeHtml(cardsJson)}</textarea>
+      <div class="err" id="json-err"></div>
+    `;
+    const ta = host.querySelector("#cards-json");
+    const errEl = host.querySelector("#json-err");
     ta?.addEventListener("change", () => {
       try {
         const parsed = JSON.parse(ta.value);
         if (!Array.isArray(parsed)) throw new Error("Ha de ser un array de targetes.");
         errEl.textContent = "";
+        this._lastCardsJson = JSON.stringify(parsed);
         this._emit({ ...this._config, cards: parsed });
       } catch (e) {
         errEl.textContent = `Error JSON: ${e.message}`;

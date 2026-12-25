@@ -31,27 +31,41 @@ const FRAME_CSS = `
   .fr-title { font-size: 13px; font-weight: 900; letter-spacing: 0.08em; }
   .fr-code { font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; opacity: 0.85; }
   .fr-step-bar {
+    height: 40px;
     background: var(--ink);
     color: var(--inv);
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    padding: 7px 12px 10px 12px;
-    clip-path: polygon(0 0, 100% 0, 100% 62%, 66% 62%, 58% 100%, 0 100%);
+    padding: 9px 12px 0 12px;
+    clip-path: polygon(0 0, 100% 0, 100% 26px, calc(62% + 14px) 26px, 62% 40px, 0 40px);
   }
-  .fr-step-line { height: 9px; margin-top: -5px; margin-bottom: 4px; }
-  .fr-step-line svg { width: 100%; height: 100%; display: block; color: var(--ink); }
+  .fr-step-line {
+    height: 16px;
+    margin-top: -10px;
+    margin-bottom: 6px;
+    background: var(--ink);
+    clip-path: polygon(0 14px, 62% 14px, calc(62% + 14px) 0, 100% 0, 100% 1.5px, calc(62% + 14.6px) 1.5px, calc(62% + 0.6px) 15.5px, 0 15.5px);
+  }
   .fr-body {
     padding: 10px 12px;
     display: grid;
     gap: 8px;
     position: relative;
   }
-  .fr-body ::slotted(*), .fr-slot > * {
+  .fr-slot { display: grid; gap: 8px; }
+  .fr-slot > * {
     --ha-card-border-radius: 0px;
     --ha-card-box-shadow: none;
   }
-  .fr-slot { display: grid; gap: 8px; }
+  .fr-slot.seamless > * {
+    --ha-card-background: transparent;
+    --card-background-color: transparent;
+    --ha-card-border-width: 0px;
+    --ha-card-border-color: transparent;
+    --ha-card-border-radius: 0px;
+    --ha-card-box-shadow: none;
+  }
   .fr-foot {
     border-top: 1px solid var(--rule);
     padding: 7px 12px 9px 14px;
@@ -113,6 +127,7 @@ export class McFrameCard extends HTMLElement {
       barcode: true,
       registration_marks: true,
       signature: true,
+      seamless_children: true,
       hex_entities: [],
       cards: [],
     };
@@ -134,6 +149,7 @@ export class McFrameCard extends HTMLElement {
       barcode: false,
       registration_marks: true,
       signature: false,
+      seamless_children: true,
       hex_entities: [],
       cards: config.cards || (config.card ? [config.card] : []),
       ...config,
@@ -197,11 +213,7 @@ export class McFrameCard extends HTMLElement {
           <span class="fr-title">// ${escapeHtml(c.title)}</span>
           <span class="fr-code">${escapeHtml(c.code)}${jp}</span>
         </div>
-        <div class="fr-step-line">
-          <svg viewBox="0 0 300 9" preserveAspectRatio="none" aria-hidden="true">
-            <polyline points="0,8 176,8 198,1 300,1" fill="none" stroke="currentColor" stroke-width="1.4"/>
-          </svg>
-        </div>
+        <div class="fr-step-line" aria-hidden="true"></div>
       `;
     } else {
       headerHtml = `
@@ -222,7 +234,7 @@ export class McFrameCard extends HTMLElement {
           ${hatchTop}
           <div class="fr-body">
             ${lugs}
-            <div class="fr-slot" id="slot"></div>
+            <div class="fr-slot ${c.seamless_children !== false ? "seamless" : ""}" id="slot"></div>
           </div>
           <div class="fr-foot" id="footer"></div>
         </div>

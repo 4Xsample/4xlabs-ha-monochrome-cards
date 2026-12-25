@@ -236,7 +236,7 @@ const PANEL_CSS = `
   }
   .sw-hex-lines { font-size: 9px; line-height: 1.55; letter-spacing: 0.04em; }
 
-  /* E-INK ALERT FRAME (LilyGO T5 reference) */
+  /* E-INK ALERT FRAME */
   .al-outer-wrap {
     position: relative;
     padding: 12px;
@@ -256,23 +256,23 @@ const PANEL_CSS = `
   }
   .al-step-wrap { position: relative; margin-bottom: 8px; }
   .al-step-bar {
+    height: 40px;
     background: var(--ink);
     color: var(--inv);
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    padding: 7px 10px 10px 10px;
-    clip-path: polygon(0 0, 100% 0, 100% 62%, 66% 62%, 58% 100%, 0 100%);
+    padding: 9px 10px 0 10px;
+    clip-path: polygon(0 0, 100% 0, 100% 26px, calc(62% + 14px) 26px, 62% 40px, 0 40px);
   }
   .al-step-title { font-size: 14px; font-weight: 900; letter-spacing: 0.08em; line-height: 1.1; }
-  .al-step-code { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.9; }
+  .al-step-code { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.9; line-height: 1.1; }
   .al-step-hairline {
-    height: 9px;
-    margin-top: -5px;
-    position: relative;
-    overflow: hidden;
+    height: 16px;
+    margin-top: -10px;
+    background: var(--ink);
+    clip-path: polygon(0 14px, 62% 14px, calc(62% + 14px) 0, 100% 0, 100% 1.5px, calc(62% + 14.6px) 1.5px, calc(62% + 0.6px) 15.5px, 0 15.5px);
   }
-  .al-step-hairline svg { width: 100%; height: 100%; display: block; color: var(--ink); }
   .al-center-outer {
     position: relative;
     margin: 9px 0;
@@ -733,11 +733,7 @@ export class McPanelCard extends HTMLElement {
                 <span class="al-step-title">// ${escapeHtml(c.title)}</span>
                 <span class="al-step-code">${escapeHtml(c.code || "SYS_01")}</span>
               </div>
-              <div class="al-step-hairline">
-                <svg viewBox="0 0 300 9" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline points="0,8 176,8 198,1 300,1" fill="none" stroke="currentColor" stroke-width="1.4"/>
-                </svg>
-              </div>
+              <div class="al-step-hairline" aria-hidden="true"></div>
             </div>
 
             ${c.hatch_bands !== false ? `<div class="mc-hatch" style="height:8px;margin-bottom:8px;"></div>` : ""}
