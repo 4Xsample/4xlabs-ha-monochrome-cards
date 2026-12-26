@@ -317,6 +317,8 @@ test("extractReleaseNotes parses CHANGELOG.md sections cleanly", () => {
   const notes = extractReleaseNotes(changelog, "v0.2.0");
   assert.ok(notes.includes("### Afegit"), "Expected ### Afegit in v0.2.0 release notes");
   assert.ok(!notes.includes("## [v0.1.3]"), "Should stop before previous version heading");
+  const preNotes = extractReleaseNotes(changelog, "v0.3.0-beta.1");
+  assert.ok(preNotes.includes("mc-status-card"), "Prerelease tags should fall back to [Unreleased] notes");
   assert.equal(extractReleaseNotes(changelog, "v9.9.9"), "");
 });
 

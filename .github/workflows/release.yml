@@ -32,8 +32,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          PRERELEASE_FLAG=""
+          if [[ "${GITHUB_REF_NAME}" == *-* ]]; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
           if [ "${{ steps.notes.outputs.has_notes }}" = "true" ]; then
-            gh release create "${GITHUB_REF_NAME}" dist/4xlabs-monochrome-cards.js --title "${GITHUB_REF_NAME}" --notes-file /tmp/release-notes.md
+            gh release create "${GITHUB_REF_NAME}" dist/4xlabs-monochrome-cards.js --title "${GITHUB_REF_NAME}" --notes-file /tmp/release-notes.md ${PRERELEASE_FLAG}
           else
-            gh release create "${GITHUB_REF_NAME}" dist/4xlabs-monochrome-cards.js --title "${GITHUB_REF_NAME}" --generate-notes
+            gh release create "${GITHUB_REF_NAME}" dist/4xlabs-monochrome-cards.js --title "${GITHUB_REF_NAME}" --generate-notes ${PRERELEASE_FLAG}
           fi

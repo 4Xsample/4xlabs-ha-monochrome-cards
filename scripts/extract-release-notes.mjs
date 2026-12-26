@@ -5,21 +5,27 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-export function extractReleaseNotes(changelogText, tagOrVersion) {
-  const clean = String(tagOrVersion || "").trim().replace(/^v/i, "");
-  if (!clean) return "";
-  const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const headerRe = new RegExp(`^##\\s+\\[?v?${escaped}\\]?(?:\\s|$)`, "m");
+function extractSectionByHeader(changelogText, headerRe) {
   const match = headerRe.exec(changelogText);
   if (!match) return "";
-
   const afterHeaderIdx = changelogText.indexOf("\n", match.index);
   if (afterHeaderIdx === -1) return "";
-
   const rest = changelogText.slice(afterHeaderIdx + 1);
   const nextHeading = /^##\s+/m.exec(rest);
   const section = nextHeading ? rest.slice(0, nextHeading.index) : rest;
   return section.trim();
+}
+
+export function extractReleaseNotes(changelogText, tagOrVersion) {
+  const clean = String(tagOrVersion || "").trim().replace(/^v/i, "");
+  if (!clean) return "";
+  const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const exact = extractSectionByHeader(changelogText, new RegExp(`^##\\s+\\[?v?${escaped}\\]?(?:\\s|$)`, "m"));
+  if (exact) return exact;
+  if (clean.includes("-")) {
+    return extractSectionByHeader(changelogText, /^##\s+\[?Unreleased\]?(?:\s|$)/im);
+  }
+  return "";
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
