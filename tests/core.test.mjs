@@ -4,6 +4,13 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getAvailableLanguages, resolveLanguage, t } from "../src/core/i18n.js";
+import {
+  evaluateAlertCondition,
+  evaluateRule,
+  evaluateRules,
+  readEntityDisplay,
+  resolveGenericStatus,
+} from "../src/core/rules.js";
 import { extractReleaseNotes } from "../scripts/extract-release-notes.mjs";
 import {
   buildDataMatrixBits,
@@ -229,9 +236,60 @@ test("i18n resolves Home Assistant languages with clean English fallback", () =>
   assert.equal(resolveLanguage({ locale: { language: "ca-ES" } }), "ca");
   assert.equal(resolveLanguage({ language: "en-GB" }), "en");
   assert.equal(resolveLanguage({ locale: { language: "zz" } }), "en");
-  assert.equal(t({ locale: { language: "ca" } }, "editor.panel.section_metrics"), "Mètriques");
-  assert.equal(t({ locale: { language: "en" } }, "editor.panel.section_metrics"), "Metrics");
-  assert.equal(t({ locale: { language: "zz" } }, "editor.panel.section_metrics"), "Metrics");
+  assert.equal(t({ locale: { language: "ca" } }, "editor.panel.section_items"), "Elements del panell");
+  assert.equal(t({ locale: { language: "en" } }, "editor.panel.section_items"), "Panel items");
+  assert.equal(t({ locale: { language: "zz" } }, "editor.panel.section_items"), "Panel items");
+});
+
+test("rules engine handles inverter multi-entity status and threshold inversion", () => {
+  const hass = {
+    states: {
+      "sensor.inv_soc": { state: "18", attributes: { unit_of_measurement: "%", friendly_name: "Battery SoC" } },
+      "sensor.inv_batt_power": { state: "-850", attributes: { unit_of_measurement: "W" } },
+      "sensor.inv_grid_power": { state: "1200", attributes: { unit_of_measurement: "W" } },
+      "sensor.dryer_state": { state: "drying", attributes: { phase: "heat", friendly_name: "Dryer" } },
+    },
+  };
+
+  const soc = readEntityDisplay(hass, "sensor.inv_soc");
+  assert.equal(soc.formatted, "18%");
+  assert.equal(soc.friendlyName, "Battery SoC");
+
+  const attrRead = readEntityDisplay(hass, "sensor.dryer_state", { attribute: "phase" });
+  assert.equal(attrRead.raw, "heat");
+
+  assert.equal(evaluateRule(hass, { op: "lt", value: "20" }, "sensor.inv_soc"), true);
+  assert.equal(evaluateRule(hass, { op: "gte", value: "20" }, "sensor.inv_soc"), false);
+  assert.equal(evaluateRule(hass, { op: "contains", value: "DRY" }, "sensor.dryer_state"), true);
+
+  const inverterRules = [
+    { entity: "sensor.inv_batt_power", op: "gt", value: "50", label: "CÀRREGA" },
+    { entity: "sensor.inv_batt_power", op: "lt", value: "-50", label: "DESCÀRREGA" },
+    { entity: "sensor.inv_grid_power", op: "gt", value: "50", label: "IMPORT" },
+    { entity: "sensor.inv_grid_power", op: "lt", value: "-50", label: "EXPORT" },
+  ];
+  const res = evaluateRules(hass, inverterRules, "sensor.inv_soc");
+  assert.equal(res.matched, true);
+  assert.equal(res.label, "DESCÀRREGA");
+
+  const st = resolveGenericStatus(hass, {
+    entity: "sensor.inv_soc",
+    status_rules: inverterRules,
+  });
+  assert.equal(st.label, "DESCÀRREGA");
+
+  const isLowBatt = evaluateAlertCondition(hass, { entity: "sensor.inv_soc", alert_below: 20 });
+  assert.equal(isLowBatt, true);
+
+  // Generic status_entity without rules displays real HA state
+  const dryerSt = resolveGenericStatus(hass, { status_entity: "sensor.dryer_state" });
+  assert.equal(dryerSt.label, "DRYING");
+
+  // Non-numeric strings with leading digits (durations, dates, IPs) must stay text
+  const durHass = { states: { "sensor.rem": { state: "00:42", attributes: {} }, "sensor.date": { state: "2026-12-26", attributes: {} } } };
+  assert.equal(readEntityDisplay(durHass, "sensor.rem").formatted, "00:42");
+  assert.equal(readEntityDisplay(durHass, "sensor.rem").hasNumeric, false);
+  assert.equal(readEntityDisplay(durHass, "sensor.date").formatted, "2026-12-26");
 });
 
 test("all locale JSON files maintain strict key parity and non-empty values", () => {
@@ -260,4 +318,55 @@ test("extractReleaseNotes parses CHANGELOG.md sections cleanly", () => {
   assert.ok(notes.includes("### Afegit"), "Expected ### Afegit in v0.2.0 release notes");
   assert.ok(!notes.includes("## [v0.1.3]"), "Should stop before previous version heading");
   assert.equal(extractReleaseNotes(changelog, "v9.9.9"), "");
+});
+
+test("McFormHost updates data in-place without recreating ha-form element (preserves focus)", async () => {
+  if (typeof globalThis.HTMLElement === "undefined") {
+    globalThis.HTMLElement = class {};
+  }
+  const { McFormHost } = await import("../src/core/editor-base.js");
+  let createdForms = 0;
+  const fakeForm = {
+    listeners: {},
+    addEventListener(type, fn) { this.listeners[type] = fn; },
+    hass: null,
+    data: null,
+    schema: null,
+    computeLabel: null,
+  };
+  const fakeContainer = {
+    children: [],
+    set innerHTML(_v) { this.children = []; },
+    appendChild(el) { this.children.push(el); },
+  };
+  const prevCustomElements = globalThis.customElements;
+  const prevDocument = globalThis.document;
+  globalThis.customElements = { get: (tag) => (tag === "ha-form" ? class {} : undefined) };
+  globalThis.document = {
+    createElement(tag) {
+      assert.equal(tag, "ha-form");
+      createdForms += 1;
+      return fakeForm;
+    },
+  };
+  try {
+    let emitted = null;
+    const host = new McFormHost(fakeContainer, {
+      buildSchema: () => [{ name: "title", selector: { text: {} } }],
+      computeLabel: (_h, s) => s.name,
+      onChange: (v) => { emitted = v; },
+    });
+    host.mount({ locale: { language: "ca" } }, { title: "A" }, "k1");
+    assert.equal(createdForms, 1);
+    // Simulate HA round-trip setConfig on every keystroke
+    host.setData({ title: "AB" }, "k1");
+    host.setData({ title: "ABC" }, "k1");
+    assert.equal(createdForms, 1, "ha-form must NOT be recreated while typing");
+    assert.equal(fakeForm.data.title, "ABC");
+    fakeForm.listeners["value-changed"]({ stopPropagation() {}, detail: { value: { title: "ABCD" } } });
+    assert.equal(emitted.title, "ABCD");
+  } finally {
+    globalThis.customElements = prevCustomElements;
+    globalThis.document = prevDocument;
+  }
 });

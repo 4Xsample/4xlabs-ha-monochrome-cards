@@ -17,14 +17,47 @@ if (typeof globalThis.HTMLElement === "undefined") {
   globalThis.HTMLElement = class {};
 }
 const bundleMod = await import(`file://${distPath}`);
-for (const sym of ["McPanelCard", "McFrameCard", "McPanelCardEditor", "McFrameCardEditor", "CARD_VERSION"]) {
+const cardClasses = [
+  "McFrameCard",
+  "McHeaderCard",
+  "McTileCard",
+  "McStatusCard",
+  "McControlsCard",
+  "McPanelCard",
+];
+const editorClasses = [
+  "McFrameCardEditor",
+  "McHeaderCardEditor",
+  "McTileCardEditor",
+  "McStatusCardEditor",
+  "McControlsCardEditor",
+  "McPanelCardEditor",
+];
+
+for (const sym of [...cardClasses, ...editorClasses, "CARD_VERSION"]) {
   assert.ok(bundleMod[sym], `Missing export in bundle: ${sym}`);
 }
+
+for (const sym of cardClasses) {
+  const cls = bundleMod[sym];
+  const stub = cls.getStubConfig();
+  assert.ok(stub && typeof stub === "object", `${sym}.getStubConfig() must return an object`);
+  assert.ok(!JSON.stringify(stub).includes("WORKSTATION"), `${sym}.getStubConfig() must stay domain-agnostic`);
+  assert.equal(typeof cls.prototype.getGridOptions, "function", `${sym} must implement getGridOptions()`);
+  const grid = cls.prototype.getGridOptions.call({ _config: stub });
+  assert.ok(grid && Number.isFinite(grid.columns) && Number.isFinite(grid.rows), `${sym}.getGridOptions() invalid`);
+}
+
 assert.equal(bundleMod.McPanelCard.getStubConfig().archetype, "ordnance");
 assert.equal(bundleMod.McFrameCard.getStubConfig().frame_style, "stepped");
 
-// 2. Verify zero hardcoded CSS hex/rgb colors inside card rendering files
-for (const rel of ["src/cards/mc-panel-card.js", "src/cards/mc-frame-card.js", "src/core/graphics.js"]) {
+// 2. Verify zero hardcoded CSS hex/rgb colors inside all card rendering files and core graphics
+const cardFiles = fs
+  .readdirSync(path.join(ROOT, "src/cards"))
+  .filter((f) => f.endsWith(".js"))
+  .map((f) => `src/cards/${f}`);
+
+for (const rel of [...cardFiles, "src/core/graphics.js"]) {
   const txt = fs.readFileSync(path.join(ROOT, rel), "utf8");
   assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(txt), `Hardcoded hex color found in ${rel}`);
   assert.ok(!/rgba?\(/.test(txt), `Hardcoded rgb/rgba color found in ${rel}`);
@@ -65,4 +98,4 @@ for (const file of files) {
   }
 }
 
-console.log(`OK: bundle valid, 0 hardcoded card colors, ${linksChecked} markdown links verified, public-safe clean.`);
+console.log(`OK: bundle valid (6 cards + 6 editors), 0 hardcoded card colors, ${linksChecked} markdown links verified, public-safe clean.`);

@@ -2,8 +2,8 @@
 
 // --- core/i18n.js ---
 const LOCALES = {
-  "ca": {"meta":{"panel_card_name":"4Xlabs Monochrome Cyberpunk Panel","panel_card_description":"Targeta modular monocroma (Ordnance, Manifest, Swiss Hex Matrix i Alert Frame) amb xamflans a 45°, DataMatrix viu, codi de barres Code 128B i bytes hex rotatius.","frame_card_name":"4Xlabs Monochrome Cyberpunk Frame","frame_card_description":"Xassís embolcallant amb xamflans a 45°, capçalera esglaonada, marques de registre, peu hex rotatiu i codi de barres Code 128B per a qualsevol targeta de Home Assistant."},"card":{"action_default_header":"ACCIÓ","invalid_panel_config":"Cal una configuració vàlida per a mc-panel-card.","invalid_frame_config":"Cal una configuració vàlida per a mc-frame-card."},"editor":{"common":{"chamfer_auto":"Automàtic (segons arquetip)","chamfer_oct":"Octogonal (4 cantons 45°)","chamfer_asym":"Asimètric (dalt-dret / baix-esquerre)","chamfer_asym_rev":"Asimètric invers (dalt-esquerre / baix-dret)","chamfer_step":"Tall únic superior dret","chamfer_rect":"Recte (0px)","json_array_error":"Ha de ser un array JSON de targetes.","json_parse_error":"Error JSON:"},"panel":{"section_general":"Configuració general i estètica","section_metrics":"Mètriques","section_flags":"Flags binaris","archetype_ordnance":"Mil-Spec Ordnance (octogonal + DataMatrix)","archetype_manifest":"Thermal Logistics Manifest (etiqueta + barcode)","archetype_hex_matrix":"Swiss Hex Matrix (retícula 2/3 + memòria hex)","archetype_alert":"Alert Frame (capçalera esglaonada 45° + marques +)","fields":{"archetype":"Arquetip visual","title":"Títol / Matrícula","code":"Codi tècnic","subtitle":"Subtítol","jp_tag":"Glif japonès (ex: 機密 / 出荷)","chamfer":"Estil de xamflà 45°","chamfer_size":"Mida xamflà (px)","hero_entity":"Entitat principal (hero)","hero_label":"Etiqueta principal","status_entity":"Entitat estat online/offline","lock_entity":"Entitat bloqueig","activity_entity":"Entitat activitat / app en curs","alert_entity":"Entitat alerta / reinici","negative_header":"Capçalera en negatiu","hatch_bands":"Bandes diagonals 45°","hex_dump":"Array de bytes hex rotatiu","datamatrix":"DataMatrix 2D SVG viu","barcode":"Codi de barres Code 128B adaptatiu","jp_glyphs":"Micro-glifs japonesos dels 80","registration_marks":"Marques de registre (+)","signature":"Signatura 4Xsample","action_header":"Capçalera caixa d'acció (Alert)","action_text":"Text caixa d'acció (Alert)","tap_action":"Acció toc curt","hold_action":"Acció pulsació llarga"},"metric":{"code":"Codi","label":"Etiqueta","jp":"Glif JP","entity":"Entitat","secondary_entity":"Entitat secundària (ex: °C)","min":"Mín","max":"Màx","alert_above":"Alerta >=","add":"+ Afegir mètrica","remove":"Eliminar mètrica","default_label":"MÈTRICA"},"flag":{"label":"Etiqueta (3-4 lletres)","entity":"Entitat switch/binary","add":"+ Afegir flag","remove":"Eliminar flag"}},"frame":{"section_chassis":"Xassís Monochrome Cyberpunk","section_children":"Targetes dins del xassís","style_stepped":"Esglaonat 45° (xassís industrial)","style_ordnance":"Mil-Spec Octogonal","style_manifest":"Etiqueta Tèrmica Asimètrica","fallback_hint":"Editor de reserva fora de Home Assistant (a HA es carrega el selector visual natiu de targetes).","fields":{"frame_style":"Estil de xassís","title":"Títol de capçalera","code":"Codi del mòdul","jp_tag":"Glif japonès","chamfer":"Xamflà a 45°","negative_header":"Capçalera en negatiu","hatch_bands":"Bandes diagonals 45°","hex_dump":"Peu amb array hex rotatiu","barcode":"Codi de barres Code 128B SVG","registration_marks":"Marques de registre (+)","signature":"Signatura 4Xsample","seamless_children":"Integrar targetes filles (sense doble vora)"}}}},
-  "en": {"meta":{"panel_card_name":"4Xlabs Monochrome Cyberpunk Panel","panel_card_description":"Modular monochrome card (Ordnance, Manifest, Swiss Hex Matrix, and Alert Frame) with 45-degree chamfers, live DataMatrix, Code 128B barcode, and rotating hex bytes.","frame_card_name":"4Xlabs Monochrome Cyberpunk Frame","frame_card_description":"Industrial 45-degree chamfered chassis wrapper with stepped header, registration marks, rotating hex footer, and Code 128B barcode for any Home Assistant card."},"card":{"action_default_header":"ACTION","invalid_panel_config":"A valid configuration object is required for mc-panel-card.","invalid_frame_config":"A valid configuration object is required for mc-frame-card."},"editor":{"common":{"chamfer_auto":"Automatic (by archetype)","chamfer_oct":"Octagonal (4 corners 45°)","chamfer_asym":"Asymmetric (top-right / bottom-left)","chamfer_asym_rev":"Reverse asymmetric (top-left / bottom-right)","chamfer_step":"Single top-right notch","chamfer_rect":"Straight (0px)","json_array_error":"Must be a JSON array of card objects.","json_parse_error":"JSON error:"},"panel":{"section_general":"General settings and visual style","section_metrics":"Metrics","section_flags":"Binary flags","archetype_ordnance":"Mil-Spec Ordnance (octagonal + DataMatrix)","archetype_manifest":"Thermal Logistics Manifest (label + barcode)","archetype_hex_matrix":"Swiss Hex Matrix (2/3 grid + hex memory)","archetype_alert":"Alert Frame (stepped 45° header + crosshairs)","fields":{"archetype":"Visual archetype","title":"Title / Identifier","code":"Technical code","subtitle":"Subtitle","jp_tag":"Japanese micro-glyph (e.g. 機密 / 出荷)","chamfer":"45° chamfer style","chamfer_size":"Chamfer size (px)","hero_entity":"Hero entity","hero_label":"Hero label","status_entity":"Online/offline status entity","lock_entity":"Lock state entity","activity_entity":"Activity / running app entity","alert_entity":"Alert / reboot entity","negative_header":"Inverted header","hatch_bands":"45° diagonal hatch bands","hex_dump":"Rotating hex byte array","datamatrix":"Live 2D DataMatrix SVG","barcode":"Adaptive Code 128B barcode","jp_glyphs":"1980s Japanese micro-glyphs","registration_marks":"Registration crosshairs (+)","signature":"4Xsample signature","action_header":"Action box header (Alert)","action_text":"Action box text (Alert)","tap_action":"Tap action","hold_action":"Hold action"},"metric":{"code":"Code","label":"Label","jp":"JP glyph","entity":"Entity","secondary_entity":"Secondary entity (e.g. °C)","min":"Min","max":"Max","alert_above":"Alert >=","add":"+ Add metric","remove":"Remove metric","default_label":"METRIC"},"flag":{"label":"Label (3-4 chars)","entity":"Switch / binary entity","add":"+ Add flag","remove":"Remove flag"}},"frame":{"section_chassis":"Monochrome Cyberpunk chassis","section_children":"Cards inside chassis","style_stepped":"Stepped 45° (industrial chassis)","style_ordnance":"Mil-Spec Octagonal","style_manifest":"Asymmetric Thermal Label","fallback_hint":"Fallback editor outside Home Assistant (HA loads the native visual card picker).","fields":{"frame_style":"Chassis style","title":"Header title","code":"Module code","jp_tag":"Japanese micro-glyph","chamfer":"45° chamfer","negative_header":"Inverted header","hatch_bands":"45° diagonal hatch bands","hex_dump":"Rotating hex footer","barcode":"Code 128B barcode SVG","registration_marks":"Registration crosshairs (+)","signature":"4Xsample signature","seamless_children":"Seamless child cards (no inner border)"}}}}
+  "ca": {"meta":{"frame_card_name":"4Xlabs Monochrome Frame","frame_card_description":"Xassís embolcallant amb xamflans a 45°, capçalera esglaonada, marques de registre, peu hex rotatiu i codi de barres Code 128B per a qualsevol targeta de Home Assistant.","header_card_name":"4Xlabs Monochrome Header","header_card_description":"Capçalera i separador industrial de secció amb codi de sector, insígnia opcional d'entitat en viu i estil en línia, barra o esglaonat.","tile_card_name":"4Xlabs Monochrome Tile","tile_card_description":"Targeta compacta d'una entitat amb barra tèrmica opcional, sub-botons interactius i regles visuals d'inversió en negatiu.","status_card_name":"4Xlabs Monochrome Status","status_card_description":"Targeta d'estat focal i alerta amb capçalera esglaonada a 45°, barra de progrés opcional, regles d'estat dinàmiques, botó d'acció interactiu i peu de metadades.","controls_card_name":"4Xlabs Monochrome Controls","controls_card_description":"Botonera monocroma xamfranada per a commutadors, scripts, escenes i accions ràpides amb estat actiu en negatiu.","panel_card_name":"4Xlabs Monochrome Panel","panel_card_description":"Panell de telemetria multi-entitat agnòstic de domini (Ordnance, Manifest, Swiss Hex Matrix) amb barres, lectures, flags, accions integrades i DataMatrix/Code 128B."},"card":{"action_default_header":"ACCIÓ","controls_empty":"Afegeix controls des de l'editor visual.","invalid_frame_config":"Cal una configuració vàlida per a mc-frame-card.","invalid_header_config":"Cal una configuració vàlida per a mc-header-card.","invalid_tile_config":"Cal una configuració vàlida per a mc-tile-card.","invalid_status_config":"Cal una configuració vàlida per a mc-status-card.","invalid_controls_config":"Cal una configuració vàlida per a mc-controls-card.","invalid_panel_config":"Cal una configuració vàlida per a mc-panel-card."},"editor":{"common":{"section_aesthetics":"Estètica i ornaments","section_alerts":"Llindars i format","section_interactions":"Interaccions","chamfer_auto":"Automàtic (segons estil)","chamfer_oct":"Octogonal (4 cantons 45°)","chamfer_asym":"Asimètric (dalt-dret / baix-esquerre)","chamfer_asym_rev":"Asimètric invers (dalt-esquerre / baix-dret)","chamfer_step":"Tall únic superior dret","chamfer_rect":"Recte (0px)","bar_style_ticks":"Tacs tèrmics","bar_style_solid":"Barra contínua","json_array_error":"Ha de ser un array JSON de targetes.","json_parse_error":"Error JSON:","fields":{"title":"Títol","name":"Nom","code":"Codi tècnic","subtitle":"Subtítol","subtitle_entity":"Entitat de subtítol en viu","entity":"Entitat","secondary_entity":"Entitat secundària","attribute":"Atribut (opcional)","icon":"Icona","label":"Etiqueta","jp":"Micro-glif JP","jp_tag":"Glif japonès","jp_glyphs":"Micro-glifs japonesos dels 80","decimals":"Decimals","unit":"Unitat personalitzada","min":"Mín","max":"Màx","show_bar":"Mostrar barra de progrés","bar_style":"Estil de barra","alert_above":"Invertir quan >=","alert_below":"Invertir quan <=","alert_state":"Invertir quan l'estat és igual a","invert_when_on":"Invertir quan està actiu/encès","chamfer":"Estil de xamflà 45°","chamfer_size":"Mida xamflà (px)","hatch_band":"Franja diagonal 45°","hatch_bands":"Bandes diagonals 45°","hex_dump":"Array de bytes hex rotatiu","datamatrix":"DataMatrix 2D SVG viu","barcode":"Codi de barres Code 128B adaptatiu","registration_marks":"Marques de registre (+)","negative_header":"Capçalera en negatiu","signature":"Signatura 4Xsample","tap_action":"Acció toc curt","hold_action":"Acció pulsació llarga","show_state":"Mostrar estat","active_state":"Estat actiu personalitzat"}},"rules":{"section_title":"Regles visuals d'estat","section_hint":"S'avaluen de dalt a baix. Deixa Entitat buida per avaluar l'entitat d'estat o principal de la targeta.","add":"+ Afegir regla","op_eq":"Igual a (=)","op_neq":"Diferent de (!=)","op_gt":"Major que (>)","op_gte":"Major o igual (>=)","op_lt":"Menor que (<)","op_lte":"Menor o igual (<=)","op_contains":"Conté el text","op_truthy":"Està actiu / encès","op_falsy":"Està inactiu / apagat","fields":{"entity":"Entitat (opcional, per defecte la de la targeta)","op":"Condició","value":"Valor a comparar","label":"Text de la insígnia / etiqueta","invert":"Invertir targeta (alerta en negatiu)","subtext":"Subtítol dinàmic","jp":"Micro-glif JP"}},"frame":{"section_chassis":"Xassís monocrom","section_children":"Targetes dins del xassís","style_stepped":"Esglaonat 45° (xassís industrial)","style_ordnance":"Mil-Spec Octogonal","style_manifest":"Etiqueta Tèrmica Asimètrica","fallback_hint":"Editor de reserva fora de Home Assistant (a HA es carrega el selector visual natiu de targetes).","fields":{"frame_style":"Estil de xassís","title":"Títol de capçalera","code":"Codi del mòdul","seamless_children":"Integrar targetes filles (sense doble vora)"}},"header":{"section_main":"Capçalera de secció","style_rule":"Línia prima (minimalista)","style_bar":"Barra xamfranada","style_stepped":"Barra esglaonada 45°","fields":{"header_style":"Estil de capçalera","badge_entity":"Entitat insígnia dreta","negative":"Barra en negatiu"}},"tile":{"section_main":"Targeta compacta","section_sub_buttons":"Sub-botons i mini-indicadors","sub_buttons_hint":"Enganxa commutadors ràpids o indicadors secundaris a la part inferior de la targeta.","add_sub_button":"+ Afegir sub-botó","sub_default":"Sub","layout_horizontal":"Horitzontal (compacte)","layout_vertical":"Vertical (valor gran)","fields":{"layout":"Disposició"},"sub_fields":{"entity":"Entitat","label":"Etiqueta curta","icon":"Icona","show_state":"Mostrar valor d'estat","active_state":"Estat actiu personalitzat","tap_action":"Acció al tocar"}},"status":{"section_main":"Estat focal i progrés","section_action_box":"Caixa d'acció interactiva (opcional)","section_footer":"Entitats de metadades al peu","add_footer":"+ Afegir entitat al peu","fields":{"entity":"Entitat principal","label":"Subtítol / etiqueta focal","status_entity":"Entitat d'estat (insígnia)","status_default":"Text d'estat per defecte","action_header":"Capçalera caixa d'acció","action_text":"Text del botó d'acció (buit per amagar)","action_tap_action":"Acció en prémer el botó"}},"controls":{"section_main":"Disposició de la botonera","section_items":"Botons i commutadors","add_item":"+ Afegir control","default_label":"CMD","fields":{"columns":"Columnes (0 = automàtic)","compact":"Botons compactes","bordered":"Vora exterior del xassís"},"item_fields":{"entity":"Entitat (opcional)","label":"Etiqueta del botó","icon":"Icona","jp":"Micro-glif JP","show_state":"Mostrar estat","active_state":"Estat actiu personalitzat","tap_action":"Acció toc curt","hold_action":"Acció pulsació llarga"}},"panel":{"section_general":"Panell de telemetria","section_items":"Elements del panell","items_hint":"Combina barres numèriques, lectures de text/valor, flags d'estat i botons d'acció integrats.","archetype_ordnance":"Mil-Spec Ordnance (octogonal + DataMatrix)","archetype_manifest":"Thermal Logistics Manifest (etiqueta + barcode)","archetype_hex_matrix":"Swiss Hex Matrix (retícula 2/3 + memòria hex)","archetype_alert_legacy":"Alert Frame (heretat — usa Monochrome Status per a targetes noves)","fields":{"archetype":"Arquetip visual","status_entity":"Entitat d'estat a la capçalera","status_default":"Insígnia d'estat per defecte","hero_entity":"Entitat destacada (hero)","hero_label":"Etiqueta destacada"},"item":{"kind":"Tipus d'element","kind_bar":"Barra numèrica / gauge","kind_value":"Lectura / text (sense barra)","kind_flag":"Pastilla de flag d'estat","kind_action":"Botó d'acció integrat","add":"+ Afegir element","default_label":"ELEMENT"}}}},
+  "en": {"meta":{"frame_card_name":"4Xlabs Monochrome Frame","frame_card_description":"45-degree chamfered industrial chassis wrapper with stepped header, registration marks, rotating hex footer, and Code 128B barcode for any Home Assistant card.","header_card_name":"4Xlabs Monochrome Header","header_card_description":"Compact industrial section header and divider with sector code, optional live entity badge, and stepped or hairline styling.","tile_card_name":"4Xlabs Monochrome Tile","tile_card_description":"Compact single-entity card with optional thermal progress bar, interactive sub-buttons, and visual negative-inversion alert rules.","status_card_name":"4Xlabs Monochrome Status","status_card_description":"Focal status and alert frame with stepped 45-degree header, optional progress bar, dynamic state rules, interactive action button, and metadata footer.","controls_card_name":"4Xlabs Monochrome Controls","controls_card_description":"Chamfered monochrome button deck for switches, scripts, scenes, and quick actions with inverted active feedback.","panel_card_name":"4Xlabs Monochrome Panel","panel_card_description":"Domain-agnostic multi-entity telemetry panel (Ordnance, Manifest, Swiss Hex Matrix) with typed bars, values, flags, inline actions, and live DataMatrix/Code 128B."},"card":{"action_default_header":"ACTION","controls_empty":"Add controls in the visual editor.","invalid_frame_config":"A valid configuration object is required for mc-frame-card.","invalid_header_config":"A valid configuration object is required for mc-header-card.","invalid_tile_config":"A valid configuration object is required for mc-tile-card.","invalid_status_config":"A valid configuration object is required for mc-status-card.","invalid_controls_config":"A valid configuration object is required for mc-controls-card.","invalid_panel_config":"A valid configuration object is required for mc-panel-card."},"editor":{"common":{"section_aesthetics":"Aesthetics and ornaments","section_alerts":"Thresholds and formatting","section_interactions":"Interactions","chamfer_auto":"Automatic (by style)","chamfer_oct":"Octagonal (4 corners 45°)","chamfer_asym":"Asymmetric (top-right / bottom-left)","chamfer_asym_rev":"Reverse asymmetric (top-left / bottom-right)","chamfer_step":"Single top-right notch","chamfer_rect":"Straight (0px)","bar_style_ticks":"Thermal ticks","bar_style_solid":"Solid bar","json_array_error":"Must be a JSON array of card objects.","json_parse_error":"JSON error:","fields":{"title":"Title","name":"Name","code":"Technical code","subtitle":"Subtitle","subtitle_entity":"Live subtitle entity","entity":"Entity","secondary_entity":"Secondary entity","attribute":"Attribute (optional)","icon":"Icon","label":"Label","jp":"JP micro-glyph","jp_tag":"Japanese micro-glyph","jp_glyphs":"1980s Japanese micro-glyphs","decimals":"Decimals","unit":"Custom unit","min":"Min","max":"Max","show_bar":"Show progress bar","bar_style":"Bar style","alert_above":"Invert when >=","alert_below":"Invert when <=","alert_state":"Invert when state equals","invert_when_on":"Invert when active/on","chamfer":"45° chamfer style","chamfer_size":"Chamfer size (px)","hatch_band":"45° diagonal hatch strip","hatch_bands":"45° diagonal hatch bands","hex_dump":"Rotating hex byte array","datamatrix":"Live 2D DataMatrix SVG","barcode":"Adaptive Code 128B barcode","registration_marks":"Registration crosshairs (+)","negative_header":"Inverted header","signature":"4Xsample signature","tap_action":"Tap action","hold_action":"Hold action","show_state":"Show state","active_state":"Active state override"}},"rules":{"section_title":"Visual state rules","section_hint":"Evaluated top-to-bottom. Leave Entity empty to evaluate the card's status or main entity.","add":"+ Add rule","op_eq":"Equals (=)","op_neq":"Not equals (!=)","op_gt":"Greater than (>)","op_gte":"Greater or equal (>=)","op_lt":"Less than (<)","op_lte":"Less or equal (<=)","op_contains":"Contains text","op_truthy":"Is active / on","op_falsy":"Is inactive / off","fields":{"entity":"Entity (optional, defaults to card entity)","op":"Condition","value":"Compare value","label":"Display badge / label","invert":"Invert card (negative alert)","subtext":"Subtitle override","jp":"JP micro-glyph"}},"frame":{"section_chassis":"Monochrome chassis","section_children":"Cards inside chassis","style_stepped":"Stepped 45° (industrial chassis)","style_ordnance":"Mil-Spec Octagonal","style_manifest":"Asymmetric Thermal Label","fallback_hint":"Fallback editor outside Home Assistant (HA loads the native visual card picker).","fields":{"frame_style":"Chassis style","title":"Header title","code":"Module code","seamless_children":"Seamless child cards (no inner border)"}},"header":{"section_main":"Section header","style_rule":"Hairline rule (minimal)","style_bar":"Chamfered bar","style_stepped":"Stepped 45° bar","fields":{"header_style":"Header style","badge_entity":"Right badge entity","negative":"Inverted bar"}},"tile":{"section_main":"Compact tile","section_sub_buttons":"Sub-buttons and mini-indicators","sub_buttons_hint":"Attach quick toggles or secondary indicators to the bottom of the tile.","add_sub_button":"+ Add sub-button","sub_default":"Sub","layout_horizontal":"Horizontal (compact)","layout_vertical":"Vertical (large value)","fields":{"layout":"Layout"},"sub_fields":{"entity":"Entity","label":"Short label","icon":"Icon","show_state":"Show state value","active_state":"Active state override","tap_action":"Tap action"}},"status":{"section_main":"Focal status and progress","section_action_box":"Interactive action box (optional)","section_footer":"Footer metadata entities","add_footer":"+ Add footer entity","fields":{"entity":"Primary value entity","label":"Focal subtitle / label","status_entity":"Status badge entity","status_default":"Default badge text","action_header":"Action box header","action_text":"Action button text (leave empty to hide)","action_tap_action":"Action button tap behavior"}},"controls":{"section_main":"Control deck layout","section_items":"Buttons and toggles","add_item":"+ Add control","default_label":"CMD","fields":{"columns":"Columns (0 = auto-fit)","compact":"Compact buttons","bordered":"Outer chassis border"},"item_fields":{"entity":"Entity (optional)","label":"Button label","icon":"Icon","jp":"JP micro-glyph","show_state":"Show state","active_state":"Active state override","tap_action":"Tap action","hold_action":"Hold action"}},"panel":{"section_general":"Telemetry panel","section_items":"Panel items","items_hint":"Mix numeric bars, clean text/value readouts, status flags, and inline action buttons.","archetype_ordnance":"Mil-Spec Ordnance (octagonal + DataMatrix)","archetype_manifest":"Thermal Logistics Manifest (label + barcode)","archetype_hex_matrix":"Swiss Hex Matrix (2/3 grid + hex memory)","archetype_alert_legacy":"Alert Frame (legacy — use Monochrome Status for new cards)","fields":{"archetype":"Visual archetype","status_entity":"Header status entity","status_default":"Default status badge","hero_entity":"Highlight (hero) entity","hero_label":"Highlight label"},"item":{"kind":"Item type","kind_bar":"Numeric bar / gauge","kind_value":"Value / text readout (no bar)","kind_flag":"Status flag pill","kind_action":"Inline action button","add":"+ Add item","default_label":"ITEM"}}}}
 };
 
 const DEFAULT_LANGUAGE = "en";
@@ -117,11 +117,17 @@ function xorChecksum(hexBytes, seed = 0x4a) {
   return toHexByte(acc);
 }
 
+function parseStrictNumeric(val) {
+  const s = String(val ?? "").trim();
+  if (!s) return NaN;
+  return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s) ? Number(s) : NaN;
+}
+
 function readEntityNumeric(hass, entityId, fallback = 0) {
   if (!hass?.states || !entityId) return null;
   const st = hass.states[entityId];
   if (!st || st.state === "unavailable" || st.state === "unknown") return null;
-  const num = parseFloat(st.state);
+  const num = parseStrictNumeric(st.state);
   return Number.isFinite(num) ? num : fallback;
 }
 
@@ -144,7 +150,7 @@ function resolveMetric(hass, metric, index = 0) {
   const stateObj = metric?.entity && hass?.states ? hass.states[metric.entity] : null;
   const rawVal = stateObj?.state;
   const isAvailable = stateObj && rawVal !== "unavailable" && rawVal !== "unknown";
-  const numeric = isAvailable ? parseFloat(rawVal) : NaN;
+  const numeric = isAvailable ? parseStrictNumeric(rawVal) : NaN;
   const hasNumeric = Number.isFinite(numeric);
 
   const min = Number.isFinite(Number(metric?.min)) ? Number(metric.min) : 0;
@@ -162,7 +168,7 @@ function resolveMetric(hass, metric, index = 0) {
   let secondaryNumeric = null;
   if (metric?.secondary_entity && hass?.states?.[metric.secondary_entity]) {
     const secObj = hass.states[metric.secondary_entity];
-    const secNum = parseFloat(secObj.state);
+    const secNum = parseStrictNumeric(secObj.state);
     const secUnit = metric.secondary_unit ?? secObj.attributes?.unit_of_measurement ?? "";
     if (Number.isFinite(secNum)) {
       secondaryNumeric = secNum;
@@ -173,21 +179,27 @@ function resolveMetric(hass, metric, index = 0) {
   }
 
   let isAlert = false;
-  if (hasNumeric && Number.isFinite(Number(metric?.alert_above)) && numeric >= Number(metric.alert_above)) {
+  if (hasNumeric && metric?.alert_above !== undefined && metric?.alert_above !== "" && Number.isFinite(Number(metric?.alert_above)) && numeric >= Number(metric.alert_above)) {
     isAlert = true;
   }
-  if (hasNumeric && Number.isFinite(Number(metric?.alert_below)) && numeric <= Number(metric.alert_below)) {
+  if (hasNumeric && metric?.alert_below !== undefined && metric?.alert_below !== "" && Number.isFinite(Number(metric?.alert_below)) && numeric <= Number(metric.alert_below)) {
     isAlert = true;
   }
-  if (secondaryNumeric !== null && Number.isFinite(Number(metric?.secondary_alert_above)) && secondaryNumeric >= Number(metric.secondary_alert_above)) {
+  if (metric?.alert_state && isAvailable && String(rawVal).toLowerCase() === String(metric.alert_state).trim().toLowerCase()) {
+    isAlert = true;
+  }
+  if (secondaryNumeric !== null && metric?.secondary_alert_above !== undefined && metric?.secondary_alert_above !== "" && Number.isFinite(Number(metric?.secondary_alert_above)) && secondaryNumeric >= Number(metric.secondary_alert_above)) {
     isAlert = true;
   }
 
   return {
+    kind: metric?.kind || "bar",
     code: metric?.code || `M${String(index + 1).padStart(2, "0")}`,
     label: metric?.label || stateObj?.attributes?.friendly_name || metric?.entity || `M${index + 1}`,
     jp: metric?.jp || "",
     entity: metric?.entity || "",
+    icon: metric?.icon || "",
+    tap_action: metric?.tap_action || null,
     numeric: hasNumeric ? numeric : 0,
     hasNumeric,
     pct,
@@ -195,6 +207,7 @@ function resolveMetric(hass, metric, index = 0) {
     secondaryText,
     secondaryNumeric,
     isAlert,
+    on: isEntityTruthy(hass, metric?.entity),
     hexByte: toHexByte(hasNumeric ? numeric : 0),
   };
 }
@@ -319,6 +332,209 @@ function buildDataMatrixBits({ metrics = [], flags = [], status = {}, heroNumeri
     }
   }
   return grid;
+}
+
+// --- core/rules.js ---
+function parseStrictNumber(str) {
+  const trimmed = String(str ?? "").trim();
+  if (!trimmed) return NaN;
+  return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(trimmed) ? Number(trimmed) : NaN;
+}
+
+function readEntityDisplay(hass, entityId, options = {}) {
+  const stateObj = entityId && hass?.states ? hass.states[entityId] : null;
+  const attr = options.attribute ? String(options.attribute).trim() : "";
+  const raw = stateObj
+    ? (attr ? stateObj.attributes?.[attr] : stateObj.state)
+    : undefined;
+  const str = raw === undefined || raw === null ? "" : String(raw);
+  const lower = str.toLowerCase();
+  const isAvailable = Boolean(stateObj) && str !== "" && lower !== "unavailable" && lower !== "unknown";
+  const numeric = isAvailable ? parseStrictNumber(str) : NaN;
+  const hasNumeric = Number.isFinite(numeric);
+
+  const unit = options.unit !== undefined && options.unit !== null && options.unit !== ""
+    ? String(options.unit)
+    : (!attr && stateObj?.attributes?.unit_of_measurement ? String(stateObj.attributes.unit_of_measurement) : "");
+
+  const hasDecimals = options.decimals !== undefined && options.decimals !== null && options.decimals !== "" && Number.isFinite(Number(options.decimals));
+  let formatted = "—";
+  if (isAvailable) {
+    if (hasNumeric) {
+      const valStr = hasDecimals ? numeric.toFixed(Number(options.decimals)) : (Number.isInteger(numeric) ? String(numeric) : String(Math.round(numeric * 10) / 10));
+      formatted = unit ? `${valStr}${unit === "%" || unit.startsWith("°") ? unit : ` ${unit}`}` : valStr;
+    } else {
+      formatted = unit ? `${str} ${unit}` : str;
+    }
+  }
+
+  const friendlyName = stateObj?.attributes?.friendly_name || (entityId ? entityId.split(".").pop().replace(/_/g, " ") : "");
+  const isTruthy = isAvailable
+    ? (attr ? ["on", "true", "1", "yes", "active", "open", "playing", "running"].includes(lower) : isEntityTruthy(hass, entityId))
+    : false;
+
+  return {
+    stateObj,
+    raw: isAvailable ? str : "",
+    numeric: hasNumeric ? numeric : null,
+    hasNumeric,
+    unit,
+    formatted,
+    friendlyName,
+    isAvailable,
+    isTruthy,
+  };
+}
+
+function evaluateRule(hass, rule, fallbackEntityId = null) {
+  if (!rule || typeof rule !== "object") return false;
+  const entityId = rule.entity || fallbackEntityId;
+  if (!entityId) return false;
+
+  const info = readEntityDisplay(hass, entityId, { attribute: rule.attribute });
+  const op = String(rule.op || "eq").toLowerCase();
+
+  if (op === "truthy") return info.isTruthy;
+  if (op === "falsy") return info.isAvailable ? !info.isTruthy : true;
+  if (!info.isAvailable) return false;
+
+  const targetRaw = rule.value === undefined || rule.value === null ? "" : String(rule.value).trim();
+  const targetNum = targetRaw !== "" ? parseStrictNumber(targetRaw) : NaN;
+  const bothNum = info.hasNumeric && Number.isFinite(targetNum);
+
+  switch (op) {
+    case "eq":
+      return bothNum ? info.numeric === targetNum : info.raw.toLowerCase() === targetRaw.toLowerCase();
+    case "neq":
+      return bothNum ? info.numeric !== targetNum : info.raw.toLowerCase() !== targetRaw.toLowerCase();
+    case "gt":
+      return bothNum && info.numeric > targetNum;
+    case "gte":
+      return bothNum && info.numeric >= targetNum;
+    case "lt":
+      return bothNum && info.numeric < targetNum;
+    case "lte":
+      return bothNum && info.numeric <= targetNum;
+    case "contains":
+      return targetRaw !== "" && info.raw.toLowerCase().includes(targetRaw.toLowerCase());
+    default:
+      return false;
+  }
+}
+
+function evaluateRules(hass, rules = [], fallbackEntityId = null) {
+  if (!Array.isArray(rules) || !rules.length) {
+    return { matched: false, rule: null, label: null, subtext: null, jp: null, icon: null, invert: false };
+  }
+  for (const rule of rules) {
+    if (evaluateRule(hass, rule, fallbackEntityId)) {
+      return {
+        matched: true,
+        rule,
+        label: rule.label || null,
+        subtext: rule.subtext || null,
+        jp: rule.jp || null,
+        icon: rule.icon || null,
+        invert: Boolean(rule.invert),
+      };
+    }
+  }
+  return { matched: false, rule: null, label: null, subtext: null, jp: null, icon: null, invert: false };
+}
+
+function evaluateAlertCondition(hass, config = {}, defaultEntityId = null) {
+  const entityId = config.entity || defaultEntityId;
+  const info = readEntityDisplay(hass, entityId, { attribute: config.attribute });
+
+  if (config.invert_when_on && info.isTruthy) return true;
+  if (info.hasNumeric) {
+    if (config.alert_above !== undefined && config.alert_above !== "" && Number.isFinite(Number(config.alert_above))) {
+      if (info.numeric >= Number(config.alert_above)) return true;
+    }
+    if (config.alert_below !== undefined && config.alert_below !== "" && Number.isFinite(Number(config.alert_below))) {
+      if (info.numeric <= Number(config.alert_below)) return true;
+    }
+  }
+  if (config.alert_state !== undefined && config.alert_state !== null && String(config.alert_state).trim() !== "") {
+    if (info.isAvailable && info.raw.toLowerCase() === String(config.alert_state).trim().toLowerCase()) {
+      return true;
+    }
+  }
+  const rulesRes = evaluateRules(hass, config.rules || config.status_rules, entityId);
+  if (rulesRes.matched && rulesRes.invert) return true;
+  return false;
+}
+
+function resolveGenericStatus(hass, config = {}) {
+  const fallbackEntity = config.status_entity || config.entity || config.hero_entity || null;
+  const rulesRes = evaluateRules(hass, config.status_rules || config.rules, fallbackEntity);
+  const hasLegacyPcFields = Boolean(
+    config.lock_entity || config.activity_entity || config.alert_entity || config.status_offline || config.status_locked,
+  );
+
+  if (rulesRes.matched) {
+    const info = readEntityDisplay(hass, rulesRes.rule?.entity || fallbackEntity);
+    return {
+      online: info.isAvailable,
+      locked: false,
+      active: info.isTruthy,
+      alertActive: rulesRes.invert,
+      invert: rulesRes.invert,
+      label: (rulesRes.label || info.raw || config.status_default || "STATUS").toUpperCase(),
+      subtext: rulesRes.subtext || null,
+      jp: rulesRes.jp || "",
+      icon: rulesRes.icon || null,
+      matchedRule: true,
+    };
+  }
+
+  if (hasLegacyPcFields) {
+    const legacy = resolveStatus(hass, config);
+    return { ...legacy, invert: legacy.alertActive || !legacy.online, subtext: null, icon: null, matchedRule: false };
+  }
+
+  if (config.status_entity) {
+    const info = readEntityDisplay(hass, config.status_entity);
+    if (!info.isAvailable) {
+      return {
+        online: false,
+        locked: false,
+        active: false,
+        alertActive: true,
+        invert: false,
+        label: (config.status_default || "OFFLINE").toUpperCase(),
+        subtext: null,
+        jp: "停止",
+        icon: null,
+        matchedRule: false,
+      };
+    }
+    return {
+      online: true,
+      locked: false,
+      active: info.isTruthy,
+      alertActive: false,
+      invert: false,
+      label: info.raw.slice(0, 18).toUpperCase(),
+      subtext: null,
+      jp: info.isTruthy ? "稼働" : "監視",
+      icon: null,
+      matchedRule: false,
+    };
+  }
+
+  return {
+    online: true,
+    locked: false,
+    active: false,
+    alertActive: false,
+    invert: false,
+    label: (config.status_default || config.status_nominal || "NOMINAL").toUpperCase(),
+    subtext: null,
+    jp: "稼働",
+    icon: null,
+    matchedRule: false,
+  };
 }
 
 // --- core/graphics.js ---
@@ -449,6 +665,60 @@ function generateSignatureSvg(widthPx = 68) {
 
 function generateCrosshairSvg(size = 10) {
   return `<svg viewBox="0 0 12 12" style="width:${size}px;height:${size}px;display:block;" aria-hidden="true"><line x1="6" y1="0" x2="6" y2="12" stroke="currentColor" stroke-width="1.3"/><line x1="0" y1="6" x2="12" y2="6" stroke="currentColor" stroke-width="1.3"/></svg>`;
+}
+
+function renderIconHtml(icon, size = 18) {
+  if (!icon) return "";
+  const safe = String(icon).replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  return `<ha-icon icon="${safe}" style="--mdc-icon-size:${size}px;width:${size}px;height:${size}px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"></ha-icon>`;
+}
+
+const STEPPED_HEADER_CSS = `
+  .mc-step-bar {
+    height: 40px;
+    background: var(--ink);
+    color: var(--inv);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 9px 12px 0 12px;
+    gap: 8px;
+    clip-path: polygon(0 0, 100% 0, 100% 26px, calc(62% + 14px) 26px, 62% 40px, 0 40px);
+  }
+  .mc-step-line {
+    height: 16px;
+    margin-top: -10px;
+    margin-bottom: 6px;
+    background: var(--ink);
+    clip-path: polygon(0 14px, calc(62% + 1.66px) 14px, calc(62% + 15.66px) 0, 100% 0, 100% 1.5px, calc(62% + 16.28px) 1.5px, calc(62% + 2.28px) 15.5px, 0 15.5px);
+  }
+  .mc-step-title {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mc-step-code {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    opacity: 0.85;
+    white-space: nowrap;
+  }
+`;
+
+function renderSteppedHeaderHtml({ title = "", code = "", jpTag = "" }) {
+  const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const jp = jpTag ? ` // ${esc(jpTag)}` : "";
+  return `
+    <div class="mc-step-bar">
+      <span class="mc-step-title">// ${esc(title)}</span>
+      <span class="mc-step-code">${esc(code)}${jp}</span>
+    </div>
+    <div class="mc-step-line" aria-hidden="true"></div>
+  `;
 }
 
 const SHARED_THEME_CSS = `
@@ -673,6 +943,2328 @@ function bindTapAndHold(element, { onTap, onHold, holdMs = 500 }) {
     element.removeEventListener("pointerleave", clear);
     element.removeEventListener("contextmenu", onContextMenu);
   };
+}
+
+// --- core/editor-base.js ---
+const BASE_EDITOR_CSS = `
+  :host {
+    display: block;
+    font-family: var(--ha-font-family-body, sans-serif);
+    color: var(--primary-text-color);
+  }
+  * { box-sizing: border-box; }
+  .mc-ed-section {
+    border: 1px solid var(--divider-color);
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .mc-ed-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    margin: 0 0 10px 0;
+  }
+  .mc-ed-hint {
+    font-size: 11px;
+    color: var(--secondary-text-color);
+    margin: 0 0 8px 0;
+    line-height: 1.4;
+  }
+  .mc-ed-list {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .mc-ed-item {
+    border: 1px solid var(--divider-color);
+    background: var(--card-background-color, transparent);
+  }
+  .mc-ed-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+    border-bottom: 1px solid var(--divider-color);
+    cursor: pointer;
+    user-select: none;
+  }
+  .mc-ed-item.collapsed .mc-ed-item-head {
+    border-bottom: none;
+  }
+  .mc-ed-item-title {
+    font-size: 12px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mc-ed-item-meta {
+    font-size: 11px;
+    color: var(--secondary-text-color);
+    font-weight: 400;
+    margin-left: 6px;
+  }
+  .mc-ed-item-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .mc-ed-item-body {
+    padding: 10px;
+  }
+  .mc-ed-item.collapsed .mc-ed-item-body {
+    display: none;
+  }
+  .mc-ed-btn {
+    background: transparent;
+    color: var(--primary-text-color);
+    border: 1px solid var(--divider-color);
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .mc-ed-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+  .mc-ed-btn.primary {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: var(--text-primary-color);
+    padding: 6px 12px;
+  }
+  .mc-ed-btn.danger:hover {
+    border-color: var(--error-color);
+    color: var(--error-color);
+  }
+  .mc-ed-fallback-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .mc-ed-fallback-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+    color: var(--secondary-text-color);
+  }
+  .mc-ed-fallback-grid input,
+  .mc-ed-fallback-grid select {
+    background: var(--card-background-color);
+    color: var(--primary-text-color);
+    border: 1px solid var(--divider-color);
+    padding: 6px 8px;
+    font: inherit;
+    font-size: 12px;
+  }
+  textarea.mc-ed-textarea {
+    width: 100%;
+    min-height: 110px;
+    font-family: monospace;
+    font-size: 11px;
+    background: var(--card-background-color);
+    color: var(--primary-text-color);
+    border: 1px solid var(--divider-color);
+    padding: 8px;
+  }
+  .mc-ed-err {
+    font-size: 11px;
+    color: var(--error-color);
+    margin-top: 4px;
+  }
+`;
+
+function buildChamferOptions(hass, includeAuto = true) {
+  const opts = [];
+  if (includeAuto) {
+    opts.push({ value: "auto", label: t(hass, "editor.common.chamfer_auto") });
+  }
+  opts.push(
+    { value: "oct", label: t(hass, "editor.common.chamfer_oct") },
+    { value: "asym", label: t(hass, "editor.common.chamfer_asym") },
+    { value: "asym-rev", label: t(hass, "editor.common.chamfer_asym_rev") },
+    { value: "step", label: t(hass, "editor.common.chamfer_step") },
+    { value: "rect", label: t(hass, "editor.common.chamfer_rect") },
+  );
+  return opts;
+}
+
+function buildBarStyleOptions(hass) {
+  return [
+    { value: "ticks", label: t(hass, "editor.common.bar_style_ticks") },
+    { value: "solid", label: t(hass, "editor.common.bar_style_solid") },
+  ];
+}
+
+function buildRuleOperatorOptions(hass) {
+  return [
+    { value: "eq", label: t(hass, "editor.rules.op_eq") },
+    { value: "neq", label: t(hass, "editor.rules.op_neq") },
+    { value: "gt", label: t(hass, "editor.rules.op_gt") },
+    { value: "gte", label: t(hass, "editor.rules.op_gte") },
+    { value: "lt", label: t(hass, "editor.rules.op_lt") },
+    { value: "lte", label: t(hass, "editor.rules.op_lte") },
+    { value: "contains", label: t(hass, "editor.rules.op_contains") },
+    { value: "truthy", label: t(hass, "editor.rules.op_truthy") },
+    { value: "falsy", label: t(hass, "editor.rules.op_falsy") },
+  ];
+}
+
+function buildRuleSchema(hass, { includeSubtext = false, includeJp = true } = {}) {
+  const topRow = [
+    {
+      name: "op",
+      selector: {
+        select: {
+          mode: "dropdown",
+          options: buildRuleOperatorOptions(hass),
+        },
+      },
+    },
+    { name: "value", selector: { text: {} } },
+  ];
+  const outRow = [
+    { name: "label", selector: { text: {} } },
+    { name: "invert", selector: { boolean: {} } },
+  ];
+  const extras = [];
+  if (includeSubtext) extras.push({ name: "subtext", selector: { text: {} } });
+  if (includeJp) extras.push({ name: "jp", selector: { text: {} } });
+
+  const schema = [
+    { name: "entity", selector: { entity: {} } },
+    { type: "grid", name: "", schema: topRow },
+    { type: "grid", name: "", schema: outRow },
+  ];
+  if (extras.length) {
+    schema.push({ type: "grid", name: "", schema: extras });
+  }
+  return schema;
+}
+
+function hasHaForm() {
+  return typeof customElements !== "undefined" && Boolean(customElements.get("ha-form"));
+}
+
+function flattenFallbackSchema(schema, out = []) {
+  for (const field of schema || []) {
+    if (field.type === "grid" || field.type === "expandable") {
+      flattenFallbackSchema(field.schema, out);
+    } else if (field.name) {
+      out.push(field);
+    }
+  }
+  return out;
+}
+
+/**
+ * Mounts an in-place form host using native <ha-form> (or a simple HTML fallback outside HA).
+ * Updating `setData` NEVER rebuilds DOM, preventing any focus loss while typing.
+ */
+class McFormHost {
+  constructor(container, { buildSchema, computeLabel, onChange }) {
+    this._container = container;
+    this._buildSchema = buildSchema;
+    this._computeLabel = computeLabel;
+    this._onChange = onChange;
+    this._hass = null;
+    this._data = {};
+    this._schemaKey = null;
+    this._haForm = null;
+    this._fallbackInputs = new Map();
+  }
+
+  mount(hass, data, schemaKey = "default") {
+    this._hass = hass;
+    this._data = data || {};
+    this._schemaKey = schemaKey;
+
+    if (hasHaForm()) {
+      const form = document.createElement("ha-form");
+      form.hass = hass;
+      form.data = this._data;
+      form.schema = this._buildSchema(hass, this._data);
+      form.computeLabel = (s) => this._computeLabel(this._hass, s);
+      form.addEventListener("value-changed", (ev) => {
+        ev.stopPropagation();
+        const next = ev.detail?.value;
+        if (next && typeof next === "object") {
+          this._data = next;
+          this._onChange(next);
+        }
+      });
+      this._container.innerHTML = "";
+      this._container.appendChild(form);
+      this._haForm = form;
+      return;
+    }
+
+    this._mountFallback();
+  }
+
+  _mountFallback() {
+    const schema = flattenFallbackSchema(this._buildSchema(this._hass, this._data));
+    this._container.innerHTML = `<div class="mc-ed-fallback-grid"></div>`;
+    const grid = this._container.firstElementChild;
+    this._fallbackInputs.clear();
+
+    for (const field of schema) {
+      const sel = field.selector || {};
+      const labelText = this._computeLabel(this._hass, field);
+      const wrap = document.createElement("label");
+      const span = document.createElement("span");
+      span.textContent = labelText;
+      wrap.appendChild(span);
+
+      let control = null;
+      if (sel.boolean) {
+        control = document.createElement("input");
+        control.type = "checkbox";
+        control.checked = Boolean(this._data[field.name]);
+        control.addEventListener("change", () => {
+          this._data = { ...this._data, [field.name]: control.checked };
+          this._onChange(this._data);
+        });
+      } else if (sel.select?.options) {
+        control = document.createElement("select");
+        for (const opt of sel.select.options) {
+          const o = document.createElement("option");
+          o.value = opt.value;
+          o.textContent = opt.label;
+          control.appendChild(o);
+        }
+        control.value = this._data[field.name] ?? sel.select.options[0]?.value ?? "";
+        control.addEventListener("change", () => {
+          this._data = { ...this._data, [field.name]: control.value };
+          this._onChange(this._data);
+        });
+      } else if (sel.number) {
+        control = document.createElement("input");
+        control.type = "number";
+        control.value = this._data[field.name] ?? "";
+        control.addEventListener("change", () => {
+          const next = { ...this._data };
+          if (control.value === "") delete next[field.name];
+          else next[field.name] = Number(control.value);
+          this._data = next;
+          this._onChange(next);
+        });
+      } else if (!sel.ui_action) {
+        control = document.createElement("input");
+        control.type = "text";
+        control.value = this._data[field.name] ?? "";
+        control.addEventListener("change", () => {
+          const next = { ...this._data };
+          if (control.value === "") delete next[field.name];
+          else next[field.name] = control.value;
+          this._data = next;
+          this._onChange(next);
+        });
+      }
+
+      if (control) {
+        wrap.appendChild(control);
+        grid.appendChild(wrap);
+        this._fallbackInputs.set(field.name, { control, isBool: Boolean(sel.boolean) });
+      }
+    }
+  }
+
+  setData(data, schemaKey = null) {
+    this._data = data || {};
+    const needSchemaRefresh = schemaKey !== null && schemaKey !== this._schemaKey;
+    if (needSchemaRefresh) this._schemaKey = schemaKey;
+
+    if (this._haForm) {
+      if (needSchemaRefresh) {
+        this._haForm.schema = this._buildSchema(this._hass, this._data);
+      }
+      this._haForm.data = this._data;
+      return;
+    }
+
+    if (needSchemaRefresh) {
+      this._mountFallback();
+      return;
+    }
+
+    for (const [name, entry] of this._fallbackInputs.entries()) {
+      if (typeof document !== "undefined" && document.activeElement === entry.control) continue;
+      if (entry.isBool) entry.control.checked = Boolean(this._data[name]);
+      else entry.control.value = this._data[name] ?? "";
+    }
+  }
+
+  setHass(hass, languageChanged = false) {
+    this._hass = hass;
+    if (this._haForm) {
+      this._haForm.hass = hass;
+      if (languageChanged) {
+        this._haForm.schema = this._buildSchema(hass, this._data);
+        this._haForm.computeLabel = (s) => this._computeLabel(this._hass, s);
+      }
+    } else if (languageChanged) {
+      this._mountFallback();
+    }
+  }
+}
+
+/**
+ * Repeatable list editor where every row hosts a persistent <ha-form> instance.
+ * Editing fields inside any row updates in-place with zero DOM rebuild and zero focus loss.
+ */
+class McRepeatableList {
+  constructor(container, {
+    titleKey,
+    hintKey = null,
+    addKey,
+    emptyItem,
+    buildItemSchema,
+    computeItemLabel,
+    summarizeItem,
+    getSchemaKey = null,
+    onChange,
+  }) {
+    this._container = container;
+    this._titleKey = titleKey;
+    this._hintKey = hintKey;
+    this._addKey = addKey;
+    this._emptyItem = emptyItem;
+    this._buildItemSchema = buildItemSchema;
+    this._computeItemLabel = computeItemLabel;
+    this._summarizeItem = summarizeItem;
+    this._getSchemaKey = getSchemaKey;
+    this._onChange = onChange;
+
+    this._hass = null;
+    this._items = [];
+    this._rows = []; // { el, titleEl, metaEl, formHost, collapsed }
+    this._mounted = false;
+  }
+
+  mount(hass, items = []) {
+    this._hass = hass;
+    this._items = Array.isArray(items) ? items : [];
+    this._container.innerHTML = `
+      <div class="mc-ed-heading">
+        <span data-list-title></span>
+        <span data-list-count></span>
+      </div>
+      ${this._hintKey ? `<div class="mc-ed-hint" data-list-hint></div>` : ""}
+      <div class="mc-ed-list" data-list-rows></div>
+      <button type="button" class="mc-ed-btn primary" data-list-add></button>
+    `;
+    this._titleEl = this._container.querySelector("[data-list-title]");
+    this._countEl = this._container.querySelector("[data-list-count]");
+    this._hintEl = this._container.querySelector("[data-list-hint]");
+    this._rowsHost = this._container.querySelector("[data-list-rows]");
+    this._addBtn = this._container.querySelector("[data-list-add]");
+
+    this._addBtn.addEventListener("click", () => {
+      const created = this._emptyItem(this._hass, this._items.length);
+      const next = [...this._items, created];
+      this._items = next;
+      this._syncRows({ expandLast: true });
+      this._onChange(next);
+    });
+
+    this._mounted = true;
+    this._updateChromeLabels();
+    this._syncRows({ initialCollapse: this._items.length > 2 });
+  }
+
+  _updateChromeLabels() {
+    if (!this._mounted) return;
+    if (this._titleEl) this._titleEl.textContent = t(this._hass, this._titleKey);
+    if (this._countEl) this._countEl.textContent = `(${this._items.length})`;
+    if (this._hintEl && this._hintKey) this._hintEl.textContent = t(this._hass, this._hintKey);
+    if (this._addBtn) this._addBtn.textContent = t(this._hass, this._addKey);
+  }
+
+  setItems(items = []) {
+    this._items = Array.isArray(items) ? items : [];
+    if (!this._mounted) return;
+    this._updateChromeLabels();
+    this._syncRows();
+  }
+
+  setHass(hass, languageChanged = false) {
+    this._hass = hass;
+    if (!this._mounted) return;
+    if (languageChanged) this._updateChromeLabels();
+    for (let i = 0; i < this._rows.length; i++) {
+      const row = this._rows[i];
+      row.formHost.setHass(hass, languageChanged);
+      if (languageChanged && this._items[i]) {
+        this._updateRowHeader(row, this._items[i], i);
+      }
+    }
+  }
+
+  _updateRowHeader(row, item, idx) {
+    const summary = this._summarizeItem(this._hass, item, idx);
+    row.titleEl.textContent = summary.title || `#${idx + 1}`;
+    row.metaEl.textContent = summary.meta || "";
+  }
+
+  _createRow(idx, collapsed = false) {
+    const el = document.createElement("div");
+    el.className = `mc-ed-item${collapsed ? " collapsed" : ""}`;
+    el.innerHTML = `
+      <div class="mc-ed-item-head">
+        <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          <span class="mc-ed-item-title"></span>
+          <span class="mc-ed-item-meta"></span>
+        </div>
+        <div class="mc-ed-item-actions">
+          <button type="button" class="mc-ed-btn" data-act="up" title="Up">↑</button>
+          <button type="button" class="mc-ed-btn" data-act="down" title="Down">↓</button>
+          <button type="button" class="mc-ed-btn danger" data-act="del" title="Delete">✕</button>
+        </div>
+      </div>
+      <div class="mc-ed-item-body"></div>
+    `;
+
+    const head = el.querySelector(".mc-ed-item-head");
+    const titleEl = el.querySelector(".mc-ed-item-title");
+    const metaEl = el.querySelector(".mc-ed-item-meta");
+    const body = el.querySelector(".mc-ed-item-body");
+
+    const row = { el, titleEl, metaEl, body, collapsed, formHost: null };
+
+    head.addEventListener("click", (ev) => {
+      if (ev.target.closest("[data-act]")) return;
+      row.collapsed = !row.collapsed;
+      el.classList.toggle("collapsed", row.collapsed);
+    });
+
+    el.querySelector("[data-act='up']").addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const curIdx = this._rows.indexOf(row);
+      if (curIdx <= 0) return;
+      const next = [...this._items];
+      [next[curIdx - 1], next[curIdx]] = [next[curIdx], next[curIdx - 1]];
+      this._items = next;
+      this._syncRows();
+      this._onChange(next);
+    });
+
+    el.querySelector("[data-act='down']").addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const curIdx = this._rows.indexOf(row);
+      if (curIdx === -1 || curIdx >= this._items.length - 1) return;
+      const next = [...this._items];
+      [next[curIdx], next[curIdx + 1]] = [next[curIdx + 1], next[curIdx]];
+      this._items = next;
+      this._syncRows();
+      this._onChange(next);
+    });
+
+    el.querySelector("[data-act='del']").addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const curIdx = this._rows.indexOf(row);
+      if (curIdx === -1) return;
+      const next = this._items.filter((_, i) => i !== curIdx);
+      this._items = next;
+      this._syncRows();
+      this._onChange(next);
+    });
+
+    row.formHost = new McFormHost(body, {
+      buildSchema: (hass, data) => this._buildItemSchema(hass, data),
+      computeLabel: (hass, schema) => this._computeItemLabel(hass, schema),
+      onChange: (updatedItem) => {
+        const curIdx = this._rows.indexOf(row);
+        if (curIdx === -1) return;
+        const next = [...this._items];
+        next[curIdx] = updatedItem;
+        this._items = next;
+        this._updateRowHeader(row, updatedItem, curIdx);
+        const nextKey = this._getSchemaKey ? this._getSchemaKey(updatedItem) : null;
+        if (nextKey !== null) {
+          row.formHost.setData(updatedItem, nextKey);
+        }
+        this._onChange(next);
+      },
+    });
+
+    const item = this._items[idx] || {};
+    const schemaKey = this._getSchemaKey ? this._getSchemaKey(item) : "default";
+    row.formHost.mount(this._hass, item, schemaKey);
+    this._updateRowHeader(row, item, idx);
+    return row;
+  }
+
+  _syncRows({ initialCollapse = false, expandLast = false } = {}) {
+    // Trim extra rows
+    while (this._rows.length > this._items.length) {
+      const removed = this._rows.pop();
+      removed.el.remove();
+    }
+    // Update existing rows in-place (preserves focus!)
+    for (let i = 0; i < this._rows.length; i++) {
+      const row = this._rows[i];
+      const item = this._items[i] || {};
+      const schemaKey = this._getSchemaKey ? this._getSchemaKey(item) : null;
+      row.formHost.setData(item, schemaKey);
+      this._updateRowHeader(row, item, i);
+    }
+    // Append new rows
+    while (this._rows.length < this._items.length) {
+      const idx = this._rows.length;
+      const collapse = initialCollapse && !(expandLast && idx === this._items.length - 1);
+      const row = this._createRow(idx, collapse);
+      this._rows.push(row);
+      this._rowsHost.appendChild(row.el);
+    }
+    this._updateChromeLabels();
+  }
+}
+
+class McBaseCardEditor extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._config = {};
+    this._hass = null;
+    this._lang = null;
+    this._mounted = false;
+    this._mainForm = null;
+    this._lists = [];
+  }
+
+  setConfig(config) {
+    this._config = this._normalizeConfig(config || {});
+    if (!this._mounted) {
+      this._mountEditor();
+    } else {
+      this._syncEditor();
+    }
+  }
+
+  set hass(hass) {
+    this._hass = hass;
+    const nextLang = resolveLanguage(hass);
+    const langChanged = Boolean(this._mounted && this._lang !== nextLang);
+    if (langChanged) {
+      this._lang = nextLang;
+    }
+    if (this._mainForm) this._mainForm.setHass(hass, langChanged);
+    for (const list of this._lists) list.setHass(hass, langChanged);
+    if (langChanged) this._onLanguageChanged();
+  }
+
+  _normalizeConfig(config) {
+    return { ...config };
+  }
+
+  _emit(next) {
+    this._config = next;
+    fireEvent(this, "config-changed", { config: next });
+  }
+
+  _onLanguageChanged() {
+    // Subclasses can override to refresh section headings
+  }
+
+  _mountEditor() {
+    // Implemented by subclasses
+  }
+
+  _syncEditor() {
+    // Implemented by subclasses
+  }
+}
+
+function renderEditorHeading(id, text) {
+  return `<div class="mc-ed-heading" id="${id}">${escapeHtml(text)}</div>`;
+}
+
+// --- cards/mc-frame-card.js ---
+const FRAME_CSS = `
+  ${SHARED_THEME_CSS}
+  ${STEPPED_HEADER_CSS}
+  .fr-wrap { width: 100%; background: var(--ink); }
+  .fr-inner { width: 100%; background: var(--paper); color: var(--txt); font-family: var(--mono); text-align: left; }
+  .fr-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1.5px solid var(--ink);
+    gap: 8px;
+  }
+  .fr-head.neg { background: var(--ink); color: var(--inv); }
+  .fr-title { font-size: 13px; font-weight: 900; letter-spacing: 0.08em; }
+  .fr-code { font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; opacity: 0.85; }
+  .fr-step-bar {
+    height: 40px;
+    background: var(--ink);
+    color: var(--inv);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 9px 12px 0 12px;
+    clip-path: polygon(0 0, 100% 0, 100% 26px, calc(62% + 14px) 26px, 62% 40px, 0 40px);
+  }
+  .fr-step-line {
+    height: 16px;
+    margin-top: -10px;
+    margin-bottom: 6px;
+    background: var(--ink);
+    clip-path: polygon(0 14px, calc(62% + 1.66px) 14px, calc(62% + 15.66px) 0, 100% 0, 100% 1.5px, calc(62% + 16.28px) 1.5px, calc(62% + 2.28px) 15.5px, 0 15.5px);
+  }
+  .fr-body {
+    padding: 10px 12px;
+    display: grid;
+    gap: 8px;
+    position: relative;
+  }
+  .fr-slot { display: grid; gap: 8px; }
+  .fr-slot > * {
+    --ha-card-border-radius: 0px;
+    --ha-card-box-shadow: none;
+  }
+  .fr-slot.seamless > * {
+    --ha-card-background: transparent;
+    --card-background-color: transparent;
+    --ha-card-border-width: 0px;
+    --ha-card-border-color: transparent;
+    --ha-card-border-radius: 0px;
+    --ha-card-box-shadow: none;
+  }
+  .fr-foot {
+    border-top: 1px solid var(--rule);
+    padding: 7px 12px 9px 14px;
+    display: grid;
+    gap: 6px;
+    font-size: 8.5px;
+  }
+  .fr-foot-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .fr-outer-marks { position: relative; padding: 11px; background: var(--paper); }
+  .fr-x { position: absolute; color: var(--ink); }
+  .fr-x.tl { top: 2px; left: 2px; }
+  .fr-x.tr { top: 2px; right: 2px; }
+  .fr-x.bl { bottom: 2px; left: 2px; }
+  .fr-x.br { bottom: 2px; right: 2px; }
+  .fr-lug {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 32px;
+    background: var(--ink);
+    pointer-events: none;
+  }
+  .fr-lug.l { left: 0; clip-path: polygon(0 0, 100% 4px, 100% calc(100% - 4px), 0 100%); }
+  .fr-lug.r { right: 0; clip-path: polygon(0 4px, 100% 0, 100% 100%, 0 calc(100% - 4px)); }
+`;
+
+class McFrameCard extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._config = null;
+    this._hass = null;
+    this._childElements = [];
+    this._childrenSignature = "";
+    this._mounted = false;
+    this._hexTimer = null;
+    this._resizeObserver = null;
+    this._hostWidth = 360;
+  }
+
+  connectedCallback() {
+    if (typeof ResizeObserver !== "undefined" && !this._resizeObserver) {
+      this._resizeObserver = new ResizeObserver((entries) => {
+        const w = Math.round(entries[0]?.contentRect?.width || 0);
+        if (w > 0 && Math.abs(w - this._hostWidth) > 20) {
+          this._hostWidth = w;
+          this._updateLiveFooter();
+        }
+      });
+      this._resizeObserver.observe(this);
+    }
+    const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (!reduced && !this._hexTimer) {
+      this._hexTimer = setInterval(() => this._updateLiveFooter(), 3500);
+    }
+  }
+
+  disconnectedCallback() {
+    if (this._hexTimer) {
+      clearInterval(this._hexTimer);
+      this._hexTimer = null;
+    }
+    if (this._resizeObserver) {
+      this._resizeObserver.disconnect();
+      this._resizeObserver = null;
+    }
+  }
+
+  static getConfigElement() {
+    return document.createElement("mc-frame-card-editor");
+  }
+
+  static getStubConfig() {
+    return {
+      frame_style: "stepped",
+      chamfer: "auto",
+      title: "MODULE",
+      code: "MOD.01",
+      jp_tag: JP_GLYPHS.monitor,
+      negative_header: true,
+      hatch_bands: true,
+      hex_dump: true,
+      barcode: true,
+      registration_marks: true,
+      signature: true,
+      seamless_children: true,
+      cards: [],
+    };
+  }
+
+  setConfig(config) {
+    if (!config || typeof config !== "object") {
+      throw new Error(t(this._hass, "card.invalid_frame_config"));
+    }
+    this._config = {
+      frame_style: "stepped",
+      chamfer: "auto",
+      title: "MODULE",
+      code: "MOD.01",
+      jp_tag: "",
+      negative_header: true,
+      hatch_bands: true,
+      hex_dump: true,
+      barcode: false,
+      registration_marks: true,
+      signature: false,
+      seamless_children: true,
+      hex_entities: [],
+      cards: config.cards || (config.card ? [config.card] : []),
+      ...config,
+    };
+    this._renderChrome();
+    this._syncChildren();
+  }
+
+  set hass(hass) {
+    this._hass = hass;
+    for (const el of this._childElements) {
+      if (el) el.hass = hass;
+    }
+    this._updateLiveFooter();
+  }
+
+  getCardSize() {
+    let size = 2;
+    for (const el of this._childElements) {
+      if (typeof el?.getCardSize === "function") {
+        size += el.getCardSize();
+      } else {
+        size += 2;
+      }
+    }
+    return size;
+  }
+
+  getGridOptions() {
+    return {
+      columns: 6,
+      min_columns: 3,
+      rows: 3,
+      min_rows: 2,
+    };
+  }
+
+  _resolveChamfer() {
+    const c = this._config;
+    if (c.chamfer && c.chamfer !== "auto") return c.chamfer;
+    if (c.frame_style === "ordnance") return "oct";
+    if (c.frame_style === "manifest") return "asym";
+    return "rect";
+  }
+
+  _computeTelemetry() {
+    return getRotatingHexWindow(8);
+  }
+
+  _renderChrome() {
+    if (!this._config || !this.shadowRoot) return;
+    const c = this._config;
+    const chamfer = getChamferPolygons(this._resolveChamfer(), c.chamfer_size || 14);
+    const xSvg = generateCrosshairSvg(9);
+    const jp = c.jp_tag ? ` // ${escapeHtml(c.jp_tag)}` : "";
+
+    let headerHtml = "";
+    if (c.frame_style === "stepped") {
+      headerHtml = renderSteppedHeaderHtml({ title: c.title, code: c.code || "", jpTag: c.jp_tag || "" });
+    } else {
+      headerHtml = `
+        <div class="fr-head ${c.negative_header ? "neg" : ""}">
+          <span class="fr-title">${escapeHtml(c.title)}</span>
+          <span class="fr-code">${escapeHtml(c.code)}${jp}</span>
+        </div>
+      `;
+    }
+
+    const hatchTop = c.hatch_bands ? `<div class="mc-hatch" style="margin:0 10px 4px 10px;"></div>` : "";
+    const lugs = c.frame_style === "stepped" ? `<span class="fr-lug l"></span><span class="fr-lug r"></span>` : "";
+
+    const innerFrame = `
+      <div class="fr-wrap" style="clip-path:${chamfer.outer};padding:${chamfer.borderWidth};">
+        <div class="fr-inner" style="clip-path:${chamfer.inner};">
+          ${headerHtml}
+          ${hatchTop}
+          <div class="fr-body">
+            ${lugs}
+            <div class="fr-slot ${c.seamless_children !== false ? "seamless" : ""}" id="slot"></div>
+          </div>
+          <div class="fr-foot" id="footer"></div>
+        </div>
+      </div>
+    `;
+
+    const wrapped = c.registration_marks && c.frame_style === "stepped"
+      ? `<div class="fr-outer-marks"><span class="fr-x tl">${xSvg}</span><span class="fr-x tr">${xSvg}</span><span class="fr-x bl">${xSvg}</span><span class="fr-x br">${xSvg}</span>${innerFrame}</div>`
+      : innerFrame;
+
+    this.shadowRoot.innerHTML = `<style>${FRAME_CSS}</style>${wrapped}`;
+    this._mounted = true;
+    this._reattachChildren();
+    this._updateLiveFooter();
+  }
+
+  _updateLiveFooter() {
+    if (!this._mounted || !this._config) return;
+    const footer = this.shadowRoot.getElementById("footer");
+    if (!footer) return;
+    const c = this._config;
+    const tele = this._computeTelemetry();
+    const parts = [];
+
+    if (c.hex_dump || c.signature) {
+      parts.push(`
+        <div class="fr-foot-row">
+          <span>${c.hex_dump ? `<span style="color:var(--dim);">HEX</span> <b style="color:var(--ink);">${tele.bytes.slice(0, 6).join(" ")}</b> <span style="color:var(--dim);">CHK:${tele.checksum}</span>` : escapeHtml(c.code)}</span>
+          ${c.signature ? generateSignatureSvg(62) : ""}
+        </div>
+      `);
+    }
+    if (c.barcode) {
+      const bw = Math.max(180, (this._hostWidth || 360) - 48);
+      parts.push(`<div>${generateBarcodeSvg(bw, 20)}</div>`);
+    }
+    footer.style.display = parts.length ? "grid" : "none";
+    footer.innerHTML = parts.join("");
+  }
+
+  _reattachChildren() {
+    const slot = this.shadowRoot?.getElementById("slot");
+    if (!slot) return;
+    slot.innerHTML = "";
+    for (const el of this._childElements) {
+      slot.appendChild(el);
+    }
+  }
+
+  async _syncChildren() {
+    const childConfigs = this._config?.cards || [];
+    const sig = JSON.stringify(childConfigs);
+    if (sig === this._childrenSignature) return;
+    this._childrenSignature = sig;
+    this._childElements = [];
+
+    if (!childConfigs.length) {
+      this._reattachChildren();
+      return;
+    }
+
+    let helpers = null;
+    if (typeof window !== "undefined" && typeof window.loadCardHelpers === "function") {
+      try {
+        helpers = await window.loadCardHelpers();
+      } catch (_err) {
+        helpers = null;
+      }
+    }
+
+    const built = [];
+    for (const cfg of childConfigs) {
+      let el = null;
+      if (helpers && typeof helpers.createCardElement === "function") {
+        el = helpers.createCardElement(cfg);
+      } else {
+        const tag = cfg.type?.startsWith("custom:") ? cfg.type.slice(7) : `hui-${cfg.type}-card`;
+        el = document.createElement(tag);
+        if (typeof el.setConfig === "function") el.setConfig(cfg);
+      }
+      if (el) {
+        if (this._hass) el.hass = this._hass;
+        built.push(el);
+      }
+    }
+
+    this._childElements = built;
+    this._reattachChildren();
+  }
+}
+
+// --- cards/mc-header-card.js ---
+const HEADER_CSS = `
+  ${SHARED_THEME_CSS}
+  ${STEPPED_HEADER_CSS}
+  .hd-root {
+    width: 100%;
+    font-family: var(--mono);
+    color: var(--txt);
+    font-variant-numeric: tabular-nums;
+  }
+  .hd-root.clickable { cursor: pointer; }
+  .hd-rule {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 6px 2px 6px 2px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .hd-rule-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .hd-rule-title {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.09em;
+    color: var(--ink);
+    text-transform: uppercase;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .hd-rule-sub {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--dim);
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+  .hd-rule-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .hd-code {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--dim);
+  }
+  .hd-badge {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--inv);
+    font-size: 9px;
+    font-weight: 900;
+    padding: 2px 7px;
+    letter-spacing: 0.08em;
+    clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%);
+  }
+  .hd-bar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--paper);
+    color: var(--txt);
+  }
+  .hd-bar-inner.neg {
+    background: var(--ink);
+    color: var(--inv);
+  }
+  .hd-bar-inner.neg .hd-rule-title,
+  .hd-bar-inner.neg .hd-rule-sub,
+  .hd-bar-inner.neg .hd-code {
+    color: var(--inv);
+  }
+  .hd-bar-inner.neg .hd-rule-sub,
+  .hd-bar-inner.neg .hd-code {
+    opacity: 0.82;
+  }
+  .hd-bar-inner.neg .hd-badge {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .hd-step-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 0 4px 2px 4px;
+    font-size: 8.5px;
+    color: var(--dim);
+    letter-spacing: 0.08em;
+  }
+`;
+
+class McHeaderCard extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._config = null;
+    this._hass = null;
+    this._unbind = null;
+  }
+
+  static getConfigElement() {
+    return document.createElement("mc-header-card-editor");
+  }
+
+  static getStubConfig() {
+    return {
+      header_style: "rule",
+      title: "SECTOR 01",
+      code: "SEC.01",
+      subtitle: "",
+      subtitle_entity: "",
+      badge_entity: "",
+      icon: "",
+      jp_tag: "",
+      negative: false,
+      hatch_band: false,
+      chamfer: "step",
+      tap_action: { action: "none" },
+    };
+  }
+
+  setConfig(config) {
+    if (!config || typeof config !== "object") {
+      throw new Error(t(this._hass, "card.invalid_header_config"));
+    }
+    this._config = {
+      header_style: "rule",
+      title: "SECTOR 01",
+      code: "",
+      subtitle: "",
+      subtitle_entity: "",
+      badge_entity: "",
+      icon: "",
+      jp_tag: "",
+      negative: false,
+      hatch_band: false,
+      chamfer: "step",
+      tap_action: { action: "none" },
+      ...config,
+    };
+    this._render();
+  }
+
+  set hass(hass) {
+    this._hass = hass;
+    this._render();
+  }
+
+  getCardSize() {
+    return 1;
+  }
+
+  getGridOptions() {
+    return {
+      columns: 12,
+      min_columns: 3,
+      rows: 1,
+      min_rows: 1,
+      max_rows: 2,
+    };
+  }
+
+  disconnectedCallback() {
+    if (this._unbind) {
+      this._unbind();
+      this._unbind = null;
+    }
+  }
+
+  _render() {
+    if (!this._config || !this.shadowRoot) return;
+    const c = this._config;
+    const subInfo = c.subtitle_entity ? readEntityDisplay(this._hass, c.subtitle_entity) : null;
+    const subtitle = [c.subtitle, subInfo?.isAvailable ? subInfo.formatted : ""].filter(Boolean).join(" // ");
+    const badgeInfo = c.badge_entity ? readEntityDisplay(this._hass, c.badge_entity) : null;
+    const badgeHtml = badgeInfo?.isAvailable ? `<span class="hd-badge">${escapeHtml(badgeInfo.formatted.toUpperCase())}</span>` : "";
+    const codeText = [c.code, c.jp_tag].filter(Boolean).join(" // ");
+    const iconHtml = renderIconHtml(c.icon, 16);
+    const hatchHtml = c.hatch_band ? `<div class="mc-hatch" style="height:5px;margin-top:4px;"></div>` : "";
+    const hasTap = c.tap_action && c.tap_action.action !== "none";
+
+    let body = "";
+    if (c.header_style === "stepped") {
+      body = `
+        <div class="hd-root ${hasTap ? "clickable" : ""}">
+          ${renderSteppedHeaderHtml({ title: c.title, code: c.code || "", jpTag: c.jp_tag || "" })}
+          ${subtitle || badgeHtml ? `<div class="hd-step-meta"><span>${escapeHtml(subtitle)}</span>${badgeHtml}</div>` : ""}
+          ${hatchHtml}
+        </div>
+      `;
+    } else if (c.header_style === "bar") {
+      const ch = getChamferPolygons(c.chamfer === "auto" ? "step" : (c.chamfer || "step"), c.chamfer_size || 10);
+      body = `
+        <div class="hd-root ${hasTap ? "clickable" : ""}">
+          <div class="mc-shell ${hasTap ? "" : "no-pointer"}" style="clip-path:${ch.outer};padding:${ch.borderWidth};">
+            <div class="hd-bar-inner ${c.negative ? "neg" : ""}" style="clip-path:${ch.inner};">
+              <div class="hd-rule-left">
+                ${iconHtml}
+                <div style="min-width:0;">
+                  <div class="hd-rule-title">${escapeHtml(c.title)}</div>
+                  ${subtitle ? `<div class="hd-rule-sub">${escapeHtml(subtitle)}</div>` : ""}
+                </div>
+              </div>
+              <div class="hd-rule-right">
+                ${codeText ? `<span class="hd-code">${escapeHtml(codeText)}</span>` : ""}
+                ${badgeHtml}
+              </div>
+            </div>
+          </div>
+          ${hatchHtml}
+        </div>
+      `;
+    } else {
+      body = `
+        <div class="hd-root ${hasTap ? "clickable" : ""}">
+          <div class="hd-rule">
+            <div class="hd-rule-left">
+              ${iconHtml}
+              <div style="min-width:0;">
+                <div class="hd-rule-title">// ${escapeHtml(c.title)}</div>
+                ${subtitle ? `<div class="hd-rule-sub">${escapeHtml(subtitle)}</div>` : ""}
+              </div>
+            </div>
+            <div class="hd-rule-right">
+              ${codeText ? `<span class="hd-code">${escapeHtml(codeText)}</span>` : ""}
+              ${badgeHtml}
+            </div>
+          </div>
+          ${hatchHtml}
+        </div>
+      `;
+    }
+
+    if (this._unbind) {
+      this._unbind();
+      this._unbind = null;
+    }
+
+    this.shadowRoot.innerHTML = `<style>${HEADER_CSS}</style>${body}`;
+    if (hasTap) {
+      const root = this.shadowRoot.querySelector(".hd-root");
+      if (root) {
+        const defEnt = c.badge_entity || c.subtitle_entity || null;
+        this._unbind = bindTapAndHold(root, {
+          onTap: () => executeHaAction(this, this._hass, c.tap_action, defEnt),
+        });
+      }
+    }
+  }
+}
+
+// --- cards/mc-tile-card.js ---
+const TILE_CSS = `
+  ${SHARED_THEME_CSS}
+  .tl-inner {
+    padding: 10px 12px;
+    display: grid;
+    gap: 7px;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+  .tl-inner.inv {
+    background: var(--ink);
+    color: var(--inv);
+  }
+  .tl-inner.inv .tl-kicker,
+  .tl-inner.inv .tl-sub,
+  .tl-inner.inv .tl-name {
+    color: var(--inv);
+    opacity: 0.85;
+  }
+  .tl-inner.inv .tl-val,
+  .tl-inner.inv .tl-icon {
+    color: var(--inv);
+  }
+  .tl-inner.inv .mc-tick {
+    background: color-mix(in srgb, var(--inv) 28%, transparent);
+  }
+  .tl-inner.inv .mc-tick.on,
+  .tl-inner.inv .tl-bar-fill {
+    background: var(--inv);
+  }
+  .tl-inner.inv .tl-bar {
+    background: color-mix(in srgb, var(--inv) 28%, transparent);
+  }
+  .tl-inner.inv .tl-subbtn {
+    border-color: var(--inv);
+    color: var(--inv);
+    background: transparent;
+  }
+  .tl-inner.inv .tl-subbtn.on {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+  .tl-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .tl-kicker {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    color: var(--dim);
+    text-transform: uppercase;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tl-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .tl-row.vertical {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .tl-main-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .tl-icon {
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid currentColor;
+    padding: 5px;
+    flex-shrink: 0;
+  }
+  .tl-name {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dim);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tl-val {
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .tl-row.vertical .tl-val {
+    font-size: 24px;
+  }
+  .tl-sub {
+    font-size: 9px;
+    color: var(--dim);
+    letter-spacing: 0.06em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tl-bar {
+    height: 5px;
+    background: var(--ghost);
+    width: 100%;
+  }
+  .tl-bar-fill {
+    height: 100%;
+    background: var(--ink);
+  }
+  .tl-subbtns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--rule);
+  }
+  .tl-inner.inv .tl-subbtns {
+    border-top-color: color-mix(in srgb, var(--inv) 38%, transparent);
+  }
+  .tl-subbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--txt);
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 3px 7px;
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 0 100%);
+  }
+  .tl-subbtn.on {
+    background: var(--ink);
+    color: var(--inv);
+    border-color: var(--ink);
+  }
+`;
+
+function defaultSubAction(entityId) {
+  if (!entityId) return { action: "none" };
+  const domain = entityId.split(".")[0];
+  if (["switch", "light", "fan", "input_boolean", "lock", "cover"].includes(domain)) {
+    return { action: "toggle", entity: entityId };
+  }
+  return { action: "more-info", entity: entityId };
+}
+
+class McTileCard extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._config = null;
+    this._hass = null;
+    this._unbind = null;
+  }
+
+  static getConfigElement() {
+    return document.createElement("mc-tile-card-editor");
+  }
+
+  static getStubConfig() {
+    return {
+      entity: "",
+      name: "",
+      code: "CH.01",
+      icon: "",
+      layout: "horizontal",
+      show_bar: false,
+      bar_style: "ticks",
+      min: 0,
+      max: 100,
+      secondary_entity: "",
+      subtitle: "",
+      invert_when_on: false,
+      chamfer: "asym",
+      chamfer_size: 10,
+      hatch_band: false,
+      jp_tag: "",
+      sub_buttons: [],
+      rules: [],
+      tap_action: { action: "more-info" },
+      hold_action: { action: "none" },
+    };
+  }
+
+  setConfig(config) {
+    if (!config || typeof config !== "object") {
+      throw new Error(t(this._hass, "card.invalid_tile_config"));
+    }
+    this._config = {
+      entity: "",
+      name: "",
+      code: "",
+      icon: "",
+      attribute: "",
+      decimals: "",
+      unit: "",
+      layout: "horizontal",
+      show_bar: false,
+      bar_style: "ticks",
+      min: 0,
+      max: 100,
+      secondary_entity: "",
+      subtitle: "",
+      invert_when_on: false,
+      alert_above: "",
+      alert_below: "",
+      alert_state: "",
+      chamfer: "asym",
+      chamfer_size: 10,
+      hatch_band: false,
+      jp_tag: "",
+      sub_buttons: [],
+      rules: [],
+      tap_action: { action: "more-info" },
+      hold_action: { action: "none" },
+      ...config,
+    };
+    this._render();
+  }
+
+  set hass(hass) {
+    this._hass = hass;
+    this._render();
+  }
+
+  getCardSize() {
+    return (this._config?.sub_buttons?.length || this._config?.show_bar) ? 2 : 1;
+  }
+
+  getGridOptions() {
+    return {
+      columns: 6,
+      min_columns: 3,
+      rows: this._config?.layout === "vertical" ? 3 : 2,
+      min_rows: 1,
+      max_rows: 4,
+    };
+  }
+
+  disconnectedCallback() {
+    if (this._unbind) {
+      this._unbind();
+      this._unbind = null;
+    }
+  }
+
+  _render() {
+    if (!this._config || !this.shadowRoot) return;
+    const c = this._config;
+    const main = readEntityDisplay(this._hass, c.entity, {
+      attribute: c.attribute,
+      decimals: c.decimals,
+      unit: c.unit,
+    });
+    const ruleRes = evaluateRules(this._hass, c.rules, c.entity);
+    const isInverted = evaluateAlertCondition(this._hass, c, c.entity);
+
+    const displayName = c.name || main.friendlyName || c.code || "TILE";
+    const displayValue = ruleRes.matched && ruleRes.label ? ruleRes.label : main.formatted;
+    const secInfo = c.secondary_entity ? readEntityDisplay(this._hass, c.secondary_entity) : null;
+    const subParts = [c.subtitle, ruleRes.subtext, secInfo?.isAvailable ? secInfo.formatted : ""].filter(Boolean);
+    const kicker = [c.code, ruleRes.jp || c.jp_tag].filter(Boolean).join(" // ");
+
+    const min = Number.isFinite(Number(c.min)) ? Number(c.min) : 0;
+    const max = Number.isFinite(Number(c.max)) ? Number(c.max) : 100;
+    const span = max > min ? max - min : 100;
+    const pct = main.hasNumeric ? Math.max(0, Math.min(100, ((main.numeric - min) / span) * 100)) : 0;
+
+    let barHtml = "";
+    if (c.show_bar) {
+      barHtml = c.bar_style === "solid"
+        ? `<div class="tl-bar"><div class="tl-bar-fill" style="width:${pct.toFixed(0)}%;"></div></div>`
+        : generateThermalTicksHtml(pct, 16);
+    }
+
+    const subButtons = Array.isArray(c.sub_buttons) ? c.sub_buttons : [];
+    const subHtml = subButtons.length
+      ? `<div class="tl-subbtns">${subButtons.map((sb, idx) => {
+          const info = readEntityDisplay(this._hass, sb.entity);
+          const lbl = sb.label || info.friendlyName || `S${idx + 1}`;
+          const active = sb.active_state
+            ? (info.isAvailable && info.raw.toLowerCase() === String(sb.active_state).toLowerCase())
+            : info.isTruthy;
+          const valSuffix = sb.show_state && info.isAvailable ? ` ${info.formatted}` : "";
+          return `<button type="button" class="tl-subbtn ${active ? "on" : ""}" data-sub-idx="${idx}">${renderIconHtml(sb.icon, 12)}<span>${escapeHtml(lbl)}${escapeHtml(valSuffix)}</span></button>`;
+        }).join("")}</div>`
+      : "";
+
+    const ch = getChamferPolygons(c.chamfer === "auto" ? "asym" : (c.chamfer || "asym"), c.chamfer_size || 10);
+    const iconHtml = c.icon ? `<span class="tl-icon">${renderIconHtml(c.icon, 18)}</span>` : "";
+    const hasTap = c.tap_action && c.tap_action.action !== "none";
+    const hasHold = c.hold_action && c.hold_action.action !== "none";
+
+    if (this._unbind) {
+      this._unbind();
+      this._unbind = null;
+    }
+
+    this.shadowRoot.innerHTML = `
+      <style>${TILE_CSS}</style>
+      <div class="mc-shell ${!hasTap && !hasHold ? "no-pointer" : ""}" style="clip-path:${ch.outer};padding:${ch.borderWidth};">
+        <div class="mc-inner tl-inner ${isInverted ? "inv" : ""}" style="clip-path:${ch.inner};">
+          ${c.hatch_band ? `<div class="mc-hatch" style="height:5px;"></div>` : ""}
+          ${kicker ? `<div class="tl-top"><span class="tl-kicker">${escapeHtml(kicker)}</span></div>` : ""}
+          <div class="tl-row ${c.layout === "vertical" ? "vertical" : ""}">
+            <div class="tl-main-left">
+              ${iconHtml}
+              <div style="min-width:0;">
+                <div class="tl-name">${escapeHtml(displayName)}</div>
+                ${subParts.length ? `<div class="tl-sub">${escapeHtml(subParts.join(" · "))}</div>` : ""}
+              </div>
+            </div>
+            <div class="tl-val">${escapeHtml(displayValue)}</div>
+          </div>
+          ${barHtml}
+          ${subHtml}
+        </div>
+      </div>
+    `;
+
+    this.shadowRoot.querySelectorAll("[data-sub-idx]").forEach((btn) => {
+      btn.addEventListener("pointerdown", (ev) => ev.stopPropagation());
+      btn.addEventListener("pointerup", (ev) => ev.stopPropagation());
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const sb = subButtons[Number(btn.dataset.subIdx)];
+        if (!sb) return;
+        const action = sb.tap_action && sb.tap_action.action ? sb.tap_action : defaultSubAction(sb.entity);
+        executeHaAction(this, this._hass, action, sb.entity);
+      });
+    });
+
+    const shell = this.shadowRoot.querySelector(".mc-shell");
+    if (shell && (hasTap || hasHold)) {
+      this._unbind = bindTapAndHold(shell, {
+        onTap: hasTap ? () => executeHaAction(this, this._hass, c.tap_action, c.entity) : null,
+        onHold: hasHold ? () => executeHaAction(this, this._hass, c.hold_action, c.entity) : null,
+      });
+    }
+  }
+}
+
+// --- cards/mc-status-card.js ---
+const STATUS_CSS = `
+  ${SHARED_THEME_CSS}
+  ${STEPPED_HEADER_CSS}
+  .st-outer-wrap {
+    position: relative;
+    padding: 12px;
+    background: var(--paper);
+    font-family: var(--mono);
+    color: var(--txt);
+    font-variant-numeric: tabular-nums;
+  }
+  .st-x { position: absolute; color: var(--ink); pointer-events: none; }
+  .st-x.tl { top: 2px; left: 2px; }
+  .st-x.tr { top: 2px; right: 2px; }
+  .st-x.bl { bottom: 2px; left: 2px; }
+  .st-x.br { bottom: 2px; right: 2px; }
+  .st-frame {
+    border: 2px solid var(--ink);
+    padding: 8px;
+    background: var(--paper);
+  }
+  .st-stage-outer {
+    background: var(--ink);
+    padding: 1.5px;
+    clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+    margin-bottom: 9px;
+  }
+  .st-stage-inner {
+    background: var(--paper);
+    color: var(--txt);
+    clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px);
+    padding: 14px 16px;
+    position: relative;
+    text-align: center;
+  }
+  .st-stage-inner.inv {
+    background: var(--ink);
+    color: var(--inv);
+  }
+  .st-stage-inner.inv .st-pill {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .st-stage-inner.inv .st-val,
+  .st-stage-inner.inv .st-sub,
+  .st-stage-inner.inv .st-icon,
+  .st-stage-inner.inv .st-ix {
+    color: var(--inv);
+  }
+  .st-stage-inner.inv .st-lug {
+    background: var(--paper);
+  }
+  .st-stage-inner.inv .mc-tick {
+    background: color-mix(in srgb, var(--inv) 28%, transparent);
+  }
+  .st-stage-inner.inv .mc-tick.on,
+  .st-stage-inner.inv .st-bar-fill {
+    background: var(--inv);
+  }
+  .st-stage-inner.inv .st-bar {
+    background: color-mix(in srgb, var(--inv) 28%, transparent);
+  }
+  .st-lug {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 34px;
+    background: var(--ink);
+    pointer-events: none;
+  }
+  .st-lug.l { left: 0; clip-path: polygon(0 0, 100% 4px, 100% calc(100% - 4px), 0 100%); }
+  .st-lug.r { right: 0; clip-path: polygon(0 4px, 100% 0, 100% 100%, 0 calc(100% - 4px)); }
+  .st-ix { position: absolute; color: var(--ink); opacity: 0.72; pointer-events: none; }
+  .st-ix.tl { top: 8px; left: 14px; }
+  .st-ix.tr { top: 8px; right: 14px; }
+  .st-ix.bl { bottom: 8px; left: 14px; }
+  .st-ix.br { bottom: 8px; right: 14px; }
+  .st-pill {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--inv);
+    padding: 3px 12px;
+    font-size: 9.5px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    margin-bottom: 10px;
+  }
+  .st-focal-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .st-icon {
+    color: var(--ink);
+  }
+  .st-val {
+    font-family: var(--sans);
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .st-sub {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--txt);
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+  .st-bar-wrap {
+    margin: 12px auto 0 auto;
+    max-width: 240px;
+  }
+  .st-bar {
+    height: 7px;
+    background: var(--ghost);
+    width: 100%;
+  }
+  .st-bar-fill {
+    height: 100%;
+    background: var(--ink);
+  }
+  .st-action-btn {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--ink);
+    padding: 0;
+    margin-bottom: 8px;
+    background: var(--paper);
+    color: var(--txt);
+    font-family: var(--mono);
+    cursor: pointer;
+    display: block;
+  }
+  .st-action-btn:hover .st-action-body {
+    background: var(--faint);
+  }
+  .st-action-head {
+    background: var(--ink);
+    color: var(--inv);
+    padding: 3px 9px;
+    font-size: 8.5px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .st-action-body {
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-left: 5px solid var(--ink);
+  }
+  .st-meta-strip {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 5px 6px;
+    font-size: 8.5px;
+    color: var(--dim);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .st-bottom-bar {
+    background: var(--ink);
+    color: var(--inv);
+    padding: 4px 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+`;
+
+class McStatusCard extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._config = null;
+    this._hass = null;
+    this._unbind = null;
+    this._hexTimer = null;
+  }
+
+  static getConfigElement() {
+    return document.createElement("mc-status-card-editor");
+  }
+
+  static getStubConfig() {
+    return {
+      title: "SYSTEM STATUS",
+      code: "STS.01",
+      entity: "",
+      label: "",
+      icon: "",
+      show_bar: true,
+      bar_style: "ticks",
+      min: 0,
+      max: 100,
+      status_entity: "",
+      status_default: "NOMINAL",
+      status_rules: [],
+      alert_below: "",
+      alert_above: "",
+      action_header: "",
+      action_text: "",
+      action_tap_action: { action: "more-info" },
+      footer_entities: [],
+      hatch_bands: true,
+      registration_marks: true,
+      hex_dump: true,
+      jp_glyphs: false,
+      jp_tag: "",
+      signature: true,
+      tap_action: { action: "more-info" },
+      hold_action: { action: "none" },
+    };
+  }
+
+  setConfig(config) {
+    if (!config || typeof config !== "object") {
+      throw new Error(t(this._hass, "card.invalid_status_config"));
+    }
+    this._config = {
+      title: "SYSTEM STATUS",
+      code: "STS.01",
+      entity: "",
+      label: "",
+      icon: "",
+      attribute: "",
+      decimals: "",
+      unit: "",
+      show_bar: true,
+      bar_style: "ticks",
+      min: 0,
+      max: 100,
+      status_entity: "",
+      status_default: "NOMINAL",
+      status_rules: [],
+      alert_below: "",
+      alert_above: "",
+      alert_state: "",
+      action_header: "",
+      action_text: "",
+      action_tap_action: { action: "more-info" },
+      footer_entities: [],
+      hatch_bands: true,
+      registration_marks: true,
+      hex_dump: true,
+      jp_glyphs: false,
+      jp_tag: "",
+      signature: true,
+      tap_action: { action: "more-info" },
+      hold_action: { action: "none" },
+      ...config,
+    };
+    this._render();
+  }
+
+  set hass(hass) {
+    this._hass = hass;
+    this._render();
+  }
+
+  getCardSize() {
+    return this._config?.action_text ? 5 : 4;
+  }
+
+  getGridOptions() {
+    return {
+      columns: 6,
+      min_columns: 4,
+      rows: this._config?.action_text ? 5 : 4,
+      min_rows: 3,
+    };
+  }
+
+  connectedCallback() {
+    const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (!reduced && !this._hexTimer) {
+      this._hexTimer = setInterval(() => this._updateHexOnly(), 3500);
+    }
+  }
+
+  disconnectedCallback() {
+    if (this._unbind) {
+      this._unbind();
+      this._unbind = null;
+    }
+    if (this._hexTimer) {
+      clearInterval(this._hexTimer);
+      this._hexTimer = null;
+    }
+  }
+
+  _updateHexOnly() {
+    if (!this.shadowRoot || !this._config || this._config.hex_dump === false) return;
+    const tele = getRotatingHexWindow(8);
+    const elHex = this.shadowRoot.querySelector("[data-st-hex]");
+    if (elHex) elHex.textContent = `HEX ${tele.bytes.slice(0, 4).join(" ")} · CHK:${tele.checksum}`;
+  }
+
+  _render() {
+    if (!this._config || !this.shadowRoot) return;
+    const c = this._config;
+    const main = readEntityDisplay(this._hass, c.entity, {
+      attribute: c.attribute,
+      decimals: c.decimals,
+      unit: c.unit,
+    });
+    const status = resolveGenericStatus(this._hass, c);
+    const thresholdAlert = evaluateAlertCondition(this._hass, {
+      entity: c.entity,
+      attribute: c.attribute,
+      alert_above: c.alert_above,
+      alert_below: c.alert_below,
+      alert_state: c.alert_state,
+    }, c.entity);
+    const stageInverted = Boolean(status.invert || thresholdAlert);
+
+    const min = Number.isFinite(Number(c.min)) ? Number(c.min) : 0;
+    const max = Number.isFinite(Number(c.max)) ? Number(c.max) : 100;
+    const span = max > min ? max - min : 100;
+    const pct = main.hasNumeric ? Math.max(0, Math.min(100, ((main.numeric - min) / span) * 100)) : 0;
+
+    let barHtml = "";
+    if (c.show_bar && c.entity) {
+      const innerBar = c.bar_style === "solid"
+        ? `<div class="st-bar"><div class="st-bar-fill" style="width:${pct.toFixed(0)}%;"></div></div>`
+        : generateThermalTicksHtml(pct, 16);
+      barHtml = `<div class="st-bar-wrap">${innerBar}</div>`;
+    }
+
+    const footerItems = (Array.isArray(c.footer_entities) ? c.footer_entities : [])
+      .map((item) => {
+        const cfg = typeof item === "string" ? { entity: item } : (item || {});
+        if (!cfg.entity) return null;
+        const info = readEntityDisplay(this._hass, cfg.entity, {
+          attribute: cfg.attribute,
+          decimals: cfg.decimals,
+          unit: cfg.unit,
+        });
+        const lbl = cfg.label || info.friendlyName || cfg.entity;
+        return `${lbl}: ${info.formatted}`;
+      })
+      .filter(Boolean);
+
+    const tele = getRotatingHexWindow(8);
+    const marks = c.registration_marks !== false;
+    const xSvg = generateCrosshairSvg(9);
+    const jpBadge = c.jp_glyphs && status.jp ? ` // ${status.jp}` : "";
+    const focalSub = status.subtext || c.label || main.friendlyName || "";
+    const focalIcon = status.icon || c.icon;
+
+    const hasTap = c.tap_action && c.tap_action.action !== "none";
+    const hasHold = c.hold_action && c.hold_action.action !== "none";
+
+    if (this._unbind) {
+      this._unbind();
+      this._unbind = null;
+    }
+
+    this.shadowRoot.innerHTML = `
+      <style>${STATUS_CSS}</style>
+      <div class="mc-shell ${!hasTap && !hasHold ? "no-pointer" : ""}" style="background:transparent;">
+        <div class="st-outer-wrap">
+          ${marks ? `<span class="st-x tl">${xSvg}</span><span class="st-x tr">${xSvg}</span><span class="st-x bl">${xSvg}</span><span class="st-x br">${xSvg}</span>` : ""}
+          <div class="st-frame">
+            ${renderSteppedHeaderHtml({ title: c.title, code: c.code || "", jpTag: c.jp_glyphs ? (c.jp_tag || "") : "" })}
+            ${c.hatch_bands !== false ? `<div class="mc-hatch" style="height:8px;margin-bottom:8px;"></div>` : ""}
+
+            <div class="st-stage-outer">
+              <div class="st-stage-inner ${stageInverted ? "inv" : ""}">
+                <span class="st-lug l"></span>
+                <span class="st-lug r"></span>
+                ${marks ? `<span class="st-ix tl">${xSvg}</span><span class="st-ix tr">${xSvg}</span><span class="st-ix bl">${xSvg}</span><span class="st-ix br">${xSvg}</span>` : ""}
+                <div class="st-pill">${escapeHtml(status.label)}${escapeHtml(jpBadge)}</div>
+                <div class="st-focal-row">
+                  ${focalIcon ? `<span class="st-icon">${renderIconHtml(focalIcon, 30)}</span>` : ""}
+                  <div class="st-val">${escapeHtml(c.entity ? main.formatted : status.label)}</div>
+                </div>
+                ${focalSub ? `<div class="st-sub">${escapeHtml(focalSub)}</div>` : ""}
+                ${barHtml}
+              </div>
+            </div>
+
+            ${c.action_text ? `
+              <button type="button" class="st-action-btn" id="st-action-btn">
+                <div class="st-action-head">// ${escapeHtml(c.action_header || t(this._hass, "card.action_default_header"))}</div>
+                <div class="st-action-body">
+                  <span style="font-size:12px;font-weight:900;color:var(--ink);letter-spacing:0.04em;">${escapeHtml(c.action_text)}</span>
+                  <span style="font-size:16px;font-weight:900;color:var(--ink);">&gt;&gt;</span>
+                </div>
+              </button>
+            ` : ""}
+
+            ${footerItems.length ? `
+              <div class="st-meta-strip">
+                <span>${escapeHtml(footerItems.join("  |  "))}</span>
+              </div>
+            ` : ""}
+
+            ${c.hex_dump !== false || c.signature !== false ? `
+              <div class="st-bottom-bar">
+                ${c.hex_dump !== false ? `<span data-st-hex>HEX ${tele.bytes.slice(0, 4).join(" ")} · CHK:${tele.checksum}</span>` : `<span>${escapeHtml(c.code || c.title)}</span>`}
+                ${c.signature !== false ? generateSignatureSvg(62) : `<span>${escapeHtml(c.code || "")}</span>`}
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      </div>
+    `;
+
+    const actBtn = this.shadowRoot.getElementById("st-action-btn");
+    if (actBtn) {
+      actBtn.addEventListener("pointerdown", (ev) => ev.stopPropagation());
+      actBtn.addEventListener("pointerup", (ev) => ev.stopPropagation());
+      actBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const act = c.action_tap_action && c.action_tap_action.action ? c.action_tap_action : { action: "more-info" };
+        executeHaAction(this, this._hass, act, c.entity || c.status_entity || null);
+      });
+    }
+
+    const shell = this.shadowRoot.querySelector(".mc-shell");
+    if (shell && (hasTap || hasHold)) {
+      const defEnt = c.entity || c.status_entity || null;
+      this._unbind = bindTapAndHold(shell, {
+        onTap: hasTap ? () => executeHaAction(this, this._hass, c.tap_action, defEnt) : null,
+        onHold: hasHold ? () => executeHaAction(this, this._hass, c.hold_action, defEnt) : null,
+      });
+    }
+  }
+}
+
+// --- cards/mc-controls-card.js ---
+const CONTROLS_CSS = `
+  ${SHARED_THEME_CSS}
+  .ct-inner {
+    padding: 10px 12px;
+    display: grid;
+    gap: 8px;
+  }
+  .ct-bare {
+    width: 100%;
+    font-family: var(--mono);
+  }
+  .ct-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .ct-title {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  .ct-code {
+    font-size: 8.5px;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+  }
+  .ct-grid {
+    display: grid;
+    gap: 7px;
+  }
+  .ct-btn-shell {
+    background: var(--ink);
+    padding: 1.5px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ct-btn {
+    width: 100%;
+    height: 100%;
+    background: var(--paper);
+    color: var(--txt);
+    font-family: var(--mono);
+    padding: 9px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+  }
+  .ct-btn.compact {
+    padding: 6px 8px;
+  }
+  .ct-btn.on {
+    background: var(--ink);
+    color: var(--inv);
+  }
+  .ct-btn-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .ct-btn-lbl {
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ct-btn-state {
+    font-size: 8.5px;
+    opacity: 0.78;
+    margin-top: 1px;
+    letter-spacing: 0.06em;
+  }
+  .ct-btn-right {
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    opacity: 0.82;
+    flex-shrink: 0;
+  }
+  .ct-dot {
+    width: 7px;
+    height: 7px;
+    border: 1.5px solid currentColor;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .ct-btn.on .ct-dot {
+    background: currentColor;
+  }
+`;
+
+function resolveControlDefaultAction(entityId) {
+  if (!entityId) return { action: "none" };
+  const domain = entityId.split(".")[0];
+  if (["switch", "light", "fan", "input_boolean", "lock", "cover", "media_player"].includes(domain)) {
+    return { action: "toggle", entity: entityId };
+  }
+  if (["button", "input_button"].includes(domain)) {
+    return { action: "perform-action", perform_action: `${domain}.press`, target: { entity_id: entityId } };
+  }
+  if (["script", "scene"].includes(domain)) {
+    return { action: "perform-action", perform_action: `${domain}.turn_on`, target: { entity_id: entityId } };
+  }
+  return { action: "more-info", entity: entityId };
+}
+
+class McControlsCard extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._config = null;
+    this._hass = null;
+    this._unbinders = [];
+  }
+
+  static getConfigElement() {
+    return document.createElement("mc-controls-card-editor");
+  }
+
+  static getStubConfig() {
+    return {
+      title: "CONTROLS",
+      code: "CTL.01",
+      columns: 2,
+      compact: false,
+      bordered: true,
+      chamfer: "asym",
+      chamfer_size: 10,
+      hatch_bands: false,
+      jp_glyphs: false,
+      controls: [],
+    };
+  }
+
+  setConfig(config) {
+    if (!config || typeof config !== "object") {
+      throw new Error(t(this._hass, "card.invalid_controls_config"));
+    }
+    this._config = {
+      title: "",
+      code: "",
+      columns: 2,
+      compact: false,
+      bordered: true,
+      chamfer: "asym",
+      chamfer_size: 10,
+      hatch_bands: false,
+      jp_glyphs: false,
+      controls: [],
+      ...config,
+    };
+    this._render();
+  }
+
+  set hass(hass) {
+    this._hass = hass;
+    this._render();
+  }
+
+  getCardSize() {
+    const count = this._config?.controls?.length || 2;
+    const cols = Math.max(1, Number(this._config?.columns) || 2);
+    return Math.max(1, Math.ceil(count / cols) + (this._config?.title ? 1 : 0));
+  }
+
+  getGridOptions() {
+    return {
+      columns: 6,
+      min_columns: 3,
+      rows: 2,
+      min_rows: 1,
+      max_rows: 6,
+    };
+  }
+
+  disconnectedCallback() {
+    this._clearBindings();
+  }
+
+  _clearBindings() {
+    for (const fn of this._unbinders) fn();
+    this._unbinders = [];
+  }
+
+  _render() {
+    if (!this._config || !this.shadowRoot) return;
+    this._clearBindings();
+    const c = this._config;
+    const controls = Array.isArray(c.controls) ? c.controls : [];
+    const cols = Number(c.columns) > 0 ? Number(c.columns) : 0;
+    const gridStyle = cols > 0
+      ? `grid-template-columns:repeat(${cols}, minmax(0, 1fr));`
+      : `grid-template-columns:repeat(auto-fit, minmax(110px, 1fr));`;
+    const btnCh = getChamferPolygons("step", 7);
+
+    const buttonsHtml = controls.map((item, idx) => {
+      const info = readEntityDisplay(this._hass, item.entity);
+      const label = item.label || info.friendlyName || `CMD ${idx + 1}`;
+      const isOn = item.active_state
+        ? (info.isAvailable && info.raw.toLowerCase() === String(item.active_state).trim().toLowerCase())
+        : info.isTruthy;
+      const jp = c.jp_glyphs && item.jp ? `<span class="ct-btn-right">${escapeHtml(item.jp)}</span>` : `<span class="ct-dot"></span>`;
+      const stateHtml = item.show_state && info.isAvailable
+        ? `<div class="ct-btn-state">${escapeHtml(info.formatted)}</div>`
+        : "";
+      return `
+        <div class="ct-btn-shell" data-ctl-idx="${idx}" style="clip-path:${btnCh.outer};">
+          <div class="ct-btn ${c.compact ? "compact" : ""} ${isOn ? "on" : ""}" style="clip-path:${btnCh.inner};">
+            <div class="ct-btn-left">
+              ${renderIconHtml(item.icon, 16)}
+              <div style="min-width:0;">
+                <div class="ct-btn-lbl">${escapeHtml(label)}</div>
+                ${stateHtml}
+              </div>
+            </div>
+            ${jp}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const headHtml = c.title
+      ? `<div class="ct-head"><span class="ct-title">// ${escapeHtml(c.title)}</span>${c.code ? `<span class="ct-code">${escapeHtml(c.code)}</span>` : ""}</div>`
+      : "";
+    const hatchHtml = c.hatch_bands ? `<div class="mc-hatch" style="height:5px;"></div>` : "";
+    const emptyHint = !controls.length
+      ? `<div style="font-size:10px;color:var(--dim);padding:6px 0;">${escapeHtml(t(this._hass, "card.controls_empty"))}</div>`
+      : "";
+    const gridHtml = `<div class="ct-grid" style="${gridStyle}">${buttonsHtml}</div>${emptyHint}`;
+
+    let markup = "";
+    if (c.bordered !== false) {
+      const ch = getChamferPolygons(c.chamfer === "auto" ? "asym" : (c.chamfer || "asym"), c.chamfer_size || 10);
+      markup = `
+        <div class="mc-shell no-pointer" style="clip-path:${ch.outer};padding:${ch.borderWidth};">
+          <div class="mc-inner ct-inner" style="clip-path:${ch.inner};">
+            ${hatchHtml}
+            ${headHtml}
+            ${gridHtml}
+          </div>
+        </div>
+      `;
+    } else {
+      markup = `<div class="ct-bare">${headHtml}${gridHtml}</div>`;
+    }
+
+    this.shadowRoot.innerHTML = `<style>${CONTROLS_CSS}</style>${markup}`;
+
+    this.shadowRoot.querySelectorAll("[data-ctl-idx]").forEach((el) => {
+      const item = controls[Number(el.dataset.ctlIdx)];
+      if (!item) return;
+      const tapAction = item.tap_action && item.tap_action.action ? item.tap_action : resolveControlDefaultAction(item.entity);
+      const holdAction = item.hold_action && item.hold_action.action !== "none" ? item.hold_action : null;
+      const unbind = bindTapAndHold(el, {
+        onTap: tapAction.action !== "none" ? () => executeHaAction(this, this._hass, tapAction, item.entity || null) : null,
+        onHold: holdAction ? () => executeHaAction(this, this._hass, holdAction, item.entity || null) : null,
+      });
+      this._unbinders.push(unbind);
+    });
+  }
 }
 
 // --- cards/mc-panel-card.js ---
@@ -1021,6 +3613,33 @@ const PANEL_CSS = `
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
   }
 
+  .pn-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .pn-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%);
+  }
+  .pn-action-btn.on {
+    background: var(--ink);
+    color: var(--inv);
+  }
+
   /* Responsive container queries */
   @container (max-width: 370px) {
     .man-body { grid-template-columns: 1fr; }
@@ -1052,25 +3671,25 @@ class McPanelCard extends HTMLElement {
     return {
       archetype: "ordnance",
       chamfer: "auto",
-      title: "NODE-01",
-      subtitle: "LOT 4X-WORKSTATION",
-      code: "SYS.01",
-      jp_tag: JP_GLYPHS.classified,
+      title: "TELEMETRY",
+      subtitle: "",
+      subtitle_entity: "",
+      code: "PNL.01",
+      jp_tag: "",
       negative_header: false,
       hatch_bands: true,
       hex_dump: true,
       datamatrix: true,
       barcode: true,
-      jp_glyphs: true,
-      registration_marks: true,
+      jp_glyphs: false,
       signature: false,
-      hero_label: "OUTPUT",
-      metrics: [
-        { code: "CPU.01", label: "CPU", jp: JP_GLYPHS.compute, entity: "", min: 0, max: 100, alert_above: 85 },
-        { code: "MEM.02", label: "RAM", jp: JP_GLYPHS.memory, entity: "", min: 0, max: 100, alert_above: 88 },
-      ],
-      flags: [],
-      tap_action: { action: "more-info" },
+      hero_entity: "",
+      hero_label: "",
+      status_entity: "",
+      status_default: "NOMINAL",
+      status_rules: [],
+      items: [],
+      tap_action: { action: "none" },
       hold_action: { action: "none" },
     };
   }
@@ -1082,9 +3701,10 @@ class McPanelCard extends HTMLElement {
     this._config = {
       archetype: "ordnance",
       chamfer: "auto",
-      title: "4X-UNIT",
+      title: "TELEMETRY",
       subtitle: "",
-      code: "SPEC-01",
+      subtitle_entity: "",
+      code: "PNL.01",
       jp_tag: "",
       negative_header: false,
       hatch_bands: true,
@@ -1094,6 +3714,8 @@ class McPanelCard extends HTMLElement {
       jp_glyphs: true,
       registration_marks: true,
       signature: false,
+      status_rules: [],
+      items: null,
       metrics: [],
       flags: [],
       tap_action: { action: "none" },
@@ -1109,7 +3731,16 @@ class McPanelCard extends HTMLElement {
   }
 
   getCardSize() {
-    return this._config?.archetype === "alert" ? 5 : 3;
+    return this._config?.archetype === "alert" ? 5 : 4;
+  }
+
+  getGridOptions() {
+    return {
+      columns: 6,
+      min_columns: 4,
+      rows: this._config?.archetype === "alert" ? 5 : 4,
+      min_rows: 3,
+    };
   }
 
   connectedCallback() {
@@ -1198,18 +3829,43 @@ class McPanelCard extends HTMLElement {
   _buildStateModel() {
     const c = this._config;
     const hass = this._hass;
-    const status = resolveStatus(hass, c);
-    const metrics = (c.metrics || []).map((m, i) => resolveMetric(hass, m, i));
-    const flags = resolveFlags(hass, c.flags);
+    const status = resolveGenericStatus(hass, c);
 
-    const heroNumeric = c.hero_entity ? (readEntityNumeric(hass, c.hero_entity, 0) ?? 0) : (metrics[0]?.numeric ?? 0);
-    const heroStateObj = c.hero_entity && hass?.states ? hass.states[c.hero_entity] : null;
-    const heroUnit = c.hero_unit ?? heroStateObj?.attributes?.unit_of_measurement ?? (c.hero_entity ? "" : "%");
-    const heroFormatted = c.hero_entity
-      ? (heroStateObj && heroStateObj.state !== "unavailable" && heroStateObj.state !== "unknown"
-        ? `${Math.round(heroNumeric)}${heroUnit}`
-        : "—")
-      : (metrics[0]?.formatted ?? "—");
+    const hasUnifiedItems = Array.isArray(c.items) && c.items.length > 0;
+    const rawItems = hasUnifiedItems ? c.items : [];
+    const dataSource = hasUnifiedItems
+      ? rawItems.filter((it) => !it?.kind || it.kind === "bar" || it.kind === "value")
+      : (c.metrics || []);
+    const flagSource = hasUnifiedItems
+      ? rawItems.filter((it) => it?.kind === "flag")
+      : (c.flags || []);
+    const actionItems = hasUnifiedItems
+      ? rawItems.filter((it) => it?.kind === "action")
+      : [];
+
+    const metrics = dataSource.map((m, i) => resolveMetric(hass, m, i));
+    const flags = resolveFlags(hass, flagSource);
+    const actions = actionItems.map((it, idx) => {
+      const info = readEntityDisplay(hass, it.entity);
+      const on = it.alert_state
+        ? (info.isAvailable && info.raw.toLowerCase() === String(it.alert_state).toLowerCase())
+        : info.isTruthy;
+      return {
+        label: it.label || info.friendlyName || `ACT ${idx + 1}`,
+        entity: it.entity || "",
+        icon: it.icon || "",
+        on,
+        tap_action: it.tap_action || (it.entity ? { action: "toggle", entity: it.entity } : { action: "none" }),
+      };
+    });
+
+    const subEnt = c.subtitle_entity ? readEntityDisplay(hass, c.subtitle_entity) : null;
+    const resolvedSubtitle = [c.subtitle, subEnt?.isAvailable ? subEnt.formatted : ""].filter(Boolean).join(" // ");
+
+    const heroInfo = c.hero_entity ? readEntityDisplay(hass, c.hero_entity, { unit: c.hero_unit }) : null;
+    const heroNumeric = heroInfo?.hasNumeric ? heroInfo.numeric : (metrics[0]?.numeric ?? 0);
+    const heroUnit = heroInfo?.unit ?? (c.hero_entity ? "" : "%");
+    const heroFormatted = c.hero_entity ? (heroInfo?.formatted ?? "—") : (metrics[0]?.formatted ?? "—");
 
     const heroSubs = (c.hero_sub_entities || []).map((item) => {
       const cfg = typeof item === "string" ? { entity: item } : item;
@@ -1232,13 +3888,22 @@ class McPanelCard extends HTMLElement {
     const tele = getRotatingHexWindow(16);
     const dmBits = buildDataMatrixBits({ metrics, flags, status, heroNumeric });
 
-    return { status, metrics, flags, heroNumeric, heroUnit, heroFormatted, heroSubs, footerExtras, tele, dmBits };
+    return { status, metrics, flags, actions, resolvedSubtitle, heroNumeric, heroUnit, heroFormatted, heroSubs, footerExtras, tele, dmBits };
+  }
+
+  _renderActionStrip(actions) {
+    if (!actions?.length) return "";
+    return `
+      <div class="pn-actions-row">
+        ${actions.map((a, idx) => `<button type="button" class="pn-action-btn ${a.on ? "on" : ""}" data-pn-act="${idx}">${renderIconHtml(a.icon, 13)}<span>${escapeHtml(a.label)}</span></button>`).join("")}
+      </div>
+    `;
   }
 
   _renderOrdnance(m, chamfer) {
     const c = this._config;
     const jpOn = c.jp_glyphs !== false;
-    const subtitle = [c.subtitle, jpOn ? (c.jp_tag || JP_GLYPHS.classified) : ""].filter(Boolean).join(" // ");
+    const subtitle = [m.resolvedSubtitle, jpOn ? (c.jp_tag || JP_GLYPHS.classified) : ""].filter(Boolean).join(" // ");
     const hatch = c.hatch_bands !== false ? `<div class="mc-hatch" style="margin-bottom:8px;"></div>` : "";
     const hatchBot = c.hatch_bands !== false ? `<div class="mc-hatch" style="height:5px;opacity:0.55;margin-top:7px;"></div>` : "";
     const dm = c.datamatrix !== false ? generateDataMatrixSvg(m.dmBits, 32) : "";
@@ -1251,7 +3916,7 @@ class McPanelCard extends HTMLElement {
           <span>${jpOn && x.jp ? escapeHtml(x.jp) : escapeHtml(x.label)}</span>
         </div>
         <div class="ord-cell-val">${escapeHtml(x.formatted)}</div>
-        <div class="ord-bar"><div class="ord-bar-fill" style="width:${x.pct.toFixed(0)}%;"></div></div>
+        ${x.kind !== "value" ? `<div class="ord-bar"><div class="ord-bar-fill" style="width:${x.pct.toFixed(0)}%;"></div></div>` : `<div style="height:4px;"></div>`}
         <div class="ord-cell-sub">
           <span>${escapeHtml(x.secondaryText || x.label)}</span>
           <span>0x${x.hexByte}</span>
@@ -1280,7 +3945,7 @@ class McPanelCard extends HTMLElement {
             <div style="display:flex;align-items:center;gap:8px;">
               ${c.hero_entity || c.hero_label ? `
                 <div class="ord-hero-box">
-                  <div style="font-size:7.5px;letter-spacing:0.12em;font-weight:700;">${escapeHtml(c.hero_label || "OUTPUT")}${jpOn ? ` ${JP_GLYPHS.power}` : ""}</div>
+                  <div style="font-size:7.5px;letter-spacing:0.12em;font-weight:700;">${escapeHtml(c.hero_label || "DATA")}${jpOn ? ` ${JP_GLYPHS.power}` : ""}</div>
                   <div class="ord-hero-val">${escapeHtml(m.heroFormatted)}</div>
                 </div>
               ` : ""}
@@ -1288,6 +3953,7 @@ class McPanelCard extends HTMLElement {
             </div>
           </div>
           ${m.metrics.length ? `<div class="ord-grid">${cells}</div>` : ""}
+          ${this._renderActionStrip(m.actions)}
           <div class="ord-foot">
             ${hexLine}
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -1306,11 +3972,11 @@ class McPanelCard extends HTMLElement {
     const c = this._config;
     const jpOn = c.jp_glyphs !== false;
     const neg = c.negative_header !== false;
-    const kicker = [c.code, jpOn ? `${c.jp_tag || JP_GLYPHS.manifest}ラベル` : "", c.subtitle].filter(Boolean).join(" // ");
+    const kicker = [c.code, jpOn ? `${c.jp_tag || JP_GLYPHS.manifest}ラベル` : "", m.resolvedSubtitle].filter(Boolean).join(" // ");
     const rows = m.metrics.map((x, idx) => `
       <div class="man-row ${x.isAlert ? "alert" : ""}">
         <span style="font-weight:800;color:${x.isAlert ? "var(--inv)" : "var(--ink)"};min-width:52px;">${String(idx + 1).padStart(2, "0")} ${escapeHtml(x.label)}</span>
-        ${generateThermalTicksHtml(x.pct, 14)}
+        ${x.kind !== "value" ? generateThermalTicksHtml(x.pct, 14) : `<span style="border-bottom:1px dashed var(--rule);height:1px;"></span>`}
         <span style="font-weight:800;text-align:right;white-space:nowrap;">${escapeHtml(x.formatted)}${x.secondaryText ? ` ${escapeHtml(x.secondaryText)}` : ""}</span>
       </div>
     `).join("");
@@ -1339,10 +4005,10 @@ class McPanelCard extends HTMLElement {
           </div>
 
           <div class="man-body">
-            <div class="man-metrics">${rows}</div>
+            <div class="man-metrics">${rows}${this._renderActionStrip(m.actions)}</div>
             <div class="man-hero">
               <div style="display:flex;justify-content:space-between;font-size:8px;color:var(--dim);letter-spacing:0.08em;">
-                <span>${jpOn ? `${JP_GLYPHS.power} ` : ""}${escapeHtml(c.hero_label || "BUS")}</span>
+                <span>${jpOn ? `${JP_GLYPHS.power} ` : ""}${escapeHtml(c.hero_label || "DATA")}</span>
                 <span>${escapeHtml(c.code)}</span>
               </div>
               <div class="man-hero-num">${escapeHtml(m.heroFormatted)}</div>
@@ -1364,7 +4030,7 @@ class McPanelCard extends HTMLElement {
               ${bc}
               <div style="display:flex;justify-content:space-between;font-size:7.5px;color:var(--dim);letter-spacing:0.12em;margin-top:3px;">
                 <span>*${escapeHtml(c.title)}-${m.tele.checksum}*</span>
-                <span>${jpOn ? "取扱注意 // 精密機器" : escapeHtml(c.subtitle || "MONOCHROME SPEC")}</span>
+                <span>${jpOn ? "取扱注意 // 精密機器" : escapeHtml(m.resolvedSubtitle || "MONOCHROME SPEC")}</span>
               </div>
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
@@ -1386,7 +4052,7 @@ class McPanelCard extends HTMLElement {
           <span><b style="color:${x.isAlert ? "var(--inv)" : "var(--ink)"};">A${idx + 1}</b> <b>${escapeHtml(x.label)}</b> ${jpOn && x.jp ? `<span style="color:${x.isAlert ? "var(--inv)" : "var(--dim)"};font-size:8px;">${escapeHtml(x.jp)}</span>` : ""}</span>
           <span><b style="color:${x.isAlert ? "var(--inv)" : "var(--ink)"};font-size:11px;">${escapeHtml(x.formatted)}</b> ${x.secondaryText ? `<span style="color:${x.isAlert ? "var(--inv)" : "var(--dim)"};font-size:8.5px;">${escapeHtml(x.secondaryText)}</span>` : ""}</span>
         </div>
-        ${generateThermalTicksHtml(x.pct, 20)}
+        ${x.kind !== "value" ? generateThermalTicksHtml(x.pct, 20) : ""}
       </div>
     `).join("");
 
@@ -1402,6 +4068,7 @@ class McPanelCard extends HTMLElement {
               <span style="font-size:8px;color:var(--dim);">${escapeHtml(c.code || "SWISS.GRID")}</span>
             </div>
             ${rows}
+            ${m.actions.length ? `<div style="margin-top:6px;">${this._renderActionStrip(m.actions)}</div>` : ""}
             <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:8px;color:var(--dim);padding-top:6px;">
               <span>${escapeHtml(m.status.label)}${c.hero_entity ? ` · ${escapeHtml(m.heroFormatted)}` : ""}</span>
               <span>${escapeHtml(m.footerExtras.join(" · "))}</span>
@@ -1530,6 +4197,16 @@ class McPanelCard extends HTMLElement {
 
     this.shadowRoot.innerHTML = `<style>${PANEL_CSS}</style>${markup}`;
 
+    this.shadowRoot.querySelectorAll("[data-pn-act]").forEach((btn) => {
+      btn.addEventListener("pointerdown", (ev) => ev.stopPropagation());
+      btn.addEventListener("pointerup", (ev) => ev.stopPropagation());
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const act = model.actions[Number(btn.dataset.pnAct)];
+        if (act) executeHaAction(this, this._hass, act.tap_action, act.entity || null);
+      });
+    });
+
     const shell = this.shadowRoot.querySelector(".mc-shell");
     const hasTap = this._config.tap_action && this._config.tap_action.action !== "none";
     const hasHold = this._config.hold_action && this._config.hold_action.action !== "none";
@@ -1547,678 +4224,23 @@ class McPanelCard extends HTMLElement {
   }
 }
 
-// --- cards/mc-frame-card.js ---
-const FRAME_CSS = `
-  ${SHARED_THEME_CSS}
-  .fr-wrap { width: 100%; background: var(--ink); }
-  .fr-inner { width: 100%; background: var(--paper); color: var(--txt); font-family: var(--mono); text-align: left; }
-  .fr-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 12px;
-    border-bottom: 1.5px solid var(--ink);
-    gap: 8px;
-  }
-  .fr-head.neg { background: var(--ink); color: var(--inv); }
-  .fr-title { font-size: 13px; font-weight: 900; letter-spacing: 0.08em; }
-  .fr-code { font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; opacity: 0.85; }
-  .fr-step-bar {
-    height: 40px;
-    background: var(--ink);
-    color: var(--inv);
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 9px 12px 0 12px;
-    clip-path: polygon(0 0, 100% 0, 100% 26px, calc(62% + 14px) 26px, 62% 40px, 0 40px);
-  }
-  .fr-step-line {
-    height: 16px;
-    margin-top: -10px;
-    margin-bottom: 6px;
-    background: var(--ink);
-    clip-path: polygon(0 14px, calc(62% + 1.66px) 14px, calc(62% + 15.66px) 0, 100% 0, 100% 1.5px, calc(62% + 16.28px) 1.5px, calc(62% + 2.28px) 15.5px, 0 15.5px);
-  }
-  .fr-body {
-    padding: 10px 12px;
-    display: grid;
-    gap: 8px;
-    position: relative;
-  }
-  .fr-slot { display: grid; gap: 8px; }
-  .fr-slot > * {
-    --ha-card-border-radius: 0px;
-    --ha-card-box-shadow: none;
-  }
-  .fr-slot.seamless > * {
-    --ha-card-background: transparent;
-    --card-background-color: transparent;
-    --ha-card-border-width: 0px;
-    --ha-card-border-color: transparent;
-    --ha-card-border-radius: 0px;
-    --ha-card-box-shadow: none;
-  }
-  .fr-foot {
-    border-top: 1px solid var(--rule);
-    padding: 7px 12px 9px 14px;
-    display: grid;
-    gap: 6px;
-    font-size: 8.5px;
-  }
-  .fr-foot-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .fr-outer-marks { position: relative; padding: 11px; background: var(--paper); }
-  .fr-x { position: absolute; color: var(--ink); }
-  .fr-x.tl { top: 2px; left: 2px; }
-  .fr-x.tr { top: 2px; right: 2px; }
-  .fr-x.bl { bottom: 2px; left: 2px; }
-  .fr-x.br { bottom: 2px; right: 2px; }
-  .fr-lug {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 5px;
-    height: 32px;
-    background: var(--ink);
-    pointer-events: none;
-  }
-  .fr-lug.l { left: 0; clip-path: polygon(0 0, 100% 4px, 100% calc(100% - 4px), 0 100%); }
-  .fr-lug.r { right: 0; clip-path: polygon(0 4px, 100% 0, 100% 100%, 0 calc(100% - 4px)); }
-`;
-
-class McFrameCard extends HTMLElement {
-  constructor() {
-    super();
-    this.attachShadow({ mode: "open" });
-    this._config = null;
-    this._hass = null;
-    this._childElements = [];
-    this._childrenSignature = "";
-    this._mounted = false;
-    this._hexTimer = null;
-    this._resizeObserver = null;
-    this._hostWidth = 360;
-  }
-
-  connectedCallback() {
-    if (typeof ResizeObserver !== "undefined" && !this._resizeObserver) {
-      this._resizeObserver = new ResizeObserver((entries) => {
-        const w = Math.round(entries[0]?.contentRect?.width || 0);
-        if (w > 0 && Math.abs(w - this._hostWidth) > 20) {
-          this._hostWidth = w;
-          this._updateLiveFooter();
-        }
-      });
-      this._resizeObserver.observe(this);
-    }
-    const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    if (!reduced && !this._hexTimer) {
-      this._hexTimer = setInterval(() => this._updateLiveFooter(), 3500);
-    }
-  }
-
-  disconnectedCallback() {
-    if (this._hexTimer) {
-      clearInterval(this._hexTimer);
-      this._hexTimer = null;
-    }
-    if (this._resizeObserver) {
-      this._resizeObserver.disconnect();
-      this._resizeObserver = null;
-    }
-  }
-
-  static getConfigElement() {
-    return document.createElement("mc-frame-card-editor");
-  }
-
-  static getStubConfig() {
-    return {
-      frame_style: "stepped",
-      chamfer: "auto",
-      title: "SYSTEM MODULE",
-      code: "MOD.01",
-      jp_tag: JP_GLYPHS.monitor,
-      negative_header: true,
-      hatch_bands: true,
-      hex_dump: true,
-      barcode: true,
-      registration_marks: true,
-      signature: true,
-      seamless_children: true,
-      hex_entities: [],
-      cards: [],
-    };
-  }
-
-  setConfig(config) {
-    if (!config || typeof config !== "object") {
-      throw new Error(t(this._hass, "card.invalid_frame_config"));
-    }
-    this._config = {
-      frame_style: "stepped",
-      chamfer: "auto",
-      title: "MODULE",
-      code: "MOD.01",
-      jp_tag: "",
-      negative_header: true,
-      hatch_bands: true,
-      hex_dump: true,
-      barcode: false,
-      registration_marks: true,
-      signature: false,
-      seamless_children: true,
-      hex_entities: [],
-      cards: config.cards || (config.card ? [config.card] : []),
-      ...config,
-    };
-    this._renderChrome();
-    this._syncChildren();
-  }
-
-  set hass(hass) {
-    this._hass = hass;
-    for (const el of this._childElements) {
-      if (el) el.hass = hass;
-    }
-    this._updateLiveFooter();
-  }
-
-  getCardSize() {
-    let size = 2;
-    for (const el of this._childElements) {
-      if (typeof el?.getCardSize === "function") {
-        size += el.getCardSize();
-      } else {
-        size += 2;
-      }
-    }
-    return size;
-  }
-
-  _resolveChamfer() {
-    const c = this._config;
-    if (c.chamfer && c.chamfer !== "auto") return c.chamfer;
-    if (c.frame_style === "ordnance") return "oct";
-    if (c.frame_style === "manifest") return "asym";
-    return "rect";
-  }
-
-  _computeTelemetry() {
-    return getRotatingHexWindow(8);
-  }
-
-  _renderChrome() {
-    if (!this._config || !this.shadowRoot) return;
-    const c = this._config;
-    const chamfer = getChamferPolygons(this._resolveChamfer(), c.chamfer_size || 14);
-    const xSvg = generateCrosshairSvg(9);
-    const jp = c.jp_tag ? ` // ${escapeHtml(c.jp_tag)}` : "";
-
-    let headerHtml = "";
-    if (c.frame_style === "stepped") {
-      headerHtml = `
-        <div class="fr-step-bar">
-          <span class="fr-title">// ${escapeHtml(c.title)}</span>
-          <span class="fr-code">${escapeHtml(c.code)}${jp}</span>
-        </div>
-        <div class="fr-step-line" aria-hidden="true"></div>
-      `;
-    } else {
-      headerHtml = `
-        <div class="fr-head ${c.negative_header ? "neg" : ""}">
-          <span class="fr-title">${escapeHtml(c.title)}</span>
-          <span class="fr-code">${escapeHtml(c.code)}${jp}</span>
-        </div>
-      `;
-    }
-
-    const hatchTop = c.hatch_bands ? `<div class="mc-hatch" style="margin:0 10px 4px 10px;"></div>` : "";
-    const lugs = c.frame_style === "stepped" ? `<span class="fr-lug l"></span><span class="fr-lug r"></span>` : "";
-
-    const innerFrame = `
-      <div class="fr-wrap" style="clip-path:${chamfer.outer};padding:${chamfer.borderWidth};">
-        <div class="fr-inner" style="clip-path:${chamfer.inner};">
-          ${headerHtml}
-          ${hatchTop}
-          <div class="fr-body">
-            ${lugs}
-            <div class="fr-slot ${c.seamless_children !== false ? "seamless" : ""}" id="slot"></div>
-          </div>
-          <div class="fr-foot" id="footer"></div>
-        </div>
-      </div>
-    `;
-
-    const wrapped = c.registration_marks && c.frame_style === "stepped"
-      ? `<div class="fr-outer-marks"><span class="fr-x tl">${xSvg}</span><span class="fr-x tr">${xSvg}</span><span class="fr-x bl">${xSvg}</span><span class="fr-x br">${xSvg}</span>${innerFrame}</div>`
-      : innerFrame;
-
-    this.shadowRoot.innerHTML = `<style>${FRAME_CSS}</style>${wrapped}`;
-    this._mounted = true;
-    this._reattachChildren();
-    this._updateLiveFooter();
-  }
-
-  _updateLiveFooter() {
-    if (!this._mounted || !this._config) return;
-    const footer = this.shadowRoot.getElementById("footer");
-    if (!footer) return;
-    const c = this._config;
-    const tele = this._computeTelemetry();
-    const parts = [];
-
-    if (c.hex_dump || c.signature) {
-      parts.push(`
-        <div class="fr-foot-row">
-          <span>${c.hex_dump ? `<span style="color:var(--dim);">HEX</span> <b style="color:var(--ink);">${tele.bytes.slice(0, 6).join(" ")}</b> <span style="color:var(--dim);">CHK:${tele.checksum}</span>` : escapeHtml(c.code)}</span>
-          ${c.signature ? generateSignatureSvg(62) : ""}
-        </div>
-      `);
-    }
-    if (c.barcode) {
-      const bw = Math.max(180, (this._hostWidth || 360) - 48);
-      parts.push(`<div>${generateBarcodeSvg(bw, 20)}</div>`);
-    }
-    footer.style.display = parts.length ? "grid" : "none";
-    footer.innerHTML = parts.join("");
-  }
-
-  _reattachChildren() {
-    const slot = this.shadowRoot?.getElementById("slot");
-    if (!slot) return;
-    slot.innerHTML = "";
-    for (const el of this._childElements) {
-      slot.appendChild(el);
-    }
-  }
-
-  async _syncChildren() {
-    const childConfigs = this._config?.cards || [];
-    const sig = JSON.stringify(childConfigs);
-    if (sig === this._childrenSignature) return;
-    this._childrenSignature = sig;
-    this._childElements = [];
-
-    if (!childConfigs.length) {
-      this._reattachChildren();
-      return;
-    }
-
-    let helpers = null;
-    if (typeof window !== "undefined" && typeof window.loadCardHelpers === "function") {
-      try {
-        helpers = await window.loadCardHelpers();
-      } catch (_err) {
-        helpers = null;
-      }
-    }
-
-    const built = [];
-    for (const cfg of childConfigs) {
-      let el = null;
-      if (helpers && typeof helpers.createCardElement === "function") {
-        el = helpers.createCardElement(cfg);
-      } else {
-        const tag = cfg.type?.startsWith("custom:") ? cfg.type.slice(7) : `hui-${cfg.type}-card`;
-        el = document.createElement(tag);
-        if (typeof el.setConfig === "function") el.setConfig(cfg);
-      }
-      if (el) {
-        if (this._hass) el.hass = this._hass;
-        built.push(el);
-      }
-    }
-
-    this._childElements = built;
-    this._reattachChildren();
-  }
-}
-
-// --- editors/mc-panel-card-editor.js ---
-const EDITOR_CSS = `
-  :host { display: block; font-family: var(--ha-font-family-body, sans-serif); }
-  .ed-section {
-    border: 1px solid var(--divider-color, #444);
-    padding: 12px;
-    margin-bottom: 12px;
-  }
-  .ed-heading {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--primary-color);
-    margin: 0 0 10px 0;
-  }
-  .ed-row {
-    border: 1px solid var(--divider-color, #444);
-    padding: 8px;
-    margin-bottom: 8px;
-    display: grid;
-    gap: 6px;
-  }
-  .ed-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .ed-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-  label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--secondary-text-color); }
-  input, select {
-    background: var(--card-background-color, #111);
-    color: var(--primary-text-color, #eee);
-    border: 1px solid var(--divider-color, #555);
-    padding: 6px 8px;
-    font: inherit;
-    font-size: 12px;
-  }
-  .ed-btn-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
-  button {
-    background: transparent;
-    color: var(--primary-text-color);
-    border: 1px solid var(--primary-color);
-    padding: 5px 10px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  button.primary {
-    background: var(--primary-color);
-    color: var(--text-primary-color, #000);
-  }
-`;
-
-function buildPanelFormSchema(hass) {
-  return [
-    {
-      name: "archetype",
-      selector: {
-        select: {
-          mode: "dropdown",
-          options: [
-            { value: "ordnance", label: t(hass, "editor.panel.archetype_ordnance") },
-            { value: "manifest", label: t(hass, "editor.panel.archetype_manifest") },
-            { value: "hex-matrix", label: t(hass, "editor.panel.archetype_hex_matrix") },
-            { value: "alert", label: t(hass, "editor.panel.archetype_alert") },
-          ],
-        },
-      },
-    },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "title", selector: { text: {} } },
-        { name: "code", selector: { text: {} } },
-        { name: "subtitle", selector: { text: {} } },
-        { name: "jp_tag", selector: { text: {} } },
-      ],
-    },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        {
-          name: "chamfer",
-          selector: {
-            select: {
-              mode: "dropdown",
-              options: [
-                { value: "auto", label: t(hass, "editor.common.chamfer_auto") },
-                { value: "oct", label: t(hass, "editor.common.chamfer_oct") },
-                { value: "asym", label: t(hass, "editor.common.chamfer_asym") },
-                { value: "asym-rev", label: t(hass, "editor.common.chamfer_asym_rev") },
-                { value: "step", label: t(hass, "editor.common.chamfer_step") },
-                { value: "rect", label: t(hass, "editor.common.chamfer_rect") },
-              ],
-            },
-          },
-        },
-        { name: "chamfer_size", selector: { number: { min: 4, max: 28, mode: "box" } } },
-      ],
-    },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "hero_entity", selector: { entity: {} } },
-        { name: "hero_label", selector: { text: {} } },
-        { name: "status_entity", selector: { entity: {} } },
-        { name: "lock_entity", selector: { entity: {} } },
-        { name: "activity_entity", selector: { entity: {} } },
-        { name: "alert_entity", selector: { entity: {} } },
-      ],
-    },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "negative_header", selector: { boolean: {} } },
-        { name: "hatch_bands", selector: { boolean: {} } },
-        { name: "hex_dump", selector: { boolean: {} } },
-        { name: "datamatrix", selector: { boolean: {} } },
-        { name: "barcode", selector: { boolean: {} } },
-        { name: "jp_glyphs", selector: { boolean: {} } },
-        { name: "registration_marks", selector: { boolean: {} } },
-        { name: "signature", selector: { boolean: {} } },
-      ],
-    },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "action_header", selector: { text: {} } },
-        { name: "action_text", selector: { text: {} } },
-      ],
-    },
-    { name: "tap_action", selector: { ui_action: {} } },
-    { name: "hold_action", selector: { ui_action: {} } },
-  ];
-}
-
-class McPanelCardEditor extends HTMLElement {
-  constructor() {
-    super();
-    this.attachShadow({ mode: "open" });
-    this._config = { metrics: [], flags: [] };
-    this._hass = null;
-    this._lang = null;
-  }
-
-  setConfig(config) {
-    this._config = { metrics: [], flags: [], ...config };
-    this._render();
-  }
-
-  set hass(hass) {
-    this._hass = hass;
-    const nextLang = resolveLanguage(hass);
-    if (this._lang && this._lang !== nextLang) {
-      this._render();
-      return;
-    }
-    const form = this.shadowRoot?.querySelector("ha-form");
-    if (form) form.hass = hass;
-  }
-
-  _emit(next) {
-    this._config = next;
-    fireEvent(this, "config-changed", { config: next });
-  }
-
-  _updateMetric(idx, key, value) {
-    const metrics = [...(this._config.metrics || [])];
-    const item = { ...(metrics[idx] || {}) };
-    if (value === "" || value === undefined || (typeof value === "number" && Number.isNaN(value))) {
-      delete item[key];
-    } else {
-      item[key] = value;
-    }
-    metrics[idx] = item;
-    this._emit({ ...this._config, metrics });
-  }
-
-  _updateFlag(idx, key, value) {
-    const flags = [...(this._config.flags || [])];
-    const cur = typeof flags[idx] === "string" ? { entity: flags[idx] } : { ...(flags[idx] || {}) };
-    cur[key] = value;
-    flags[idx] = cur;
-    this._emit({ ...this._config, flags });
-  }
-
-  _render() {
-    if (!this.shadowRoot) return;
-    this._lang = resolveLanguage(this._hass);
-    const tr = (k) => t(this._hass, k);
-
-    const jpOptions = Object.entries(JP_GLYPHS)
-      .map(([k, v]) => `<option value="${v}">${v} (${k})</option>`)
-      .join("");
-
-    const metricsHtml = (this._config.metrics || []).map((m, i) => `
-      <div class="ed-row" data-metric-idx="${i}">
-        <div class="ed-grid-3">
-          <label>${escapeHtml(tr("editor.panel.metric.code"))}<input data-m-key="code" value="${escapeHtml(m.code || "")}" placeholder="CPU.01"/></label>
-          <label>${escapeHtml(tr("editor.panel.metric.label"))}<input data-m-key="label" value="${escapeHtml(m.label || "")}" placeholder="CPU"/></label>
-          <label>${escapeHtml(tr("editor.panel.metric.jp"))}<input data-m-key="jp" list="jp-list" value="${escapeHtml(m.jp || "")}" placeholder="演算"/></label>
-        </div>
-        <div class="ed-grid-2">
-          <label>${escapeHtml(tr("editor.panel.metric.entity"))}<input data-m-key="entity" value="${escapeHtml(m.entity || "")}" placeholder="sensor.cpu_usage"/></label>
-          <label>${escapeHtml(tr("editor.panel.metric.secondary_entity"))}<input data-m-key="secondary_entity" value="${escapeHtml(m.secondary_entity || "")}" placeholder="sensor.cpu_temp"/></label>
-        </div>
-        <div class="ed-grid-3">
-          <label>${escapeHtml(tr("editor.panel.metric.min"))}<input type="number" data-m-key="min" data-num="1" value="${m.min ?? 0}"/></label>
-          <label>${escapeHtml(tr("editor.panel.metric.max"))}<input type="number" data-m-key="max" data-num="1" value="${m.max ?? 100}"/></label>
-          <label>${escapeHtml(tr("editor.panel.metric.alert_above"))}<input type="number" data-m-key="alert_above" data-num="1" value="${m.alert_above ?? ""}"/></label>
-        </div>
-        <div class="ed-btn-row">
-          <button type="button" data-del-metric="${i}">${escapeHtml(tr("editor.panel.metric.remove"))}</button>
-        </div>
-      </div>
-    `).join("");
-
-    const flagsHtml = (this._config.flags || []).map((raw, i) => {
-      const f = typeof raw === "string" ? { entity: raw, label: "" } : (raw || {});
-      return `
-        <div class="ed-row" data-flag-idx="${i}">
-          <div class="ed-grid-2">
-            <label>${escapeHtml(tr("editor.panel.flag.label"))}<input data-f-key="label" value="${escapeHtml(f.label || "")}" placeholder="K3S"/></label>
-            <label>${escapeHtml(tr("editor.panel.flag.entity"))}<input data-f-key="entity" value="${escapeHtml(f.entity || "")}" placeholder="switch.service"/></label>
-          </div>
-          <div class="ed-btn-row">
-            <button type="button" data-del-flag="${i}">${escapeHtml(tr("editor.panel.flag.remove"))}</button>
-          </div>
-        </div>
-      `;
-    }).join("");
-
-    this.shadowRoot.innerHTML = `
-      <style>${EDITOR_CSS}</style>
-      <datalist id="jp-list">${jpOptions}</datalist>
-      <div class="ed-section">
-        <div class="ed-heading">${escapeHtml(tr("editor.panel.section_general"))}</div>
-        <div id="ha-form-host"></div>
-      </div>
-      <div class="ed-section">
-        <div class="ed-heading">${escapeHtml(tr("editor.panel.section_metrics"))} (${(this._config.metrics || []).length})</div>
-        ${metricsHtml}
-        <button type="button" class="primary" id="add-metric">${escapeHtml(tr("editor.panel.metric.add"))}</button>
-      </div>
-      <div class="ed-section">
-        <div class="ed-heading">${escapeHtml(tr("editor.panel.section_flags"))} (${(this._config.flags || []).length})</div>
-        ${flagsHtml}
-        <button type="button" class="primary" id="add-flag">${escapeHtml(tr("editor.panel.flag.add"))}</button>
-      </div>
-    `;
-
-    const formHost = this.shadowRoot.getElementById("ha-form-host");
-    if (typeof customElements !== "undefined" && customElements.get("ha-form")) {
-      const form = document.createElement("ha-form");
-      form.hass = this._hass;
-      form.data = this._config;
-      form.schema = buildPanelFormSchema(this._hass);
-      form.computeLabel = (s) => t(this._hass, `editor.panel.fields.${s.name}`, s.name);
-      form.addEventListener("value-changed", (ev) => {
-        const next = { ...this._config, ...(ev.detail?.value || {}) };
-        this._emit(next);
-      });
-      formHost.appendChild(form);
-    } else {
-      formHost.innerHTML = `
-        <div class="ed-grid-2">
-          <label>${escapeHtml(tr("editor.panel.fields.archetype"))}
-            <select id="fb-archetype">
-              ${["ordnance", "manifest", "hex-matrix", "alert"].map((a) => `<option value="${a}" ${this._config.archetype === a ? "selected" : ""}>${a}</option>`).join("")}
-            </select>
-          </label>
-          <label>${escapeHtml(tr("editor.panel.fields.title"))}<input id="fb-title" value="${escapeHtml(this._config.title || "")}"/></label>
-        </div>
-      `;
-      formHost.querySelector("#fb-archetype")?.addEventListener("change", (ev) => {
-        this._emit({ ...this._config, archetype: ev.target.value });
-      });
-      formHost.querySelector("#fb-title")?.addEventListener("change", (ev) => {
-        this._emit({ ...this._config, title: ev.target.value });
-      });
-    }
-
-    this.shadowRoot.querySelectorAll("[data-metric-idx] input").forEach((inp) => {
-      inp.addEventListener("change", (ev) => {
-        const idx = Number(ev.target.closest("[data-metric-idx]").dataset.metricIdx);
-        const key = ev.target.dataset.mKey;
-        const val = ev.target.dataset.num ? (ev.target.value === "" ? "" : Number(ev.target.value)) : ev.target.value;
-        this._updateMetric(idx, key, val);
-      });
-    });
-
-    this.shadowRoot.querySelectorAll("[data-del-metric]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.delMetric);
-        const metrics = (this._config.metrics || []).filter((_, i) => i !== idx);
-        this._emit({ ...this._config, metrics });
-        this._render();
-      });
-    });
-
-    this.shadowRoot.getElementById("add-metric")?.addEventListener("click", () => {
-      const n = (this._config.metrics || []).length + 1;
-      const metrics = [
-        ...(this._config.metrics || []),
-        { code: `M0${n}`, label: `${tr("editor.panel.metric.default_label")} ${n}`, jp: JP_GLYPHS.load, entity: "", min: 0, max: 100 },
-      ];
-      this._emit({ ...this._config, metrics });
-      this._render();
-    });
-
-    this.shadowRoot.querySelectorAll("[data-flag-idx] input").forEach((inp) => {
-      inp.addEventListener("change", (ev) => {
-        const idx = Number(ev.target.closest("[data-flag-idx]").dataset.flagIdx);
-        this._updateFlag(idx, ev.target.dataset.fKey, ev.target.value);
-      });
-    });
-
-    this.shadowRoot.querySelectorAll("[data-del-flag]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.delFlag);
-        const flags = (this._config.flags || []).filter((_, i) => i !== idx);
-        this._emit({ ...this._config, flags });
-        this._render();
-      });
-    });
-
-    this.shadowRoot.getElementById("add-flag")?.addEventListener("click", () => {
-      const flags = [...(this._config.flags || []), { label: "SVC", entity: "" }];
-      this._emit({ ...this._config, flags });
-      this._render();
-    });
-  }
-}
-
 // --- editors/mc-frame-card-editor.js ---
-function buildFrameEditorSchema(hass) {
+function buildFrameEditorSchema(hass, data) {
+  const style = data?.frame_style || "stepped";
+  const aesthetics = [
+    { name: "chamfer", selector: { select: { mode: "dropdown", options: buildChamferOptions(hass, true) } } },
+    { name: "hatch_bands", selector: { boolean: {} } },
+    { name: "hex_dump", selector: { boolean: {} } },
+    { name: "barcode", selector: { boolean: {} } },
+    { name: "signature", selector: { boolean: {} } },
+    { name: "seamless_children", selector: { boolean: {} } },
+  ];
+  if (style === "stepped") {
+    aesthetics.splice(2, 0, { name: "registration_marks", selector: { boolean: {} } });
+  } else {
+    aesthetics.splice(1, 0, { name: "negative_header", selector: { boolean: {} } });
+  }
+
   return [
     {
       name: "frame_style",
@@ -2240,72 +4262,32 @@ function buildFrameEditorSchema(hass) {
         { name: "title", selector: { text: {} } },
         { name: "code", selector: { text: {} } },
         { name: "jp_tag", selector: { text: {} } },
-        {
-          name: "chamfer",
-          selector: {
-            select: {
-              mode: "dropdown",
-              options: [
-                { value: "auto", label: t(hass, "editor.common.chamfer_auto") },
-                { value: "oct", label: t(hass, "editor.common.chamfer_oct") },
-                { value: "asym", label: t(hass, "editor.common.chamfer_asym") },
-                { value: "step", label: t(hass, "editor.common.chamfer_step") },
-                { value: "rect", label: t(hass, "editor.common.chamfer_rect") },
-              ],
-            },
-          },
-        },
       ],
     },
     {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "negative_header", selector: { boolean: {} } },
-        { name: "hatch_bands", selector: { boolean: {} } },
-        { name: "hex_dump", selector: { boolean: {} } },
-        { name: "barcode", selector: { boolean: {} } },
-        { name: "registration_marks", selector: { boolean: {} } },
-        { name: "signature", selector: { boolean: {} } },
-        { name: "seamless_children", selector: { boolean: {} } },
-      ],
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_aesthetics"),
+      schema: [{ type: "grid", name: "", schema: aesthetics }],
     },
   ];
 }
 
-class McFrameCardEditor extends HTMLElement {
+class McFrameCardEditor extends McBaseCardEditor {
   constructor() {
     super();
-    this.attachShadow({ mode: "open" });
-    this._config = { cards: [] };
-    this._hass = null;
     this._lovelace = null;
-    this._mounted = false;
-    this._haForm = null;
     this._stackEditor = null;
     this._stackLoading = false;
     this._lastCardsJson = "";
-    this._lang = null;
   }
 
-  setConfig(config) {
-    this._config = { cards: [], ...config };
-    if (!this._mounted) {
-      this._mount();
-    } else {
-      this._syncForm();
-      this._syncStackEditor();
-    }
+  _normalizeConfig(config) {
+    return { cards: [], ...config };
   }
 
   set hass(hass) {
-    this._hass = hass;
-    const nextLang = resolveLanguage(hass);
-    if (this._mounted && this._lang !== nextLang) {
-      this._lang = nextLang;
-      this._updateLabels();
-    }
-    if (this._haForm) this._haForm.hass = hass;
+    super.hass = hass;
     if (this._stackEditor) this._stackEditor.hass = hass;
   }
 
@@ -2314,68 +4296,48 @@ class McFrameCardEditor extends HTMLElement {
     if (this._stackEditor) this._stackEditor.lovelace = lovelace;
   }
 
-  _emit(next) {
-    this._config = next;
-    fireEvent(this, "config-changed", { config: next });
-  }
-
-  _updateLabels() {
-    if (!this.shadowRoot) return;
-    const hChassis = this.shadowRoot.getElementById("hdr-chassis");
-    const hChildren = this.shadowRoot.getElementById("hdr-children");
-    if (hChassis) hChassis.textContent = t(this._hass, "editor.frame.section_chassis");
-    if (hChildren) hChildren.textContent = t(this._hass, "editor.frame.section_children");
-    if (this._haForm) {
-      this._haForm.schema = buildFrameEditorSchema(this._hass);
-      this._haForm.computeLabel = (s) => t(this._hass, `editor.frame.fields.${s.name}`, s.name);
-    }
-  }
-
-  _mount() {
+  _mountEditor() {
     if (!this.shadowRoot) return;
     this._lang = resolveLanguage(this._hass);
     this.shadowRoot.innerHTML = `
-      <style>
-        :host { display: block; font-family: var(--ha-font-family-body, sans-serif); }
-        .box { border: 1px solid var(--divider-color, #444); padding: 12px; margin-bottom: 12px; }
-        .hdr { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary-color); margin-bottom: 10px; }
-        textarea { width: 100%; min-height: 110px; font-family: monospace; font-size: 11px; background: var(--card-background-color, #111); color: var(--primary-text-color, #eee); border: 1px solid var(--divider-color, #555); padding: 8px; box-sizing: border-box; }
-        .hint { font-size: 11px; color: var(--secondary-text-color); margin-bottom: 6px; }
-        .err { font-size: 11px; color: var(--error-color, #f28b82); margin-top: 4px; }
-      </style>
-      <div class="box">
-        <div class="hdr" id="hdr-chassis">${escapeHtml(t(this._hass, "editor.frame.section_chassis"))}</div>
-        <div id="ha-form-host"></div>
+      <style>${BASE_EDITOR_CSS}</style>
+      <div class="mc-ed-section">
+        ${renderEditorHeading("hdr-chassis", t(this._hass, "editor.frame.section_chassis"))}
+        <div id="main-form"></div>
       </div>
-      <div class="box">
-        <div class="hdr" id="hdr-children">${escapeHtml(t(this._hass, "editor.frame.section_children"))}</div>
+      <div class="mc-ed-section">
+        ${renderEditorHeading("hdr-children", t(this._hass, "editor.frame.section_children"))}
         <div id="children-host"></div>
       </div>
     `;
     this._mounted = true;
 
-    const formHost = this.shadowRoot.getElementById("ha-form-host");
-    if (typeof customElements !== "undefined" && customElements.get("ha-form")) {
-      const form = document.createElement("ha-form");
-      form.hass = this._hass;
-      form.data = this._config;
-      form.schema = buildFrameEditorSchema(this._hass);
-      form.computeLabel = (s) => t(this._hass, `editor.frame.fields.${s.name}`, s.name);
-      form.addEventListener("value-changed", (ev) => {
-        this._emit({ ...this._config, ...(ev.detail?.value || {}) });
-      });
-      formHost.appendChild(form);
-      this._haForm = form;
-    }
+    this._mainForm = new McFormHost(this.shadowRoot.getElementById("main-form"), {
+      buildSchema: buildFrameEditorSchema,
+      computeLabel: (hass, s) => t(hass, `editor.frame.fields.${s.name}`, t(hass, `editor.common.fields.${s.name}`, s.name)),
+      onChange: (next) => {
+        const merged = { ...this._config, ...next };
+        this._emit(merged);
+        this._mainForm.setData(merged, merged.frame_style || "stepped");
+      },
+    });
+    this._mainForm.mount(this._hass, this._config, this._config.frame_style || "stepped");
 
     this._initStackEditor();
   }
 
-  _syncForm() {
-    if (this._haForm) {
-      this._haForm.data = this._config;
-      if (this._hass) this._haForm.hass = this._hass;
+  _syncEditor() {
+    if (this._mainForm) {
+      this._mainForm.setData(this._config, this._config.frame_style || "stepped");
     }
+    this._syncStackEditor();
+  }
+
+  _onLanguageChanged() {
+    const hChassis = this.shadowRoot?.getElementById("hdr-chassis");
+    const hChildren = this.shadowRoot?.getElementById("hdr-children");
+    if (hChassis) hChassis.textContent = t(this._hass, "editor.frame.section_chassis");
+    if (hChildren) hChildren.textContent = t(this._hass, "editor.frame.section_children");
   }
 
   async _initStackEditor() {
@@ -2435,9 +4397,9 @@ class McFrameCardEditor extends HTMLElement {
     const cardsJson = JSON.stringify(this._config.cards || [], null, 2);
     this._lastCardsJson = JSON.stringify(this._config.cards || []);
     host.innerHTML = `
-      <div class="hint">${escapeHtml(t(this._hass, "editor.frame.fallback_hint"))}</div>
-      <textarea id="cards-json">${escapeHtml(cardsJson)}</textarea>
-      <div class="err" id="json-err"></div>
+      <div class="mc-ed-hint">${escapeHtml(t(this._hass, "editor.frame.fallback_hint"))}</div>
+      <textarea class="mc-ed-textarea" id="cards-json">${escapeHtml(cardsJson)}</textarea>
+      <div class="mc-ed-err" id="json-err"></div>
     `;
     const ta = host.querySelector("#cards-json");
     const errEl = host.querySelector("#json-err");
@@ -2455,6 +4417,903 @@ class McFrameCardEditor extends HTMLElement {
   }
 }
 
+// --- editors/mc-header-card-editor.js ---
+function buildHeaderSchema(hass, data) {
+  const style = data?.header_style || "rule";
+  const aesthetics = [
+    { name: "jp_tag", selector: { text: {} } },
+    { name: "hatch_band", selector: { boolean: {} } },
+  ];
+  if (style === "bar") {
+    aesthetics.push(
+      { name: "negative", selector: { boolean: {} } },
+      {
+        name: "chamfer",
+        selector: { select: { mode: "dropdown", options: buildChamferOptions(hass, false) } },
+      },
+      { name: "chamfer_size", selector: { number: { min: 4, max: 24, mode: "box" } } },
+    );
+  }
+  return [
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "title", selector: { text: {} } },
+        {
+          name: "header_style",
+          selector: {
+            select: {
+              mode: "dropdown",
+              options: [
+                { value: "rule", label: t(hass, "editor.header.style_rule") },
+                { value: "bar", label: t(hass, "editor.header.style_bar") },
+                { value: "stepped", label: t(hass, "editor.header.style_stepped") },
+              ],
+            },
+          },
+        },
+        { name: "code", selector: { text: {} } },
+        { name: "icon", selector: { icon: {} } },
+      ],
+    },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "subtitle", selector: { text: {} } },
+        { name: "subtitle_entity", selector: { entity: {} } },
+      ],
+    },
+    { name: "badge_entity", selector: { entity: {} } },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_aesthetics"),
+      schema: aesthetics,
+    },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_interactions"),
+      schema: [{ name: "tap_action", selector: { ui_action: {} } }],
+    },
+  ];
+}
+
+class McHeaderCardEditor extends McBaseCardEditor {
+  _mountEditor() {
+    if (!this.shadowRoot) return;
+    this._lang = resolveLanguage(this._hass);
+    this.shadowRoot.innerHTML = `
+      <style>${BASE_EDITOR_CSS}</style>
+      <div class="mc-ed-section">
+        ${renderEditorHeading("hdr-main", t(this._hass, "editor.header.section_main"))}
+        <div id="main-form"></div>
+      </div>
+    `;
+    this._mounted = true;
+    this._mainForm = new McFormHost(this.shadowRoot.getElementById("main-form"), {
+      buildSchema: buildHeaderSchema,
+      computeLabel: (hass, s) => t(hass, `editor.header.fields.${s.name}`, t(hass, `editor.common.fields.${s.name}`, s.name)),
+      onChange: (next) => {
+        const merged = { ...this._config, ...next };
+        this._emit(merged);
+        this._mainForm.setData(merged, merged.header_style || "rule");
+      },
+    });
+    this._mainForm.mount(this._hass, this._config, this._config.header_style || "rule");
+  }
+
+  _syncEditor() {
+    if (this._mainForm) {
+      this._mainForm.setData(this._config, this._config.header_style || "rule");
+    }
+  }
+
+  _onLanguageChanged() {
+    const hdr = this.shadowRoot?.getElementById("hdr-main");
+    if (hdr) hdr.textContent = t(this._hass, "editor.header.section_main");
+  }
+}
+
+// --- editors/mc-tile-card-editor.js ---
+function buildTileSchema(hass, data) {
+  const showBar = Boolean(data?.show_bar);
+  const barFields = [
+    { name: "show_bar", selector: { boolean: {} } },
+  ];
+  if (showBar) {
+    barFields.push(
+      { name: "bar_style", selector: { select: { mode: "dropdown", options: buildBarStyleOptions(hass) } } },
+      { name: "min", selector: { number: { mode: "box" } } },
+      { name: "max", selector: { number: { mode: "box" } } },
+    );
+  }
+
+  return [
+    { name: "entity", selector: { entity: {} } },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "name", selector: { text: {} } },
+        { name: "icon", selector: { icon: {} } },
+        { name: "code", selector: { text: {} } },
+        {
+          name: "layout",
+          selector: {
+            select: {
+              mode: "dropdown",
+              options: [
+                { value: "horizontal", label: t(hass, "editor.tile.layout_horizontal") },
+                { value: "vertical", label: t(hass, "editor.tile.layout_vertical") },
+              ],
+            },
+          },
+        },
+      ],
+    },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "secondary_entity", selector: { entity: {} } },
+        { name: "subtitle", selector: { text: {} } },
+      ],
+    },
+    { type: "grid", name: "", schema: barFields },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_alerts"),
+      schema: [
+        { name: "invert_when_on", selector: { boolean: {} } },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "alert_above", selector: { number: { mode: "box" } } },
+            { name: "alert_below", selector: { number: { mode: "box" } } },
+            { name: "alert_state", selector: { text: {} } },
+          ],
+        },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "attribute", selector: { text: {} } },
+            { name: "decimals", selector: { number: { min: 0, max: 4, mode: "box" } } },
+            { name: "unit", selector: { text: {} } },
+          ],
+        },
+      ],
+    },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_aesthetics"),
+      schema: [
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "chamfer", selector: { select: { mode: "dropdown", options: buildChamferOptions(hass, false) } } },
+            { name: "chamfer_size", selector: { number: { min: 4, max: 24, mode: "box" } } },
+            { name: "jp_tag", selector: { text: {} } },
+            { name: "hatch_band", selector: { boolean: {} } },
+          ],
+        },
+      ],
+    },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_interactions"),
+      schema: [
+        { name: "tap_action", selector: { ui_action: {} } },
+        { name: "hold_action", selector: { ui_action: {} } },
+      ],
+    },
+  ];
+}
+
+function buildSubButtonSchema() {
+  return [
+    { name: "entity", selector: { entity: {} } },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "label", selector: { text: {} } },
+        { name: "icon", selector: { icon: {} } },
+        { name: "show_state", selector: { boolean: {} } },
+        { name: "active_state", selector: { text: {} } },
+      ],
+    },
+    { name: "tap_action", selector: { ui_action: {} } },
+  ];
+}
+
+class McTileCardEditor extends McBaseCardEditor {
+  _normalizeConfig(config) {
+    return { sub_buttons: [], rules: [], ...config };
+  }
+
+  _schemaKey(cfg) {
+    return cfg?.show_bar ? "bar" : "nobar";
+  }
+
+  _mountEditor() {
+    if (!this.shadowRoot) return;
+    this._lang = resolveLanguage(this._hass);
+    this.shadowRoot.innerHTML = `
+      <style>${BASE_EDITOR_CSS}</style>
+      <div class="mc-ed-section">
+        ${renderEditorHeading("hdr-main", t(this._hass, "editor.tile.section_main"))}
+        <div id="main-form"></div>
+      </div>
+      <div class="mc-ed-section" id="sub-buttons-host"></div>
+      <div class="mc-ed-section" id="rules-host"></div>
+    `;
+    this._mounted = true;
+
+    this._mainForm = new McFormHost(this.shadowRoot.getElementById("main-form"), {
+      buildSchema: buildTileSchema,
+      computeLabel: (hass, s) => t(hass, `editor.tile.fields.${s.name}`, t(hass, `editor.common.fields.${s.name}`, s.name)),
+      onChange: (next) => {
+        const merged = { ...this._config, ...next };
+        this._emit(merged);
+        this._mainForm.setData(merged, this._schemaKey(merged));
+      },
+    });
+    this._mainForm.mount(this._hass, this._config, this._schemaKey(this._config));
+
+    this._subList = new McRepeatableList(this.shadowRoot.getElementById("sub-buttons-host"), {
+      titleKey: "editor.tile.section_sub_buttons",
+      hintKey: "editor.tile.sub_buttons_hint",
+      addKey: "editor.tile.add_sub_button",
+      emptyItem: () => ({ entity: "", label: "", icon: "", show_state: false }),
+      buildItemSchema: buildSubButtonSchema,
+      computeItemLabel: (hass, s) => t(hass, `editor.tile.sub_fields.${s.name}`, t(hass, `editor.common.fields.${s.name}`, s.name)),
+      summarizeItem: (hass, item, idx) => ({
+        title: item.label || item.entity || `${t(hass, "editor.tile.sub_default")} ${idx + 1}`,
+        meta: item.label && item.entity ? item.entity : "",
+      }),
+      onChange: (sub_buttons) => this._emit({ ...this._config, sub_buttons }),
+    });
+    this._subList.mount(this._hass, this._config.sub_buttons || []);
+
+    this._rulesList = new McRepeatableList(this.shadowRoot.getElementById("rules-host"), {
+      titleKey: "editor.rules.section_title",
+      hintKey: "editor.rules.section_hint",
+      addKey: "editor.rules.add",
+      emptyItem: () => ({ op: "eq", value: "", label: "", invert: false }),
+      buildItemSchema: (hass) => buildRuleSchema(hass, { includeSubtext: true, includeJp: true }),
+      computeItemLabel: (hass, s) => t(hass, `editor.rules.fields.${s.name}`, s.name),
+      summarizeItem: (hass, r, idx) => ({
+        title: r.label || `${r.op || "eq"} ${r.value ?? ""}`.trim() || `#${idx + 1}`,
+        meta: [r.entity || "", r.invert ? "[NEG]" : ""].filter(Boolean).join(" "),
+      }),
+      onChange: (rules) => this._emit({ ...this._config, rules }),
+    });
+    this._rulesList.mount(this._hass, this._config.rules || []);
+
+    this._lists = [this._subList, this._rulesList];
+  }
+
+  _syncEditor() {
+    if (this._mainForm) this._mainForm.setData(this._config, this._schemaKey(this._config));
+    if (this._subList) this._subList.setItems(this._config.sub_buttons || []);
+    if (this._rulesList) this._rulesList.setItems(this._config.rules || []);
+  }
+
+  _onLanguageChanged() {
+    const hdr = this.shadowRoot?.getElementById("hdr-main");
+    if (hdr) hdr.textContent = t(this._hass, "editor.tile.section_main");
+  }
+}
+
+// --- editors/mc-status-card-editor.js ---
+function buildStatusSchema(hass, data) {
+  const showBar = data?.show_bar !== false;
+  const barFields = [{ name: "show_bar", selector: { boolean: {} } }];
+  if (showBar) {
+    barFields.push(
+      { name: "bar_style", selector: { select: { mode: "dropdown", options: buildBarStyleOptions(hass) } } },
+      { name: "min", selector: { number: { mode: "box" } } },
+      { name: "max", selector: { number: { mode: "box" } } },
+    );
+  }
+
+  return [
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "title", selector: { text: {} } },
+        { name: "code", selector: { text: {} } },
+      ],
+    },
+    { name: "entity", selector: { entity: {} } },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "label", selector: { text: {} } },
+        { name: "icon", selector: { icon: {} } },
+      ],
+    },
+    { type: "grid", name: "", schema: barFields },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "status_entity", selector: { entity: {} } },
+        { name: "status_default", selector: { text: {} } },
+      ],
+    },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_alerts"),
+      schema: [
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "alert_below", selector: { number: { mode: "box" } } },
+            { name: "alert_above", selector: { number: { mode: "box" } } },
+            { name: "alert_state", selector: { text: {} } },
+          ],
+        },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "attribute", selector: { text: {} } },
+            { name: "decimals", selector: { number: { min: 0, max: 4, mode: "box" } } },
+            { name: "unit", selector: { text: {} } },
+          ],
+        },
+      ],
+    },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.status.section_action_box"),
+      schema: [
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "action_header", selector: { text: {} } },
+            { name: "action_text", selector: { text: {} } },
+          ],
+        },
+        { name: "action_tap_action", selector: { ui_action: {} } },
+      ],
+    },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_aesthetics"),
+      schema: [
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "hatch_bands", selector: { boolean: {} } },
+            { name: "registration_marks", selector: { boolean: {} } },
+            { name: "hex_dump", selector: { boolean: {} } },
+            { name: "jp_glyphs", selector: { boolean: {} } },
+            { name: "jp_tag", selector: { text: {} } },
+            { name: "signature", selector: { boolean: {} } },
+          ],
+        },
+      ],
+    },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_interactions"),
+      schema: [
+        { name: "tap_action", selector: { ui_action: {} } },
+        { name: "hold_action", selector: { ui_action: {} } },
+      ],
+    },
+  ];
+}
+
+function buildFooterEntitySchema() {
+  return [
+    { name: "entity", selector: { entity: {} } },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "label", selector: { text: {} } },
+        { name: "decimals", selector: { number: { min: 0, max: 4, mode: "box" } } },
+        { name: "unit", selector: { text: {} } },
+      ],
+    },
+  ];
+}
+
+class McStatusCardEditor extends McBaseCardEditor {
+  _normalizeConfig(config) {
+    return { status_rules: [], footer_entities: [], ...config };
+  }
+
+  _schemaKey(cfg) {
+    return cfg?.show_bar === false ? "nobar" : "bar";
+  }
+
+  _mountEditor() {
+    if (!this.shadowRoot) return;
+    this._lang = resolveLanguage(this._hass);
+    this.shadowRoot.innerHTML = `
+      <style>${BASE_EDITOR_CSS}</style>
+      <div class="mc-ed-section">
+        ${renderEditorHeading("hdr-main", t(this._hass, "editor.status.section_main"))}
+        <div id="main-form"></div>
+      </div>
+      <div class="mc-ed-section" id="rules-host"></div>
+      <div class="mc-ed-section" id="footer-host"></div>
+    `;
+    this._mounted = true;
+
+    this._mainForm = new McFormHost(this.shadowRoot.getElementById("main-form"), {
+      buildSchema: buildStatusSchema,
+      computeLabel: (hass, s) => t(hass, `editor.status.fields.${s.name}`, t(hass, `editor.common.fields.${s.name}`, s.name)),
+      onChange: (next) => {
+        const merged = { ...this._config, ...next };
+        this._emit(merged);
+        this._mainForm.setData(merged, this._schemaKey(merged));
+      },
+    });
+    this._mainForm.mount(this._hass, this._config, this._schemaKey(this._config));
+
+    this._rulesList = new McRepeatableList(this.shadowRoot.getElementById("rules-host"), {
+      titleKey: "editor.rules.section_title",
+      hintKey: "editor.rules.section_hint",
+      addKey: "editor.rules.add",
+      emptyItem: () => ({ op: "eq", value: "", label: "", invert: false }),
+      buildItemSchema: (hass) => buildRuleSchema(hass, { includeSubtext: true, includeJp: true }),
+      computeItemLabel: (hass, s) => t(hass, `editor.rules.fields.${s.name}`, s.name),
+      summarizeItem: (hass, r, idx) => ({
+        title: r.label || `${r.op || "eq"} ${r.value ?? ""}`.trim() || `#${idx + 1}`,
+        meta: [r.entity || "", r.invert ? "[NEG]" : ""].filter(Boolean).join(" "),
+      }),
+      onChange: (status_rules) => this._emit({ ...this._config, status_rules }),
+    });
+    this._rulesList.mount(this._hass, this._config.status_rules || []);
+
+    this._footerList = new McRepeatableList(this.shadowRoot.getElementById("footer-host"), {
+      titleKey: "editor.status.section_footer",
+      addKey: "editor.status.add_footer",
+      emptyItem: () => ({ entity: "", label: "" }),
+      buildItemSchema: buildFooterEntitySchema,
+      computeItemLabel: (hass, s) => t(hass, `editor.common.fields.${s.name}`, s.name),
+      summarizeItem: (hass, item, idx) => ({
+        title: item.label || item.entity || `#${idx + 1}`,
+        meta: item.label && item.entity ? item.entity : "",
+      }),
+      onChange: (footer_entities) => this._emit({ ...this._config, footer_entities }),
+    });
+    this._footerList.mount(this._hass, this._config.footer_entities || []);
+
+    this._lists = [this._rulesList, this._footerList];
+  }
+
+  _syncEditor() {
+    if (this._mainForm) this._mainForm.setData(this._config, this._schemaKey(this._config));
+    if (this._rulesList) this._rulesList.setItems(this._config.status_rules || []);
+    if (this._footerList) this._footerList.setItems(this._config.footer_entities || []);
+  }
+
+  _onLanguageChanged() {
+    const hdr = this.shadowRoot?.getElementById("hdr-main");
+    if (hdr) hdr.textContent = t(this._hass, "editor.status.section_main");
+  }
+}
+
+// --- editors/mc-controls-card-editor.js ---
+function buildControlsMainSchema(hass) {
+  return [
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "title", selector: { text: {} } },
+        { name: "code", selector: { text: {} } },
+        { name: "columns", selector: { number: { min: 0, max: 6, mode: "box" } } },
+        { name: "compact", selector: { boolean: {} } },
+      ],
+    },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_aesthetics"),
+      schema: [
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "bordered", selector: { boolean: {} } },
+            { name: "chamfer", selector: { select: { mode: "dropdown", options: buildChamferOptions(hass, false) } } },
+            { name: "chamfer_size", selector: { number: { min: 4, max: 24, mode: "box" } } },
+            { name: "hatch_bands", selector: { boolean: {} } },
+            { name: "jp_glyphs", selector: { boolean: {} } },
+          ],
+        },
+      ],
+    },
+  ];
+}
+
+function buildControlItemSchema() {
+  return [
+    { name: "entity", selector: { entity: {} } },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "label", selector: { text: {} } },
+        { name: "icon", selector: { icon: {} } },
+        { name: "jp", selector: { text: {} } },
+        { name: "active_state", selector: { text: {} } },
+      ],
+    },
+    { name: "show_state", selector: { boolean: {} } },
+    { name: "tap_action", selector: { ui_action: {} } },
+    { name: "hold_action", selector: { ui_action: {} } },
+  ];
+}
+
+class McControlsCardEditor extends McBaseCardEditor {
+  _normalizeConfig(config) {
+    return { controls: [], ...config };
+  }
+
+  _mountEditor() {
+    if (!this.shadowRoot) return;
+    this._lang = resolveLanguage(this._hass);
+    this.shadowRoot.innerHTML = `
+      <style>${BASE_EDITOR_CSS}</style>
+      <div class="mc-ed-section">
+        ${renderEditorHeading("hdr-main", t(this._hass, "editor.controls.section_main"))}
+        <div id="main-form"></div>
+      </div>
+      <div class="mc-ed-section" id="controls-host"></div>
+    `;
+    this._mounted = true;
+
+    this._mainForm = new McFormHost(this.shadowRoot.getElementById("main-form"), {
+      buildSchema: buildControlsMainSchema,
+      computeLabel: (hass, s) => t(hass, `editor.controls.fields.${s.name}`, t(hass, `editor.common.fields.${s.name}`, s.name)),
+      onChange: (next) => this._emit({ ...this._config, ...next }),
+    });
+    this._mainForm.mount(this._hass, this._config, "default");
+
+    this._controlsList = new McRepeatableList(this.shadowRoot.getElementById("controls-host"), {
+      titleKey: "editor.controls.section_items",
+      addKey: "editor.controls.add_item",
+      emptyItem: (hass, n) => ({ entity: "", label: `${t(hass, "editor.controls.default_label")} ${n + 1}`, icon: "", show_state: false }),
+      buildItemSchema: buildControlItemSchema,
+      computeItemLabel: (hass, s) => t(hass, `editor.controls.item_fields.${s.name}`, t(hass, `editor.common.fields.${s.name}`, s.name)),
+      summarizeItem: (hass, item, idx) => ({
+        title: item.label || item.entity || `#${idx + 1}`,
+        meta: item.label && item.entity ? item.entity : "",
+      }),
+      onChange: (controls) => this._emit({ ...this._config, controls }),
+    });
+    this._controlsList.mount(this._hass, this._config.controls || []);
+
+    this._lists = [this._controlsList];
+  }
+
+  _syncEditor() {
+    if (this._mainForm) this._mainForm.setData(this._config);
+    if (this._controlsList) this._controlsList.setItems(this._config.controls || []);
+  }
+
+  _onLanguageChanged() {
+    const hdr = this.shadowRoot?.getElementById("hdr-main");
+    if (hdr) hdr.textContent = t(this._hass, "editor.controls.section_main");
+  }
+}
+
+// --- editors/mc-panel-card-editor.js ---
+function buildPanelAestheticsFields(archetype) {
+  const fields = [];
+  if (archetype === "ordnance") {
+    fields.push(
+      { name: "negative_header", selector: { boolean: {} } },
+      { name: "hatch_bands", selector: { boolean: {} } },
+      { name: "datamatrix", selector: { boolean: {} } },
+      { name: "hex_dump", selector: { boolean: {} } },
+      { name: "jp_glyphs", selector: { boolean: {} } },
+      { name: "signature", selector: { boolean: {} } },
+    );
+  } else if (archetype === "manifest") {
+    fields.push(
+      { name: "negative_header", selector: { boolean: {} } },
+      { name: "barcode", selector: { boolean: {} } },
+      { name: "hex_dump", selector: { boolean: {} } },
+      { name: "jp_glyphs", selector: { boolean: {} } },
+      { name: "signature", selector: { boolean: {} } },
+    );
+  } else if (archetype === "hex-matrix") {
+    fields.push(
+      { name: "hex_dump", selector: { boolean: {} } },
+      { name: "jp_glyphs", selector: { boolean: {} } },
+      { name: "signature", selector: { boolean: {} } },
+    );
+  } else {
+    fields.push(
+      { name: "hatch_bands", selector: { boolean: {} } },
+      { name: "registration_marks", selector: { boolean: {} } },
+      { name: "hex_dump", selector: { boolean: {} } },
+      { name: "jp_glyphs", selector: { boolean: {} } },
+      { name: "signature", selector: { boolean: {} } },
+    );
+  }
+  return fields;
+}
+
+function buildPanelFormSchema(hass, data) {
+  const archetype = data?.archetype || "ordnance";
+  const archetypeOptions = [
+    { value: "ordnance", label: t(hass, "editor.panel.archetype_ordnance") },
+    { value: "manifest", label: t(hass, "editor.panel.archetype_manifest") },
+    { value: "hex-matrix", label: t(hass, "editor.panel.archetype_hex_matrix") },
+  ];
+  if (archetype === "alert") {
+    archetypeOptions.push({ value: "alert", label: t(hass, "editor.panel.archetype_alert_legacy") });
+  }
+
+  return [
+    {
+      name: "archetype",
+      selector: { select: { mode: "dropdown", options: archetypeOptions } },
+    },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "title", selector: { text: {} } },
+        { name: "code", selector: { text: {} } },
+        { name: "subtitle", selector: { text: {} } },
+        { name: "subtitle_entity", selector: { entity: {} } },
+      ],
+    },
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        { name: "status_entity", selector: { entity: {} } },
+        { name: "status_default", selector: { text: {} } },
+        { name: "hero_entity", selector: { entity: {} } },
+        { name: "hero_label", selector: { text: {} } },
+      ],
+    },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_aesthetics"),
+      schema: [
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "chamfer", selector: { select: { mode: "dropdown", options: buildChamferOptions(hass, true) } } },
+            { name: "chamfer_size", selector: { number: { min: 4, max: 28, mode: "box" } } },
+            { name: "jp_tag", selector: { text: {} } },
+          ],
+        },
+        {
+          type: "grid",
+          name: "",
+          schema: buildPanelAestheticsFields(archetype),
+        },
+      ],
+    },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_interactions"),
+      schema: [
+        { name: "tap_action", selector: { ui_action: {} } },
+        { name: "hold_action", selector: { ui_action: {} } },
+      ],
+    },
+  ];
+}
+
+function buildPanelItemSchema(hass, item) {
+  const kind = item?.kind || "bar";
+  const schema = [
+    {
+      type: "grid",
+      name: "",
+      schema: [
+        {
+          name: "kind",
+          selector: {
+            select: {
+              mode: "dropdown",
+              options: [
+                { value: "bar", label: t(hass, "editor.panel.item.kind_bar") },
+                { value: "value", label: t(hass, "editor.panel.item.kind_value") },
+                { value: "flag", label: t(hass, "editor.panel.item.kind_flag") },
+                { value: "action", label: t(hass, "editor.panel.item.kind_action") },
+              ],
+            },
+          },
+        },
+        { name: "label", selector: { text: {} } },
+      ],
+    },
+    { name: "entity", selector: { entity: {} } },
+  ];
+
+  if (kind === "bar") {
+    schema.push(
+      {
+        type: "grid",
+        name: "",
+        schema: [
+          { name: "code", selector: { text: {} } },
+          { name: "jp", selector: { text: {} } },
+          { name: "secondary_entity", selector: { entity: {} } },
+          { name: "unit", selector: { text: {} } },
+        ],
+      },
+      {
+        type: "grid",
+        name: "",
+        schema: [
+          { name: "min", selector: { number: { mode: "box" } } },
+          { name: "max", selector: { number: { mode: "box" } } },
+          { name: "alert_above", selector: { number: { mode: "box" } } },
+          { name: "alert_below", selector: { number: { mode: "box" } } },
+        ],
+      },
+    );
+  } else if (kind === "value") {
+    schema.push(
+      {
+        type: "grid",
+        name: "",
+        schema: [
+          { name: "code", selector: { text: {} } },
+          { name: "jp", selector: { text: {} } },
+          { name: "secondary_entity", selector: { entity: {} } },
+          { name: "decimals", selector: { number: { min: 0, max: 4, mode: "box" } } },
+          { name: "unit", selector: { text: {} } },
+          { name: "alert_state", selector: { text: {} } },
+        ],
+      },
+    );
+  } else if (kind === "action") {
+    schema.push(
+      {
+        type: "grid",
+        name: "",
+        schema: [
+          { name: "icon", selector: { icon: {} } },
+          { name: "alert_state", selector: { text: {} } },
+        ],
+      },
+      { name: "tap_action", selector: { ui_action: {} } },
+    );
+  }
+
+  return schema;
+}
+
+function getEffectiveItems(config) {
+  if (Array.isArray(config.items)) return config.items;
+  const converted = [];
+  for (const m of config.metrics || []) {
+    converted.push({ kind: "bar", ...m });
+  }
+  for (const f of config.flags || []) {
+    const obj = typeof f === "string" ? { entity: f, label: "" } : (f || {});
+    converted.push({ kind: "flag", ...obj });
+  }
+  return converted;
+}
+
+class McPanelCardEditor extends McBaseCardEditor {
+  _normalizeConfig(config) {
+    return { status_rules: [], ...config };
+  }
+
+  _mountEditor() {
+    if (!this.shadowRoot) return;
+    this._lang = resolveLanguage(this._hass);
+    this.shadowRoot.innerHTML = `
+      <style>${BASE_EDITOR_CSS}</style>
+      <div class="mc-ed-section">
+        ${renderEditorHeading("hdr-general", t(this._hass, "editor.panel.section_general"))}
+        <div id="main-form"></div>
+      </div>
+      <div class="mc-ed-section" id="items-host"></div>
+      <div class="mc-ed-section" id="rules-host"></div>
+    `;
+    this._mounted = true;
+
+    this._mainForm = new McFormHost(this.shadowRoot.getElementById("main-form"), {
+      buildSchema: buildPanelFormSchema,
+      computeLabel: (hass, s) => t(hass, `editor.panel.fields.${s.name}`, t(hass, `editor.common.fields.${s.name}`, s.name)),
+      onChange: (next) => {
+        const merged = { ...this._config, ...next };
+        this._emit(merged);
+        this._mainForm.setData(merged, merged.archetype || "ordnance");
+      },
+    });
+    this._mainForm.mount(this._hass, this._config, this._config.archetype || "ordnance");
+
+    this._itemsList = new McRepeatableList(this.shadowRoot.getElementById("items-host"), {
+      titleKey: "editor.panel.section_items",
+      hintKey: "editor.panel.items_hint",
+      addKey: "editor.panel.item.add",
+      emptyItem: (hass, n) => ({
+        kind: "bar",
+        code: `CH.${String(n + 1).padStart(2, "0")}`,
+        label: `${t(hass, "editor.panel.item.default_label")} ${n + 1}`,
+        entity: "",
+        min: 0,
+        max: 100,
+      }),
+      buildItemSchema: buildPanelItemSchema,
+      computeItemLabel: (hass, s) => t(hass, `editor.panel.item.${s.name}`, t(hass, `editor.common.fields.${s.name}`, s.name)),
+      getSchemaKey: (item) => item?.kind || "bar",
+      summarizeItem: (hass, item, idx) => ({
+        title: item.label || item.entity || `#${idx + 1}`,
+        meta: `[${(item.kind || "bar").toUpperCase()}]${item.entity ? ` ${item.entity}` : ""}`,
+      }),
+      onChange: (items) => {
+        const next = { ...this._config, items };
+        delete next.metrics;
+        delete next.flags;
+        this._emit(next);
+      },
+    });
+    this._itemsList.mount(this._hass, getEffectiveItems(this._config));
+
+    this._rulesList = new McRepeatableList(this.shadowRoot.getElementById("rules-host"), {
+      titleKey: "editor.rules.section_title",
+      hintKey: "editor.rules.section_hint",
+      addKey: "editor.rules.add",
+      emptyItem: () => ({ op: "eq", value: "", label: "", invert: false }),
+      buildItemSchema: (hass) => buildRuleSchema(hass, { includeSubtext: false, includeJp: true }),
+      computeItemLabel: (hass, s) => t(hass, `editor.rules.fields.${s.name}`, s.name),
+      summarizeItem: (hass, r, idx) => ({
+        title: r.label || `${r.op || "eq"} ${r.value ?? ""}`.trim() || `#${idx + 1}`,
+        meta: [r.entity || "", r.invert ? "[NEG]" : ""].filter(Boolean).join(" "),
+      }),
+      onChange: (status_rules) => this._emit({ ...this._config, status_rules }),
+    });
+    this._rulesList.mount(this._hass, this._config.status_rules || []);
+
+    this._lists = [this._itemsList, this._rulesList];
+  }
+
+  _syncEditor() {
+    if (this._mainForm) this._mainForm.setData(this._config, this._config.archetype || "ordnance");
+    if (this._itemsList) this._itemsList.setItems(getEffectiveItems(this._config));
+    if (this._rulesList) this._rulesList.setItems(this._config.status_rules || []);
+  }
+
+  _onLanguageChanged() {
+    const hdr = this.shadowRoot?.getElementById("hdr-general");
+    if (hdr) hdr.textContent = t(this._hass, "editor.panel.section_general");
+  }
+}
+
 // --- index.js ---
 function defineIfAbsent(tag, ctor) {
   if (typeof customElements !== "undefined" && !customElements.get(tag)) {
@@ -2462,10 +5321,19 @@ function defineIfAbsent(tag, ctor) {
   }
 }
 
-defineIfAbsent("mc-panel-card", McPanelCard);
 defineIfAbsent("mc-frame-card", McFrameCard);
-defineIfAbsent("mc-panel-card-editor", McPanelCardEditor);
+defineIfAbsent("mc-header-card", McHeaderCard);
+defineIfAbsent("mc-tile-card", McTileCard);
+defineIfAbsent("mc-status-card", McStatusCard);
+defineIfAbsent("mc-controls-card", McControlsCard);
+defineIfAbsent("mc-panel-card", McPanelCard);
+
 defineIfAbsent("mc-frame-card-editor", McFrameCardEditor);
+defineIfAbsent("mc-header-card-editor", McHeaderCardEditor);
+defineIfAbsent("mc-tile-card-editor", McTileCardEditor);
+defineIfAbsent("mc-status-card-editor", McStatusCardEditor);
+defineIfAbsent("mc-controls-card-editor", McControlsCardEditor);
+defineIfAbsent("mc-panel-card-editor", McPanelCardEditor);
 
 if (typeof window !== "undefined") {
   window.customCards = window.customCards || [];
@@ -2475,19 +5343,57 @@ if (typeof window !== "undefined") {
     }
   };
   registerMeta({
-    type: "mc-panel-card",
-    name: t(null, "meta.panel_card_name"),
-    description: t(null, "meta.panel_card_description"),
-    preview: true,
-  });
-  registerMeta({
     type: "mc-frame-card",
     name: t(null, "meta.frame_card_name"),
     description: t(null, "meta.frame_card_description"),
+    preview: true,
+  });
+  registerMeta({
+    type: "mc-header-card",
+    name: t(null, "meta.header_card_name"),
+    description: t(null, "meta.header_card_description"),
+    preview: true,
+  });
+  registerMeta({
+    type: "mc-tile-card",
+    name: t(null, "meta.tile_card_name"),
+    description: t(null, "meta.tile_card_description"),
+    preview: true,
+  });
+  registerMeta({
+    type: "mc-status-card",
+    name: t(null, "meta.status_card_name"),
+    description: t(null, "meta.status_card_description"),
+    preview: true,
+  });
+  registerMeta({
+    type: "mc-controls-card",
+    name: t(null, "meta.controls_card_name"),
+    description: t(null, "meta.controls_card_description"),
+    preview: true,
+  });
+  registerMeta({
+    type: "mc-panel-card",
+    name: t(null, "meta.panel_card_name"),
+    description: t(null, "meta.panel_card_description"),
     preview: true,
   });
   // eslint-disable-next-line no-console
   console.info(`%c 4XLABS MONOCHROME CARDS %c v${CARD_VERSION} `, "background:#8CF486;color:#061008;font-weight:900;", "background:#0C1D10;color:#8CF486;font-weight:700;");
 }
 
-export { McPanelCard, McFrameCard, McPanelCardEditor, McFrameCardEditor, CARD_VERSION };
+export {
+  McFrameCard,
+  McHeaderCard,
+  McTileCard,
+  McStatusCard,
+  McControlsCard,
+  McPanelCard,
+  McFrameCardEditor,
+  McHeaderCardEditor,
+  McTileCardEditor,
+  McStatusCardEditor,
+  McControlsCardEditor,
+  McPanelCardEditor,
+  CARD_VERSION,
+};

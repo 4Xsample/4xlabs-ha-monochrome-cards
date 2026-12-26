@@ -68,11 +68,17 @@ export function xorChecksum(hexBytes, seed = 0x4a) {
   return toHexByte(acc);
 }
 
+function parseStrictNumeric(val) {
+  const s = String(val ?? "").trim();
+  if (!s) return NaN;
+  return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s) ? Number(s) : NaN;
+}
+
 export function readEntityNumeric(hass, entityId, fallback = 0) {
   if (!hass?.states || !entityId) return null;
   const st = hass.states[entityId];
   if (!st || st.state === "unavailable" || st.state === "unknown") return null;
-  const num = parseFloat(st.state);
+  const num = parseStrictNumeric(st.state);
   return Number.isFinite(num) ? num : fallback;
 }
 
@@ -95,7 +101,7 @@ export function resolveMetric(hass, metric, index = 0) {
   const stateObj = metric?.entity && hass?.states ? hass.states[metric.entity] : null;
   const rawVal = stateObj?.state;
   const isAvailable = stateObj && rawVal !== "unavailable" && rawVal !== "unknown";
-  const numeric = isAvailable ? parseFloat(rawVal) : NaN;
+  const numeric = isAvailable ? parseStrictNumeric(rawVal) : NaN;
   const hasNumeric = Number.isFinite(numeric);
 
   const min = Number.isFinite(Number(metric?.min)) ? Number(metric.min) : 0;
@@ -113,7 +119,7 @@ export function resolveMetric(hass, metric, index = 0) {
   let secondaryNumeric = null;
   if (metric?.secondary_entity && hass?.states?.[metric.secondary_entity]) {
     const secObj = hass.states[metric.secondary_entity];
-    const secNum = parseFloat(secObj.state);
+    const secNum = parseStrictNumeric(secObj.state);
     const secUnit = metric.secondary_unit ?? secObj.attributes?.unit_of_measurement ?? "";
     if (Number.isFinite(secNum)) {
       secondaryNumeric = secNum;
@@ -124,21 +130,27 @@ export function resolveMetric(hass, metric, index = 0) {
   }
 
   let isAlert = false;
-  if (hasNumeric && Number.isFinite(Number(metric?.alert_above)) && numeric >= Number(metric.alert_above)) {
+  if (hasNumeric && metric?.alert_above !== undefined && metric?.alert_above !== "" && Number.isFinite(Number(metric?.alert_above)) && numeric >= Number(metric.alert_above)) {
     isAlert = true;
   }
-  if (hasNumeric && Number.isFinite(Number(metric?.alert_below)) && numeric <= Number(metric.alert_below)) {
+  if (hasNumeric && metric?.alert_below !== undefined && metric?.alert_below !== "" && Number.isFinite(Number(metric?.alert_below)) && numeric <= Number(metric.alert_below)) {
     isAlert = true;
   }
-  if (secondaryNumeric !== null && Number.isFinite(Number(metric?.secondary_alert_above)) && secondaryNumeric >= Number(metric.secondary_alert_above)) {
+  if (metric?.alert_state && isAvailable && String(rawVal).toLowerCase() === String(metric.alert_state).trim().toLowerCase()) {
+    isAlert = true;
+  }
+  if (secondaryNumeric !== null && metric?.secondary_alert_above !== undefined && metric?.secondary_alert_above !== "" && Number.isFinite(Number(metric?.secondary_alert_above)) && secondaryNumeric >= Number(metric.secondary_alert_above)) {
     isAlert = true;
   }
 
   return {
+    kind: metric?.kind || "bar",
     code: metric?.code || `M${String(index + 1).padStart(2, "0")}`,
     label: metric?.label || stateObj?.attributes?.friendly_name || metric?.entity || `M${index + 1}`,
     jp: metric?.jp || "",
     entity: metric?.entity || "",
+    icon: metric?.icon || "",
+    tap_action: metric?.tap_action || null,
     numeric: hasNumeric ? numeric : 0,
     hasNumeric,
     pct,
@@ -146,6 +158,7 @@ export function resolveMetric(hass, metric, index = 0) {
     secondaryText,
     secondaryNumeric,
     isAlert,
+    on: isEntityTruthy(hass, metric?.entity),
     hexByte: toHexByte(hasNumeric ? numeric : 0),
   };
 }

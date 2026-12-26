@@ -6,14 +6,17 @@ import {
 } from "../core/telemetry.js";
 import {
   SHARED_THEME_CSS,
+  STEPPED_HEADER_CSS,
   generateBarcodeSvg,
   generateCrosshairSvg,
   generateSignatureSvg,
   getChamferPolygons,
+  renderSteppedHeaderHtml,
 } from "../core/graphics.js";
 
 const FRAME_CSS = `
   ${SHARED_THEME_CSS}
+  ${STEPPED_HEADER_CSS}
   .fr-wrap { width: 100%; background: var(--ink); }
   .fr-inner { width: 100%; background: var(--paper); color: var(--txt); font-family: var(--mono); text-align: left; }
   .fr-head {
@@ -146,7 +149,7 @@ export class McFrameCard extends HTMLElement {
     return {
       frame_style: "stepped",
       chamfer: "auto",
-      title: "SYSTEM MODULE",
+      title: "MODULE",
       code: "MOD.01",
       jp_tag: JP_GLYPHS.monitor,
       negative_header: true,
@@ -156,7 +159,6 @@ export class McFrameCard extends HTMLElement {
       registration_marks: true,
       signature: true,
       seamless_children: true,
-      hex_entities: [],
       cards: [],
     };
   }
@@ -206,6 +208,15 @@ export class McFrameCard extends HTMLElement {
     return size;
   }
 
+  getGridOptions() {
+    return {
+      columns: 6,
+      min_columns: 3,
+      rows: 3,
+      min_rows: 2,
+    };
+  }
+
   _resolveChamfer() {
     const c = this._config;
     if (c.chamfer && c.chamfer !== "auto") return c.chamfer;
@@ -227,13 +238,7 @@ export class McFrameCard extends HTMLElement {
 
     let headerHtml = "";
     if (c.frame_style === "stepped") {
-      headerHtml = `
-        <div class="fr-step-bar">
-          <span class="fr-title">// ${escapeHtml(c.title)}</span>
-          <span class="fr-code">${escapeHtml(c.code)}${jp}</span>
-        </div>
-        <div class="fr-step-line" aria-hidden="true"></div>
-      `;
+      headerHtml = renderSteppedHeaderHtml({ title: c.title, code: c.code || "", jpTag: c.jp_tag || "" });
     } else {
       headerHtml = `
         <div class="fr-head ${c.negative_header ? "neg" : ""}">

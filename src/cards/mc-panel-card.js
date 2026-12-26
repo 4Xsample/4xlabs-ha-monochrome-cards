@@ -1,4 +1,5 @@
 import { t } from "../core/i18n.js";
+import { readEntityDisplay, resolveGenericStatus } from "../core/rules.js";
 import {
   JP_GLYPHS,
   buildDataMatrixBits,
@@ -8,7 +9,6 @@ import {
   readEntityText,
   resolveFlags,
   resolveMetric,
-  resolveStatus,
 } from "../core/telemetry.js";
 import {
   SHARED_THEME_CSS,
@@ -18,6 +18,7 @@ import {
   generateSignatureSvg,
   generateThermalTicksHtml,
   getChamferPolygons,
+  renderIconHtml,
 } from "../core/graphics.js";
 import { bindTapAndHold, executeHaAction } from "../core/actions.js";
 
@@ -366,6 +367,33 @@ const PANEL_CSS = `
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
   }
 
+  .pn-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .pn-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%);
+  }
+  .pn-action-btn.on {
+    background: var(--ink);
+    color: var(--inv);
+  }
+
   /* Responsive container queries */
   @container (max-width: 370px) {
     .man-body { grid-template-columns: 1fr; }
@@ -397,25 +425,25 @@ export class McPanelCard extends HTMLElement {
     return {
       archetype: "ordnance",
       chamfer: "auto",
-      title: "NODE-01",
-      subtitle: "LOT 4X-WORKSTATION",
-      code: "SYS.01",
-      jp_tag: JP_GLYPHS.classified,
+      title: "TELEMETRY",
+      subtitle: "",
+      subtitle_entity: "",
+      code: "PNL.01",
+      jp_tag: "",
       negative_header: false,
       hatch_bands: true,
       hex_dump: true,
       datamatrix: true,
       barcode: true,
-      jp_glyphs: true,
-      registration_marks: true,
+      jp_glyphs: false,
       signature: false,
-      hero_label: "OUTPUT",
-      metrics: [
-        { code: "CPU.01", label: "CPU", jp: JP_GLYPHS.compute, entity: "", min: 0, max: 100, alert_above: 85 },
-        { code: "MEM.02", label: "RAM", jp: JP_GLYPHS.memory, entity: "", min: 0, max: 100, alert_above: 88 },
-      ],
-      flags: [],
-      tap_action: { action: "more-info" },
+      hero_entity: "",
+      hero_label: "",
+      status_entity: "",
+      status_default: "NOMINAL",
+      status_rules: [],
+      items: [],
+      tap_action: { action: "none" },
       hold_action: { action: "none" },
     };
   }
@@ -427,9 +455,10 @@ export class McPanelCard extends HTMLElement {
     this._config = {
       archetype: "ordnance",
       chamfer: "auto",
-      title: "4X-UNIT",
+      title: "TELEMETRY",
       subtitle: "",
-      code: "SPEC-01",
+      subtitle_entity: "",
+      code: "PNL.01",
       jp_tag: "",
       negative_header: false,
       hatch_bands: true,
@@ -439,6 +468,8 @@ export class McPanelCard extends HTMLElement {
       jp_glyphs: true,
       registration_marks: true,
       signature: false,
+      status_rules: [],
+      items: null,
       metrics: [],
       flags: [],
       tap_action: { action: "none" },
@@ -454,7 +485,16 @@ export class McPanelCard extends HTMLElement {
   }
 
   getCardSize() {
-    return this._config?.archetype === "alert" ? 5 : 3;
+    return this._config?.archetype === "alert" ? 5 : 4;
+  }
+
+  getGridOptions() {
+    return {
+      columns: 6,
+      min_columns: 4,
+      rows: this._config?.archetype === "alert" ? 5 : 4,
+      min_rows: 3,
+    };
   }
 
   connectedCallback() {
@@ -543,18 +583,43 @@ export class McPanelCard extends HTMLElement {
   _buildStateModel() {
     const c = this._config;
     const hass = this._hass;
-    const status = resolveStatus(hass, c);
-    const metrics = (c.metrics || []).map((m, i) => resolveMetric(hass, m, i));
-    const flags = resolveFlags(hass, c.flags);
+    const status = resolveGenericStatus(hass, c);
 
-    const heroNumeric = c.hero_entity ? (readEntityNumeric(hass, c.hero_entity, 0) ?? 0) : (metrics[0]?.numeric ?? 0);
-    const heroStateObj = c.hero_entity && hass?.states ? hass.states[c.hero_entity] : null;
-    const heroUnit = c.hero_unit ?? heroStateObj?.attributes?.unit_of_measurement ?? (c.hero_entity ? "" : "%");
-    const heroFormatted = c.hero_entity
-      ? (heroStateObj && heroStateObj.state !== "unavailable" && heroStateObj.state !== "unknown"
-        ? `${Math.round(heroNumeric)}${heroUnit}`
-        : "—")
-      : (metrics[0]?.formatted ?? "—");
+    const hasUnifiedItems = Array.isArray(c.items) && c.items.length > 0;
+    const rawItems = hasUnifiedItems ? c.items : [];
+    const dataSource = hasUnifiedItems
+      ? rawItems.filter((it) => !it?.kind || it.kind === "bar" || it.kind === "value")
+      : (c.metrics || []);
+    const flagSource = hasUnifiedItems
+      ? rawItems.filter((it) => it?.kind === "flag")
+      : (c.flags || []);
+    const actionItems = hasUnifiedItems
+      ? rawItems.filter((it) => it?.kind === "action")
+      : [];
+
+    const metrics = dataSource.map((m, i) => resolveMetric(hass, m, i));
+    const flags = resolveFlags(hass, flagSource);
+    const actions = actionItems.map((it, idx) => {
+      const info = readEntityDisplay(hass, it.entity);
+      const on = it.alert_state
+        ? (info.isAvailable && info.raw.toLowerCase() === String(it.alert_state).toLowerCase())
+        : info.isTruthy;
+      return {
+        label: it.label || info.friendlyName || `ACT ${idx + 1}`,
+        entity: it.entity || "",
+        icon: it.icon || "",
+        on,
+        tap_action: it.tap_action || (it.entity ? { action: "toggle", entity: it.entity } : { action: "none" }),
+      };
+    });
+
+    const subEnt = c.subtitle_entity ? readEntityDisplay(hass, c.subtitle_entity) : null;
+    const resolvedSubtitle = [c.subtitle, subEnt?.isAvailable ? subEnt.formatted : ""].filter(Boolean).join(" // ");
+
+    const heroInfo = c.hero_entity ? readEntityDisplay(hass, c.hero_entity, { unit: c.hero_unit }) : null;
+    const heroNumeric = heroInfo?.hasNumeric ? heroInfo.numeric : (metrics[0]?.numeric ?? 0);
+    const heroUnit = heroInfo?.unit ?? (c.hero_entity ? "" : "%");
+    const heroFormatted = c.hero_entity ? (heroInfo?.formatted ?? "—") : (metrics[0]?.formatted ?? "—");
 
     const heroSubs = (c.hero_sub_entities || []).map((item) => {
       const cfg = typeof item === "string" ? { entity: item } : item;
@@ -577,13 +642,22 @@ export class McPanelCard extends HTMLElement {
     const tele = getRotatingHexWindow(16);
     const dmBits = buildDataMatrixBits({ metrics, flags, status, heroNumeric });
 
-    return { status, metrics, flags, heroNumeric, heroUnit, heroFormatted, heroSubs, footerExtras, tele, dmBits };
+    return { status, metrics, flags, actions, resolvedSubtitle, heroNumeric, heroUnit, heroFormatted, heroSubs, footerExtras, tele, dmBits };
+  }
+
+  _renderActionStrip(actions) {
+    if (!actions?.length) return "";
+    return `
+      <div class="pn-actions-row">
+        ${actions.map((a, idx) => `<button type="button" class="pn-action-btn ${a.on ? "on" : ""}" data-pn-act="${idx}">${renderIconHtml(a.icon, 13)}<span>${escapeHtml(a.label)}</span></button>`).join("")}
+      </div>
+    `;
   }
 
   _renderOrdnance(m, chamfer) {
     const c = this._config;
     const jpOn = c.jp_glyphs !== false;
-    const subtitle = [c.subtitle, jpOn ? (c.jp_tag || JP_GLYPHS.classified) : ""].filter(Boolean).join(" // ");
+    const subtitle = [m.resolvedSubtitle, jpOn ? (c.jp_tag || JP_GLYPHS.classified) : ""].filter(Boolean).join(" // ");
     const hatch = c.hatch_bands !== false ? `<div class="mc-hatch" style="margin-bottom:8px;"></div>` : "";
     const hatchBot = c.hatch_bands !== false ? `<div class="mc-hatch" style="height:5px;opacity:0.55;margin-top:7px;"></div>` : "";
     const dm = c.datamatrix !== false ? generateDataMatrixSvg(m.dmBits, 32) : "";
@@ -596,7 +670,7 @@ export class McPanelCard extends HTMLElement {
           <span>${jpOn && x.jp ? escapeHtml(x.jp) : escapeHtml(x.label)}</span>
         </div>
         <div class="ord-cell-val">${escapeHtml(x.formatted)}</div>
-        <div class="ord-bar"><div class="ord-bar-fill" style="width:${x.pct.toFixed(0)}%;"></div></div>
+        ${x.kind !== "value" ? `<div class="ord-bar"><div class="ord-bar-fill" style="width:${x.pct.toFixed(0)}%;"></div></div>` : `<div style="height:4px;"></div>`}
         <div class="ord-cell-sub">
           <span>${escapeHtml(x.secondaryText || x.label)}</span>
           <span>0x${x.hexByte}</span>
@@ -625,7 +699,7 @@ export class McPanelCard extends HTMLElement {
             <div style="display:flex;align-items:center;gap:8px;">
               ${c.hero_entity || c.hero_label ? `
                 <div class="ord-hero-box">
-                  <div style="font-size:7.5px;letter-spacing:0.12em;font-weight:700;">${escapeHtml(c.hero_label || "OUTPUT")}${jpOn ? ` ${JP_GLYPHS.power}` : ""}</div>
+                  <div style="font-size:7.5px;letter-spacing:0.12em;font-weight:700;">${escapeHtml(c.hero_label || "DATA")}${jpOn ? ` ${JP_GLYPHS.power}` : ""}</div>
                   <div class="ord-hero-val">${escapeHtml(m.heroFormatted)}</div>
                 </div>
               ` : ""}
@@ -633,6 +707,7 @@ export class McPanelCard extends HTMLElement {
             </div>
           </div>
           ${m.metrics.length ? `<div class="ord-grid">${cells}</div>` : ""}
+          ${this._renderActionStrip(m.actions)}
           <div class="ord-foot">
             ${hexLine}
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -651,11 +726,11 @@ export class McPanelCard extends HTMLElement {
     const c = this._config;
     const jpOn = c.jp_glyphs !== false;
     const neg = c.negative_header !== false;
-    const kicker = [c.code, jpOn ? `${c.jp_tag || JP_GLYPHS.manifest}ラベル` : "", c.subtitle].filter(Boolean).join(" // ");
+    const kicker = [c.code, jpOn ? `${c.jp_tag || JP_GLYPHS.manifest}ラベル` : "", m.resolvedSubtitle].filter(Boolean).join(" // ");
     const rows = m.metrics.map((x, idx) => `
       <div class="man-row ${x.isAlert ? "alert" : ""}">
         <span style="font-weight:800;color:${x.isAlert ? "var(--inv)" : "var(--ink)"};min-width:52px;">${String(idx + 1).padStart(2, "0")} ${escapeHtml(x.label)}</span>
-        ${generateThermalTicksHtml(x.pct, 14)}
+        ${x.kind !== "value" ? generateThermalTicksHtml(x.pct, 14) : `<span style="border-bottom:1px dashed var(--rule);height:1px;"></span>`}
         <span style="font-weight:800;text-align:right;white-space:nowrap;">${escapeHtml(x.formatted)}${x.secondaryText ? ` ${escapeHtml(x.secondaryText)}` : ""}</span>
       </div>
     `).join("");
@@ -684,10 +759,10 @@ export class McPanelCard extends HTMLElement {
           </div>
 
           <div class="man-body">
-            <div class="man-metrics">${rows}</div>
+            <div class="man-metrics">${rows}${this._renderActionStrip(m.actions)}</div>
             <div class="man-hero">
               <div style="display:flex;justify-content:space-between;font-size:8px;color:var(--dim);letter-spacing:0.08em;">
-                <span>${jpOn ? `${JP_GLYPHS.power} ` : ""}${escapeHtml(c.hero_label || "BUS")}</span>
+                <span>${jpOn ? `${JP_GLYPHS.power} ` : ""}${escapeHtml(c.hero_label || "DATA")}</span>
                 <span>${escapeHtml(c.code)}</span>
               </div>
               <div class="man-hero-num">${escapeHtml(m.heroFormatted)}</div>
@@ -709,7 +784,7 @@ export class McPanelCard extends HTMLElement {
               ${bc}
               <div style="display:flex;justify-content:space-between;font-size:7.5px;color:var(--dim);letter-spacing:0.12em;margin-top:3px;">
                 <span>*${escapeHtml(c.title)}-${m.tele.checksum}*</span>
-                <span>${jpOn ? "取扱注意 // 精密機器" : escapeHtml(c.subtitle || "MONOCHROME SPEC")}</span>
+                <span>${jpOn ? "取扱注意 // 精密機器" : escapeHtml(m.resolvedSubtitle || "MONOCHROME SPEC")}</span>
               </div>
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
@@ -731,7 +806,7 @@ export class McPanelCard extends HTMLElement {
           <span><b style="color:${x.isAlert ? "var(--inv)" : "var(--ink)"};">A${idx + 1}</b> <b>${escapeHtml(x.label)}</b> ${jpOn && x.jp ? `<span style="color:${x.isAlert ? "var(--inv)" : "var(--dim)"};font-size:8px;">${escapeHtml(x.jp)}</span>` : ""}</span>
           <span><b style="color:${x.isAlert ? "var(--inv)" : "var(--ink)"};font-size:11px;">${escapeHtml(x.formatted)}</b> ${x.secondaryText ? `<span style="color:${x.isAlert ? "var(--inv)" : "var(--dim)"};font-size:8.5px;">${escapeHtml(x.secondaryText)}</span>` : ""}</span>
         </div>
-        ${generateThermalTicksHtml(x.pct, 20)}
+        ${x.kind !== "value" ? generateThermalTicksHtml(x.pct, 20) : ""}
       </div>
     `).join("");
 
@@ -747,6 +822,7 @@ export class McPanelCard extends HTMLElement {
               <span style="font-size:8px;color:var(--dim);">${escapeHtml(c.code || "SWISS.GRID")}</span>
             </div>
             ${rows}
+            ${m.actions.length ? `<div style="margin-top:6px;">${this._renderActionStrip(m.actions)}</div>` : ""}
             <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:8px;color:var(--dim);padding-top:6px;">
               <span>${escapeHtml(m.status.label)}${c.hero_entity ? ` · ${escapeHtml(m.heroFormatted)}` : ""}</span>
               <span>${escapeHtml(m.footerExtras.join(" · "))}</span>
@@ -874,6 +950,16 @@ export class McPanelCard extends HTMLElement {
     }
 
     this.shadowRoot.innerHTML = `<style>${PANEL_CSS}</style>${markup}`;
+
+    this.shadowRoot.querySelectorAll("[data-pn-act]").forEach((btn) => {
+      btn.addEventListener("pointerdown", (ev) => ev.stopPropagation());
+      btn.addEventListener("pointerup", (ev) => ev.stopPropagation());
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const act = model.actions[Number(btn.dataset.pnAct)];
+        if (act) executeHaAction(this, this._hass, act.tap_action, act.entity || null);
+      });
+    });
 
     const shell = this.shadowRoot.querySelector(".mc-shell");
     const hasTap = this._config.tap_action && this._config.tap_action.action !== "none";

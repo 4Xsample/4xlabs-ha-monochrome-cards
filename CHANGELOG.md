@@ -3,6 +3,28 @@
 Tots els canvis rellevants del paquet **4Xlabs Monochrome Cyberpunk Cards** es documenten en aquest fitxer.
 El workflow de GitHub Actions extreu automàticament la secció de cada etiqueta `v*` com a release notes per a GitHub i HACS.
 
+## [Unreleased]
+
+### Afegit
+- Família ampliada a **6 targetes especialitzades** dins el mateix bundle HACS:
+  - `custom:mc-status-card`: targeta d'estat focal i alerta amb capçalera esglaonada a 45°, barra de progrés integrada, motor de regles visuals multi-entitat, caixa d'acció clicable real i peu de metadades.
+  - `custom:mc-tile-card`: targeta compacta d'1 entitat amb barra tèrmica opcional, sub-botons interactius i inversió en negatiu.
+  - `custom:mc-header-card`: capçalera i separador industrial d'1 fila (`rule`, `bar`, `stepped`) amb insígnia d'entitat en viu.
+  - `custom:mc-controls-card`: botonera xamfranada per a commutadors, scripts, escenes i accions ràpides amb estat actiu en negatiu.
+- Motor compartit de regles visuals (`src/core/rules.js`) amb operadors `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `contains`, `truthy`, `falsy`, suport multi-entitat i inversió en negatiu sense Jinja ni YAML.
+- Nucli compartit d'editors in-place (`src/core/editor-base.js`) amb `McFormHost` i `McRepeatableList` basats en `<ha-form>` persistent per a totes les llistes repetibles.
+- Suport natiu de Home Assistant **Sections** (`getGridOptions()`) a totes sis targetes.
+
+### Canviat
+- Refactorització de `custom:mc-panel-card` cap a un model agnòstic de domini amb capçalera genèrica (`subtitle_entity`, `status_entity`, `status_rules`), elements tipats unificats (`bar`, `value`, `flag`, `action`), stubs neutres sense referències de workstation i retrocompatibilitat automàtica amb configuracions `v0.2.0`.
+- Seccions d'estètica i ornaments plegables (`expandable`) als editors visuals, mostrant només els ornaments que cada targeta o arquetip renderitza realment.
+- Traduccions (`ca`, `en`), guia de traduccions i referència de targetes actualitzades per a les 6 targetes.
+
+### Corregit
+- Eliminada la pèrdua de focus en escriure als editors visuals (els formularis s'actualitzen in-place sense destruir el DOM).
+- Substituïts tots els camps d'entitat manuals en llistes per selectors natius de Home Assistant amb cerca i autocompletat.
+- Anàlisi numèrica estricta per evitar truncar cadenes no numèriques que comencen per dígits (com durades `00:42` o dates `2026-12-26`).
+
 ## [v0.2.0] - 2026-12-25
 
 ### Afegit

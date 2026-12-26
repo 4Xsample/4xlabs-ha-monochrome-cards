@@ -1,8 +1,29 @@
-import { fireEvent } from "../core/actions.js";
 import { resolveLanguage, t } from "../core/i18n.js";
 import { escapeHtml } from "../core/telemetry.js";
+import {
+  BASE_EDITOR_CSS,
+  McBaseCardEditor,
+  McFormHost,
+  buildChamferOptions,
+  renderEditorHeading,
+} from "../core/editor-base.js";
 
-function buildFrameEditorSchema(hass) {
+function buildFrameEditorSchema(hass, data) {
+  const style = data?.frame_style || "stepped";
+  const aesthetics = [
+    { name: "chamfer", selector: { select: { mode: "dropdown", options: buildChamferOptions(hass, true) } } },
+    { name: "hatch_bands", selector: { boolean: {} } },
+    { name: "hex_dump", selector: { boolean: {} } },
+    { name: "barcode", selector: { boolean: {} } },
+    { name: "signature", selector: { boolean: {} } },
+    { name: "seamless_children", selector: { boolean: {} } },
+  ];
+  if (style === "stepped") {
+    aesthetics.splice(2, 0, { name: "registration_marks", selector: { boolean: {} } });
+  } else {
+    aesthetics.splice(1, 0, { name: "negative_header", selector: { boolean: {} } });
+  }
+
   return [
     {
       name: "frame_style",
@@ -24,72 +45,32 @@ function buildFrameEditorSchema(hass) {
         { name: "title", selector: { text: {} } },
         { name: "code", selector: { text: {} } },
         { name: "jp_tag", selector: { text: {} } },
-        {
-          name: "chamfer",
-          selector: {
-            select: {
-              mode: "dropdown",
-              options: [
-                { value: "auto", label: t(hass, "editor.common.chamfer_auto") },
-                { value: "oct", label: t(hass, "editor.common.chamfer_oct") },
-                { value: "asym", label: t(hass, "editor.common.chamfer_asym") },
-                { value: "step", label: t(hass, "editor.common.chamfer_step") },
-                { value: "rect", label: t(hass, "editor.common.chamfer_rect") },
-              ],
-            },
-          },
-        },
       ],
     },
     {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "negative_header", selector: { boolean: {} } },
-        { name: "hatch_bands", selector: { boolean: {} } },
-        { name: "hex_dump", selector: { boolean: {} } },
-        { name: "barcode", selector: { boolean: {} } },
-        { name: "registration_marks", selector: { boolean: {} } },
-        { name: "signature", selector: { boolean: {} } },
-        { name: "seamless_children", selector: { boolean: {} } },
-      ],
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_aesthetics"),
+      schema: [{ type: "grid", name: "", schema: aesthetics }],
     },
   ];
 }
 
-export class McFrameCardEditor extends HTMLElement {
+export class McFrameCardEditor extends McBaseCardEditor {
   constructor() {
     super();
-    this.attachShadow({ mode: "open" });
-    this._config = { cards: [] };
-    this._hass = null;
     this._lovelace = null;
-    this._mounted = false;
-    this._haForm = null;
     this._stackEditor = null;
     this._stackLoading = false;
     this._lastCardsJson = "";
-    this._lang = null;
   }
 
-  setConfig(config) {
-    this._config = { cards: [], ...config };
-    if (!this._mounted) {
-      this._mount();
-    } else {
-      this._syncForm();
-      this._syncStackEditor();
-    }
+  _normalizeConfig(config) {
+    return { cards: [], ...config };
   }
 
   set hass(hass) {
-    this._hass = hass;
-    const nextLang = resolveLanguage(hass);
-    if (this._mounted && this._lang !== nextLang) {
-      this._lang = nextLang;
-      this._updateLabels();
-    }
-    if (this._haForm) this._haForm.hass = hass;
+    super.hass = hass;
     if (this._stackEditor) this._stackEditor.hass = hass;
   }
 
@@ -98,68 +79,48 @@ export class McFrameCardEditor extends HTMLElement {
     if (this._stackEditor) this._stackEditor.lovelace = lovelace;
   }
 
-  _emit(next) {
-    this._config = next;
-    fireEvent(this, "config-changed", { config: next });
-  }
-
-  _updateLabels() {
-    if (!this.shadowRoot) return;
-    const hChassis = this.shadowRoot.getElementById("hdr-chassis");
-    const hChildren = this.shadowRoot.getElementById("hdr-children");
-    if (hChassis) hChassis.textContent = t(this._hass, "editor.frame.section_chassis");
-    if (hChildren) hChildren.textContent = t(this._hass, "editor.frame.section_children");
-    if (this._haForm) {
-      this._haForm.schema = buildFrameEditorSchema(this._hass);
-      this._haForm.computeLabel = (s) => t(this._hass, `editor.frame.fields.${s.name}`, s.name);
-    }
-  }
-
-  _mount() {
+  _mountEditor() {
     if (!this.shadowRoot) return;
     this._lang = resolveLanguage(this._hass);
     this.shadowRoot.innerHTML = `
-      <style>
-        :host { display: block; font-family: var(--ha-font-family-body, sans-serif); }
-        .box { border: 1px solid var(--divider-color, #444); padding: 12px; margin-bottom: 12px; }
-        .hdr { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary-color); margin-bottom: 10px; }
-        textarea { width: 100%; min-height: 110px; font-family: monospace; font-size: 11px; background: var(--card-background-color, #111); color: var(--primary-text-color, #eee); border: 1px solid var(--divider-color, #555); padding: 8px; box-sizing: border-box; }
-        .hint { font-size: 11px; color: var(--secondary-text-color); margin-bottom: 6px; }
-        .err { font-size: 11px; color: var(--error-color, #f28b82); margin-top: 4px; }
-      </style>
-      <div class="box">
-        <div class="hdr" id="hdr-chassis">${escapeHtml(t(this._hass, "editor.frame.section_chassis"))}</div>
-        <div id="ha-form-host"></div>
+      <style>${BASE_EDITOR_CSS}</style>
+      <div class="mc-ed-section">
+        ${renderEditorHeading("hdr-chassis", t(this._hass, "editor.frame.section_chassis"))}
+        <div id="main-form"></div>
       </div>
-      <div class="box">
-        <div class="hdr" id="hdr-children">${escapeHtml(t(this._hass, "editor.frame.section_children"))}</div>
+      <div class="mc-ed-section">
+        ${renderEditorHeading("hdr-children", t(this._hass, "editor.frame.section_children"))}
         <div id="children-host"></div>
       </div>
     `;
     this._mounted = true;
 
-    const formHost = this.shadowRoot.getElementById("ha-form-host");
-    if (typeof customElements !== "undefined" && customElements.get("ha-form")) {
-      const form = document.createElement("ha-form");
-      form.hass = this._hass;
-      form.data = this._config;
-      form.schema = buildFrameEditorSchema(this._hass);
-      form.computeLabel = (s) => t(this._hass, `editor.frame.fields.${s.name}`, s.name);
-      form.addEventListener("value-changed", (ev) => {
-        this._emit({ ...this._config, ...(ev.detail?.value || {}) });
-      });
-      formHost.appendChild(form);
-      this._haForm = form;
-    }
+    this._mainForm = new McFormHost(this.shadowRoot.getElementById("main-form"), {
+      buildSchema: buildFrameEditorSchema,
+      computeLabel: (hass, s) => t(hass, `editor.frame.fields.${s.name}`, t(hass, `editor.common.fields.${s.name}`, s.name)),
+      onChange: (next) => {
+        const merged = { ...this._config, ...next };
+        this._emit(merged);
+        this._mainForm.setData(merged, merged.frame_style || "stepped");
+      },
+    });
+    this._mainForm.mount(this._hass, this._config, this._config.frame_style || "stepped");
 
     this._initStackEditor();
   }
 
-  _syncForm() {
-    if (this._haForm) {
-      this._haForm.data = this._config;
-      if (this._hass) this._haForm.hass = this._hass;
+  _syncEditor() {
+    if (this._mainForm) {
+      this._mainForm.setData(this._config, this._config.frame_style || "stepped");
     }
+    this._syncStackEditor();
+  }
+
+  _onLanguageChanged() {
+    const hChassis = this.shadowRoot?.getElementById("hdr-chassis");
+    const hChildren = this.shadowRoot?.getElementById("hdr-children");
+    if (hChassis) hChassis.textContent = t(this._hass, "editor.frame.section_chassis");
+    if (hChildren) hChildren.textContent = t(this._hass, "editor.frame.section_children");
   }
 
   async _initStackEditor() {
@@ -219,9 +180,9 @@ export class McFrameCardEditor extends HTMLElement {
     const cardsJson = JSON.stringify(this._config.cards || [], null, 2);
     this._lastCardsJson = JSON.stringify(this._config.cards || []);
     host.innerHTML = `
-      <div class="hint">${escapeHtml(t(this._hass, "editor.frame.fallback_hint"))}</div>
-      <textarea id="cards-json">${escapeHtml(cardsJson)}</textarea>
-      <div class="err" id="json-err"></div>
+      <div class="mc-ed-hint">${escapeHtml(t(this._hass, "editor.frame.fallback_hint"))}</div>
+      <textarea class="mc-ed-textarea" id="cards-json">${escapeHtml(cardsJson)}</textarea>
+      <div class="mc-ed-err" id="json-err"></div>
     `;
     const ta = host.querySelector("#cards-json");
     const errEl = host.querySelector("#json-err");

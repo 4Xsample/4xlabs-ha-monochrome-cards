@@ -19,13 +19,18 @@
 ## 3. Afegir una targeta amb l’editor visual
 
 1. Entra en mode d’edició a qualsevol vista del dashboard i prem **Afegeix targeta**.
-2. Cerca **4Xlabs Monochrome Cyberpunk Panel** (`mc-panel-card`) o **4Xlabs Monochrome Cyberpunk Frame** (`mc-frame-card`).
-3. Tria l’arquetip, el xamflà, les entitats i els commutadors visuals directament des del formulari natiu (`ha-form`).
-4. Afegeix o elimina mètriques i flags binaris des de les seccions inferiors de l’editor.
+2. Cerca **4Xlabs Monochrome** i tria la targeta adequada:
+   - **4Xlabs Monochrome Frame** (`mc-frame-card`) per envoltar qualsevol targeta nativa o de tercers.
+   - **4Xlabs Monochrome Header** (`mc-header-card`) per a capçaleres i separadors de secció.
+   - **4Xlabs Monochrome Tile** (`mc-tile-card`) per a targetes compactes d’1 entitat amb sub-botons.
+   - **4Xlabs Monochrome Status** (`mc-status-card`) per a estats focals, barres de progrés i regles visuals multi-entitat.
+   - **4Xlabs Monochrome Controls** (`mc-controls-card`) per a botoneres i commutadors.
+   - **4Xlabs Monochrome Panel** (`mc-panel-card`) per a panells multi-entitat d’alta densitat (`ordnance`, `manifest`, `hex-matrix`).
+3. Configura les entitats, les regles visuals i les accions directament amb els selectors natius de Home Assistant (`ha-form`). Les opcions d’estètica i ornaments es troben plegades a la secció **Estètica i ornaments**.
 
 ## 4. Verificació
 
-- Comprova que la targeta apareix a la previsualització de l’editor en temps real en canviar entre `ordnance`, `manifest`, `hex-matrix` i `alert`.
+- Comprova que la targeta apareix a la previsualització de l’editor en temps real i que escriure en qualsevol camp manté el focus sense interrupcions.
 - Comprova que en canviar de tema de Home Assistant (p. ex. de **4Xlabs Monochrome Cyberpunk** fosc a clar), tots els elements vectorials (barcodes, DataMatrix, xamflans i signatura) inverteixen la paleta automàticament.
 
 ## 5. Resolució d’incidències

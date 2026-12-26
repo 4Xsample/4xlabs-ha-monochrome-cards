@@ -1,83 +1,108 @@
 {
   "meta": {
-    "panel_card_name": "4Xlabs Monochrome Cyberpunk Panel",
-    "panel_card_description": "Targeta modular monocroma (Ordnance, Manifest, Swiss Hex Matrix i Alert Frame) amb xamflans a 45°, DataMatrix viu, codi de barres Code 128B i bytes hex rotatius.",
-    "frame_card_name": "4Xlabs Monochrome Cyberpunk Frame",
-    "frame_card_description": "Xassís embolcallant amb xamflans a 45°, capçalera esglaonada, marques de registre, peu hex rotatiu i codi de barres Code 128B per a qualsevol targeta de Home Assistant."
+    "frame_card_name": "4Xlabs Monochrome Frame",
+    "frame_card_description": "Xassís embolcallant amb xamflans a 45°, capçalera esglaonada, marques de registre, peu hex rotatiu i codi de barres Code 128B per a qualsevol targeta de Home Assistant.",
+    "header_card_name": "4Xlabs Monochrome Header",
+    "header_card_description": "Capçalera i separador industrial de secció amb codi de sector, insígnia opcional d'entitat en viu i estil en línia, barra o esglaonat.",
+    "tile_card_name": "4Xlabs Monochrome Tile",
+    "tile_card_description": "Targeta compacta d'una entitat amb barra tèrmica opcional, sub-botons interactius i regles visuals d'inversió en negatiu.",
+    "status_card_name": "4Xlabs Monochrome Status",
+    "status_card_description": "Targeta d'estat focal i alerta amb capçalera esglaonada a 45°, barra de progrés opcional, regles d'estat dinàmiques, botó d'acció interactiu i peu de metadades.",
+    "controls_card_name": "4Xlabs Monochrome Controls",
+    "controls_card_description": "Botonera monocroma xamfranada per a commutadors, scripts, escenes i accions ràpides amb estat actiu en negatiu.",
+    "panel_card_name": "4Xlabs Monochrome Panel",
+    "panel_card_description": "Panell de telemetria multi-entitat agnòstic de domini (Ordnance, Manifest, Swiss Hex Matrix) amb barres, lectures, flags, accions integrades i DataMatrix/Code 128B."
   },
   "card": {
     "action_default_header": "ACCIÓ",
-    "invalid_panel_config": "Cal una configuració vàlida per a mc-panel-card.",
-    "invalid_frame_config": "Cal una configuració vàlida per a mc-frame-card."
+    "controls_empty": "Afegeix controls des de l'editor visual.",
+    "invalid_frame_config": "Cal una configuració vàlida per a mc-frame-card.",
+    "invalid_header_config": "Cal una configuració vàlida per a mc-header-card.",
+    "invalid_tile_config": "Cal una configuració vàlida per a mc-tile-card.",
+    "invalid_status_config": "Cal una configuració vàlida per a mc-status-card.",
+    "invalid_controls_config": "Cal una configuració vàlida per a mc-controls-card.",
+    "invalid_panel_config": "Cal una configuració vàlida per a mc-panel-card."
   },
   "editor": {
     "common": {
-      "chamfer_auto": "Automàtic (segons arquetip)",
+      "section_aesthetics": "Estètica i ornaments",
+      "section_alerts": "Llindars i format",
+      "section_interactions": "Interaccions",
+      "chamfer_auto": "Automàtic (segons estil)",
       "chamfer_oct": "Octogonal (4 cantons 45°)",
       "chamfer_asym": "Asimètric (dalt-dret / baix-esquerre)",
       "chamfer_asym_rev": "Asimètric invers (dalt-esquerre / baix-dret)",
       "chamfer_step": "Tall únic superior dret",
       "chamfer_rect": "Recte (0px)",
+      "bar_style_ticks": "Tacs tèrmics",
+      "bar_style_solid": "Barra contínua",
       "json_array_error": "Ha de ser un array JSON de targetes.",
-      "json_parse_error": "Error JSON:"
-    },
-    "panel": {
-      "section_general": "Configuració general i estètica",
-      "section_metrics": "Mètriques",
-      "section_flags": "Flags binaris",
-      "archetype_ordnance": "Mil-Spec Ordnance (octogonal + DataMatrix)",
-      "archetype_manifest": "Thermal Logistics Manifest (etiqueta + barcode)",
-      "archetype_hex_matrix": "Swiss Hex Matrix (retícula 2/3 + memòria hex)",
-      "archetype_alert": "Alert Frame (capçalera esglaonada 45° + marques +)",
+      "json_parse_error": "Error JSON:",
       "fields": {
-        "archetype": "Arquetip visual",
-        "title": "Títol / Matrícula",
+        "title": "Títol",
+        "name": "Nom",
         "code": "Codi tècnic",
         "subtitle": "Subtítol",
-        "jp_tag": "Glif japonès (ex: 機密 / 出荷)",
+        "subtitle_entity": "Entitat de subtítol en viu",
+        "entity": "Entitat",
+        "secondary_entity": "Entitat secundària",
+        "attribute": "Atribut (opcional)",
+        "icon": "Icona",
+        "label": "Etiqueta",
+        "jp": "Micro-glif JP",
+        "jp_tag": "Glif japonès",
+        "jp_glyphs": "Micro-glifs japonesos dels 80",
+        "decimals": "Decimals",
+        "unit": "Unitat personalitzada",
+        "min": "Mín",
+        "max": "Màx",
+        "show_bar": "Mostrar barra de progrés",
+        "bar_style": "Estil de barra",
+        "alert_above": "Invertir quan >=",
+        "alert_below": "Invertir quan <=",
+        "alert_state": "Invertir quan l'estat és igual a",
+        "invert_when_on": "Invertir quan està actiu/encès",
         "chamfer": "Estil de xamflà 45°",
         "chamfer_size": "Mida xamflà (px)",
-        "hero_entity": "Entitat principal (hero)",
-        "hero_label": "Etiqueta principal",
-        "status_entity": "Entitat estat online/offline",
-        "lock_entity": "Entitat bloqueig",
-        "activity_entity": "Entitat activitat / app en curs",
-        "alert_entity": "Entitat alerta / reinici",
-        "negative_header": "Capçalera en negatiu",
+        "hatch_band": "Franja diagonal 45°",
         "hatch_bands": "Bandes diagonals 45°",
         "hex_dump": "Array de bytes hex rotatiu",
         "datamatrix": "DataMatrix 2D SVG viu",
         "barcode": "Codi de barres Code 128B adaptatiu",
-        "jp_glyphs": "Micro-glifs japonesos dels 80",
         "registration_marks": "Marques de registre (+)",
+        "negative_header": "Capçalera en negatiu",
         "signature": "Signatura 4Xsample",
-        "action_header": "Capçalera caixa d'acció (Alert)",
-        "action_text": "Text caixa d'acció (Alert)",
         "tap_action": "Acció toc curt",
-        "hold_action": "Acció pulsació llarga"
-      },
-      "metric": {
-        "code": "Codi",
-        "label": "Etiqueta",
-        "jp": "Glif JP",
-        "entity": "Entitat",
-        "secondary_entity": "Entitat secundària (ex: °C)",
-        "min": "Mín",
-        "max": "Màx",
-        "alert_above": "Alerta >=",
-        "add": "+ Afegir mètrica",
-        "remove": "Eliminar mètrica",
-        "default_label": "MÈTRICA"
-      },
-      "flag": {
-        "label": "Etiqueta (3-4 lletres)",
-        "entity": "Entitat switch/binary",
-        "add": "+ Afegir flag",
-        "remove": "Eliminar flag"
+        "hold_action": "Acció pulsació llarga",
+        "show_state": "Mostrar estat",
+        "active_state": "Estat actiu personalitzat"
+      }
+    },
+    "rules": {
+      "section_title": "Regles visuals d'estat",
+      "section_hint": "S'avaluen de dalt a baix. Deixa Entitat buida per avaluar l'entitat d'estat o principal de la targeta.",
+      "add": "+ Afegir regla",
+      "op_eq": "Igual a (=)",
+      "op_neq": "Diferent de (!=)",
+      "op_gt": "Major que (>)",
+      "op_gte": "Major o igual (>=)",
+      "op_lt": "Menor que (<)",
+      "op_lte": "Menor o igual (<=)",
+      "op_contains": "Conté el text",
+      "op_truthy": "Està actiu / encès",
+      "op_falsy": "Està inactiu / apagat",
+      "fields": {
+        "entity": "Entitat (opcional, per defecte la de la targeta)",
+        "op": "Condició",
+        "value": "Valor a comparar",
+        "label": "Text de la insígnia / etiqueta",
+        "invert": "Invertir targeta (alerta en negatiu)",
+        "subtext": "Subtítol dinàmic",
+        "jp": "Micro-glif JP"
       }
     },
     "frame": {
-      "section_chassis": "Xassís Monochrome Cyberpunk",
+      "section_chassis": "Xassís monocrom",
       "section_children": "Targetes dins del xassís",
       "style_stepped": "Esglaonat 45° (xassís industrial)",
       "style_ordnance": "Mil-Spec Octogonal",
@@ -87,15 +112,99 @@
         "frame_style": "Estil de xassís",
         "title": "Títol de capçalera",
         "code": "Codi del mòdul",
-        "jp_tag": "Glif japonès",
-        "chamfer": "Xamflà a 45°",
-        "negative_header": "Capçalera en negatiu",
-        "hatch_bands": "Bandes diagonals 45°",
-        "hex_dump": "Peu amb array hex rotatiu",
-        "barcode": "Codi de barres Code 128B SVG",
-        "registration_marks": "Marques de registre (+)",
-        "signature": "Signatura 4Xsample",
         "seamless_children": "Integrar targetes filles (sense doble vora)"
+      }
+    },
+    "header": {
+      "section_main": "Capçalera de secció",
+      "style_rule": "Línia prima (minimalista)",
+      "style_bar": "Barra xamfranada",
+      "style_stepped": "Barra esglaonada 45°",
+      "fields": {
+        "header_style": "Estil de capçalera",
+        "badge_entity": "Entitat insígnia dreta",
+        "negative": "Barra en negatiu"
+      }
+    },
+    "tile": {
+      "section_main": "Targeta compacta",
+      "section_sub_buttons": "Sub-botons i mini-indicadors",
+      "sub_buttons_hint": "Enganxa commutadors ràpids o indicadors secundaris a la part inferior de la targeta.",
+      "add_sub_button": "+ Afegir sub-botó",
+      "sub_default": "Sub",
+      "layout_horizontal": "Horitzontal (compacte)",
+      "layout_vertical": "Vertical (valor gran)",
+      "fields": {
+        "layout": "Disposició"
+      },
+      "sub_fields": {
+        "entity": "Entitat",
+        "label": "Etiqueta curta",
+        "icon": "Icona",
+        "show_state": "Mostrar valor d'estat",
+        "active_state": "Estat actiu personalitzat",
+        "tap_action": "Acció al tocar"
+      }
+    },
+    "status": {
+      "section_main": "Estat focal i progrés",
+      "section_action_box": "Caixa d'acció interactiva (opcional)",
+      "section_footer": "Entitats de metadades al peu",
+      "add_footer": "+ Afegir entitat al peu",
+      "fields": {
+        "entity": "Entitat principal",
+        "label": "Subtítol / etiqueta focal",
+        "status_entity": "Entitat d'estat (insígnia)",
+        "status_default": "Text d'estat per defecte",
+        "action_header": "Capçalera caixa d'acció",
+        "action_text": "Text del botó d'acció (buit per amagar)",
+        "action_tap_action": "Acció en prémer el botó"
+      }
+    },
+    "controls": {
+      "section_main": "Disposició de la botonera",
+      "section_items": "Botons i commutadors",
+      "add_item": "+ Afegir control",
+      "default_label": "CMD",
+      "fields": {
+        "columns": "Columnes (0 = automàtic)",
+        "compact": "Botons compactes",
+        "bordered": "Vora exterior del xassís"
+      },
+      "item_fields": {
+        "entity": "Entitat (opcional)",
+        "label": "Etiqueta del botó",
+        "icon": "Icona",
+        "jp": "Micro-glif JP",
+        "show_state": "Mostrar estat",
+        "active_state": "Estat actiu personalitzat",
+        "tap_action": "Acció toc curt",
+        "hold_action": "Acció pulsació llarga"
+      }
+    },
+    "panel": {
+      "section_general": "Panell de telemetria",
+      "section_items": "Elements del panell",
+      "items_hint": "Combina barres numèriques, lectures de text/valor, flags d'estat i botons d'acció integrats.",
+      "archetype_ordnance": "Mil-Spec Ordnance (octogonal + DataMatrix)",
+      "archetype_manifest": "Thermal Logistics Manifest (etiqueta + barcode)",
+      "archetype_hex_matrix": "Swiss Hex Matrix (retícula 2/3 + memòria hex)",
+      "archetype_alert_legacy": "Alert Frame (heretat — usa Monochrome Status per a targetes noves)",
+      "fields": {
+        "archetype": "Arquetip visual",
+        "status_entity": "Entitat d'estat a la capçalera",
+        "status_default": "Insígnia d'estat per defecte",
+        "hero_entity": "Entitat destacada (hero)",
+        "hero_label": "Etiqueta destacada"
+      },
+      "item": {
+        "kind": "Tipus d'element",
+        "kind_bar": "Barra numèrica / gauge",
+        "kind_value": "Lectura / text (sense barra)",
+        "kind_flag": "Pastilla de flag d'estat",
+        "kind_action": "Botó d'acció integrat",
+        "add": "+ Afegir element",
+        "default_label": "ELEMENT"
       }
     }
   }

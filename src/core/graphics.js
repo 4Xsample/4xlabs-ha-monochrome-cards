@@ -127,6 +127,60 @@ export function generateCrosshairSvg(size = 10) {
   return `<svg viewBox="0 0 12 12" style="width:${size}px;height:${size}px;display:block;" aria-hidden="true"><line x1="6" y1="0" x2="6" y2="12" stroke="currentColor" stroke-width="1.3"/><line x1="0" y1="6" x2="12" y2="6" stroke="currentColor" stroke-width="1.3"/></svg>`;
 }
 
+export function renderIconHtml(icon, size = 18) {
+  if (!icon) return "";
+  const safe = String(icon).replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  return `<ha-icon icon="${safe}" style="--mdc-icon-size:${size}px;width:${size}px;height:${size}px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"></ha-icon>`;
+}
+
+export const STEPPED_HEADER_CSS = `
+  .mc-step-bar {
+    height: 40px;
+    background: var(--ink);
+    color: var(--inv);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 9px 12px 0 12px;
+    gap: 8px;
+    clip-path: polygon(0 0, 100% 0, 100% 26px, calc(62% + 14px) 26px, 62% 40px, 0 40px);
+  }
+  .mc-step-line {
+    height: 16px;
+    margin-top: -10px;
+    margin-bottom: 6px;
+    background: var(--ink);
+    clip-path: polygon(0 14px, calc(62% + 1.66px) 14px, calc(62% + 15.66px) 0, 100% 0, 100% 1.5px, calc(62% + 16.28px) 1.5px, calc(62% + 2.28px) 15.5px, 0 15.5px);
+  }
+  .mc-step-title {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mc-step-code {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    opacity: 0.85;
+    white-space: nowrap;
+  }
+`;
+
+export function renderSteppedHeaderHtml({ title = "", code = "", jpTag = "" }) {
+  const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const jp = jpTag ? ` // ${esc(jpTag)}` : "";
+  return `
+    <div class="mc-step-bar">
+      <span class="mc-step-title">// ${esc(title)}</span>
+      <span class="mc-step-code">${esc(code)}${jp}</span>
+    </div>
+    <div class="mc-step-line" aria-hidden="true"></div>
+  `;
+}
+
 export const SHARED_THEME_CSS = `
   :host {
     display: block;
