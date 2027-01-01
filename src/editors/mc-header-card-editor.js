@@ -4,6 +4,7 @@ import {
   McBaseCardEditor,
   McFormHost,
   buildChamferOptions,
+  buildDetailField,
   renderEditorHeading,
 } from "../core/editor-base.js";
 
@@ -11,6 +12,7 @@ function buildHeaderSchema(hass, data) {
   const style = data?.header_style || "rule";
   const aesthetics = [
     { name: "jp_tag", selector: { text: {} } },
+    { name: "jp_glyphs", selector: { boolean: {} } },
     { name: "hatch_band", selector: { boolean: {} } },
   ];
   if (style === "bar") {
@@ -24,6 +26,7 @@ function buildHeaderSchema(hass, data) {
     );
   }
   return [
+    buildDetailField(hass),
     {
       type: "grid",
       name: "",
@@ -42,23 +45,36 @@ function buildHeaderSchema(hass, data) {
             },
           },
         },
-        { name: "code", selector: { text: {} } },
-        { name: "icon", selector: { icon: {} } },
       ],
     },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "subtitle", selector: { text: {} } },
-        { name: "subtitle_entity", selector: { entity: {} } },
-      ],
-    },
-    { name: "badge_entity", selector: { entity: {} } },
     {
       type: "expandable",
       flatten: true,
-      title: t(hass, "editor.common.section_aesthetics"),
+      title: t(hass, "editor.common.section_extra"),
+      schema: [
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "code", selector: { text: {} } },
+            { name: "icon", selector: { icon: {} } },
+          ],
+        },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "subtitle", selector: { text: {} } },
+            { name: "subtitle_entity", selector: { entity: {} } },
+          ],
+        },
+        { name: "badge_entity", selector: { entity: {} } },
+      ],
+    },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_ornaments_advanced"),
       schema: aesthetics,
     },
     {
@@ -71,6 +87,10 @@ function buildHeaderSchema(hass, data) {
 }
 
 export class McHeaderCardEditor extends McBaseCardEditor {
+  _normalizeConfig(config) {
+    return { detall: "standard", ...config };
+  }
+
   _mountEditor() {
     if (!this.shadowRoot) return;
     this._lang = resolveLanguage(this._hass);

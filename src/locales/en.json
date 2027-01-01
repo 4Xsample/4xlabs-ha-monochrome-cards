@@ -21,7 +21,8 @@
     "invalid_tile_config": "A valid configuration object is required for mc-tile-card.",
     "invalid_status_config": "A valid configuration object is required for mc-status-card.",
     "invalid_controls_config": "A valid configuration object is required for mc-controls-card.",
-    "invalid_panel_config": "A valid configuration object is required for mc-panel-card."
+    "invalid_panel_config": "A valid configuration object is required for mc-panel-card.",
+    "empty_entity": "Select an entity"
   },
   "editor": {
     "common": {
@@ -75,8 +76,14 @@
         "tap_action": "Tap action",
         "hold_action": "Hold action",
         "show_state": "Show state",
-        "active_state": "Active state override"
-      }
+        "active_state": "Active state override",
+        "detall": "Detail level"
+      },
+      "section_extra": "Data and layout",
+      "section_ornaments_advanced": "Ornaments (advanced)",
+      "detall_minimal": "Minimal (legibility only)",
+      "detall_standard": "Standard (default)",
+      "detall_full": "Full (all ornaments)"
     },
     "rules": {
       "section_title": "Visual state rules",
@@ -135,7 +142,8 @@
       "layout_horizontal": "Horizontal (compact)",
       "layout_vertical": "Vertical (large value)",
       "fields": {
-        "layout": "Layout"
+        "layout": "Layout",
+        "name": "Label"
       },
       "sub_fields": {
         "entity": "Entity",
@@ -144,7 +152,8 @@
         "show_state": "Show state value",
         "active_state": "Active state override",
         "tap_action": "Tap action"
-      }
+      },
+      "choice_hint": "For a state with an icon and compact layout, use Tile. For a measurement with a bar and alerts, use Status."
     },
     "status": {
       "section_main": "Focal status and progress",
@@ -159,7 +168,8 @@
         "action_header": "Action box header",
         "action_text": "Action button text (leave empty to hide)",
         "action_tap_action": "Action button tap behavior"
-      }
+      },
+      "choice_hint": "For a measurement with a bar and alerts, use Status. For a state with an icon and compact layout, use Tile."
     },
     "controls": {
       "section_main": "Control deck layout",
