@@ -1,3 +1,4 @@
+import { applyDetailPreset } from "../core/detail.js";
 import { t } from "../core/i18n.js";
 import {
   JP_GLYPHS,
@@ -167,12 +168,13 @@ export class McFrameCard extends HTMLElement {
     if (!config || typeof config !== "object") {
       throw new Error(t(this._hass, "card.invalid_frame_config"));
     }
-    this._config = {
+    this._config = applyDetailPreset("mc-frame-card", config, {
       frame_style: "stepped",
       chamfer: "auto",
       title: "MODULE",
       code: "MOD.01",
       jp_tag: "",
+      jp_glyphs: true,
       negative_header: true,
       hatch_bands: true,
       hex_dump: true,
@@ -183,7 +185,7 @@ export class McFrameCard extends HTMLElement {
       hex_entities: [],
       cards: config.cards || (config.card ? [config.card] : []),
       ...config,
-    };
+    });
     this._renderChrome();
     this._syncChildren();
   }
@@ -234,11 +236,12 @@ export class McFrameCard extends HTMLElement {
     const c = this._config;
     const chamfer = getChamferPolygons(this._resolveChamfer(), c.chamfer_size || 14);
     const xSvg = generateCrosshairSvg(9);
-    const jp = c.jp_tag ? ` // ${escapeHtml(c.jp_tag)}` : "";
+    const jpOn = c.jp_glyphs !== false;
+    const jp = jpOn && c.jp_tag ? ` // ${escapeHtml(c.jp_tag)}` : "";
 
     let headerHtml = "";
     if (c.frame_style === "stepped") {
-      headerHtml = renderSteppedHeaderHtml({ title: c.title, code: c.code || "", jpTag: c.jp_tag || "" });
+      headerHtml = renderSteppedHeaderHtml({ title: c.title, code: c.code || "", jpTag: jpOn ? (c.jp_tag || "") : "" });
     } else {
       headerHtml = `
         <div class="fr-head ${c.negative_header ? "neg" : ""}">

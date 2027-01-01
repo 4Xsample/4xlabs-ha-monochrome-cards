@@ -1,4 +1,5 @@
 import { bindTapAndHold, executeHaAction } from "../core/actions.js";
+import { applyDetailPreset } from "../core/detail.js";
 import { t } from "../core/i18n.js";
 import { readEntityDisplay } from "../core/rules.js";
 import { escapeHtml } from "../core/telemetry.js";
@@ -86,16 +87,16 @@ const CONTROLS_CSS = `
     white-space: nowrap;
   }
   .ct-btn-state {
-    font-size: 8.5px;
-    opacity: 0.78;
+    font-size: 10px;
+    opacity: 0.85;
     margin-top: 1px;
     letter-spacing: 0.06em;
   }
   .ct-btn-right {
-    font-size: 8px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    opacity: 0.82;
+    opacity: 0.85;
     flex-shrink: 0;
   }
   .ct-dot {
@@ -157,7 +158,7 @@ export class McControlsCard extends HTMLElement {
     if (!config || typeof config !== "object") {
       throw new Error(t(this._hass, "card.invalid_controls_config"));
     }
-    this._config = {
+    this._config = applyDetailPreset("mc-controls-card", config, {
       title: "",
       code: "",
       columns: 2,
@@ -169,7 +170,7 @@ export class McControlsCard extends HTMLElement {
       jp_glyphs: false,
       controls: [],
       ...config,
-    };
+    });
     this._render();
   }
 

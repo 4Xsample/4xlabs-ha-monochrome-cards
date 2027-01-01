@@ -1,4 +1,5 @@
 import { bindTapAndHold, executeHaAction } from "../core/actions.js";
+import { applyDetailPreset } from "../core/detail.js";
 import { t } from "../core/i18n.js";
 import { readEntityDisplay } from "../core/rules.js";
 import { escapeHtml } from "../core/telemetry.js";
@@ -45,9 +46,10 @@ const HEADER_CSS = `
     white-space: nowrap;
   }
   .hd-rule-sub {
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 0.1em;
-    color: var(--dim);
+    color: var(--txt);
+    opacity: 0.82;
     margin-top: 2px;
     text-transform: uppercase;
   }
@@ -67,7 +69,7 @@ const HEADER_CSS = `
     display: inline-block;
     background: var(--ink);
     color: var(--inv);
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 900;
     padding: 2px 7px;
     letter-spacing: 0.08em;
@@ -105,8 +107,9 @@ const HEADER_CSS = `
     align-items: center;
     gap: 8px;
     padding: 0 4px 2px 4px;
-    font-size: 8.5px;
-    color: var(--dim);
+    font-size: 10px;
+    color: var(--txt);
+    opacity: 0.8;
     letter-spacing: 0.08em;
   }
 `;
@@ -145,7 +148,7 @@ export class McHeaderCard extends HTMLElement {
     if (!config || typeof config !== "object") {
       throw new Error(t(this._hass, "card.invalid_header_config"));
     }
-    this._config = {
+    this._config = applyDetailPreset("mc-header-card", config, {
       header_style: "rule",
       title: "SECTOR 01",
       code: "",
@@ -154,12 +157,13 @@ export class McHeaderCard extends HTMLElement {
       badge_entity: "",
       icon: "",
       jp_tag: "",
+      jp_glyphs: true,
       negative: false,
       hatch_band: false,
       chamfer: "step",
       tap_action: { action: "none" },
       ...config,
-    };
+    });
     this._render();
   }
 
@@ -196,7 +200,8 @@ export class McHeaderCard extends HTMLElement {
     const subtitle = [c.subtitle, subInfo?.isAvailable ? subInfo.formatted : ""].filter(Boolean).join(" // ");
     const badgeInfo = c.badge_entity ? readEntityDisplay(this._hass, c.badge_entity) : null;
     const badgeHtml = badgeInfo?.isAvailable ? `<span class="hd-badge">${escapeHtml(badgeInfo.formatted.toUpperCase())}</span>` : "";
-    const codeText = [c.code, c.jp_tag].filter(Boolean).join(" // ");
+    const jpOn = c.jp_glyphs !== false;
+    const codeText = [c.code, jpOn ? c.jp_tag : ""].filter(Boolean).join(" // ");
     const iconHtml = renderIconHtml(c.icon, 16);
     const hatchHtml = c.hatch_band ? `<div class="mc-hatch" style="height:5px;margin-top:4px;"></div>` : "";
     const hasTap = c.tap_action && c.tap_action.action !== "none";
@@ -205,7 +210,7 @@ export class McHeaderCard extends HTMLElement {
     if (c.header_style === "stepped") {
       body = `
         <div class="hd-root ${hasTap ? "clickable" : ""}">
-          ${renderSteppedHeaderHtml({ title: c.title, code: c.code || "", jpTag: c.jp_tag || "" })}
+          ${renderSteppedHeaderHtml({ title: c.title, code: c.code || "", jpTag: jpOn ? (c.jp_tag || "") : "" })}
           ${subtitle || badgeHtml ? `<div class="hd-step-meta"><span>${escapeHtml(subtitle)}</span>${badgeHtml}</div>` : ""}
           ${hatchHtml}
         </div>
