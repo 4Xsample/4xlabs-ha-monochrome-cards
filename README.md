@@ -20,7 +20,7 @@ Totes sis targetes es compilen en un únic mòdul ES sense dependències externe
 ## Estat del projecte
 
 - **Maduresa:** projecte mantingut i verificat localment. Hi ha una beta oberta a la branca `beta/detall-usabilitat` (MR !1 cap a `main`) amb el nivell de detall `detall`, l'editor reorganitzat i el paquet d'usabilitat, pendent de validació.
-- **Versió de release actual:** `0.2.0` (canvis nous de la família de 6 targetes integrats a `main`, pendents de nova etiqueta de release).
+- **Versió de release actual:** `0.3.0` (release candidate `v0.3.0-rc.1`; família completa de 6 targetes, nivell de detall `detall` i editors reorganitzats integrats a `main`).
 - **Funciona:** totes 6 targetes i 6 editors visuals in-place, motor de regles visuals multi-entitat, `getGridOptions()`, internacionalització automàtica (`ca` i `en`, amb reserva en anglès), codi de barres Code 128B adaptatiu, visors hex rotatius, 14 proves unitàries, validador d’integritat i previsualitzacions renderitzades amb Chromium.
 
 ## Instal·lació i execució ràpida

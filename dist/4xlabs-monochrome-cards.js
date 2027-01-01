@@ -47,7 +47,7 @@ function t(hass, keyPath, fallback = null) {
 }
 
 // --- core/telemetry.js ---
-const CARD_VERSION = "0.2.0";
+const CARD_VERSION = "0.3.0";
 
 const HEX_RING_BYTES = Object.freeze([
   0x68, 0x74, 0x74, 0x70, 0x73, 0x3a, 0x2f, 0x2f,
