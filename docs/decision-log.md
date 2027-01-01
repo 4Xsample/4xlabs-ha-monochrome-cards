@@ -44,3 +44,12 @@
 - **Context:** reescriure `shadowRoot.innerHTML` dins `setConfig()` destruïa `<ha-form>` en cada pulsació i feia perdre el focus; a més, les llistes repetibles usaven `<input>` plans sense selector d’entitats, i la inversió en negatiu o canvi d’etiqueta requeria lògica rígida de PC.
 - **Decisió:** introduir `src/core/editor-base.js` (`McBaseCardEditor`, `McFormHost`, `McRepeatableList` amb `<ha-form>` persistent per fila i seccions `expandable` dinàmiques) i `src/core/rules.js` (motor de regles visuals per estat/operador amb suport multi-entitat i `parseStrictNumber` per no truncar durades ni dates).
 - **Conseqüències:** zero pèrdua de focus en escriure, autocompletat natiu d’entitats/icones/accions a totes les llistes i alertes/estats visuals sense Jinja ni YAML.
+
+## 2027-01-01 · Nivell de detall (`detall`) i paquet d'usabilitat (beta)
+
+- **Estat:** adoptada en beta (`beta/detall-usabilitat`), pendent de validació de Jordi.
+- **Context:** la direcció del debat entre @rusty, @rams i @bauhaus demanava reduir la densitat d'ornaments per a ús quotidià sense perdre l'estètica 4Xlabs ni trencar configuracions existents.
+- **Opcions considerades:** afegir un toggle per ornament a cada targeta (sis còpies del mateix estat), fusionar Tile i Status, o un nivell de detall compartit amb overrides.
+- **Decisió:** afegir `detall: minimal | standard | full` com a primer camp de l'editor, resolt amb un mapa únic d'ornaments per targeta (`src/core/detail.js`). El nivell només governa ornaments; retícula, tokens de color, tipografia, jerarquia i regla de traç queden intactes. Els toggles individuals queden dins *Ornaments (avançat)* i fan d'override. Si `detall` no hi és, res no canvia. A més: àlies `rules`/`status_rules`, estat buit «Sel·lecciona una entitat», `tap_action` `more-info` per defecte quan hi ha entitat principal, i llegibilitat mínima de 10px reservant `--dim` per a metadades.
+- **Fora d'abast:** fusionar Tile i Status, unificar `hatch_band`/`hatch_bands` o el xamflà, i cap targeta nova.
+- **Conseqüències:** els editors mostren només l'essencial a dalt i pleguen la resta en seccions; la guia [Quina targeta trio per a què](reference/tria-de-targeta.md) explica quina targeta triar. Retrocompatibilitat total amb les configuracions anteriors.

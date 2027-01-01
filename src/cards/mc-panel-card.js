@@ -1,5 +1,6 @@
+import { applyDetailPreset } from "../core/detail.js";
 import { t } from "../core/i18n.js";
-import { readEntityDisplay, resolveGenericStatus } from "../core/rules.js";
+import { readEntityDisplay, resolveGenericStatus, withRuleAliases } from "../core/rules.js";
 import {
   JP_GLYPHS,
   buildDataMatrixBits,
@@ -26,6 +27,7 @@ const PANEL_CSS = `
   ${SHARED_THEME_CSS}
   /* Shared typography helpers */
   .kicker { font-size: 8px; letter-spacing: 0.14em; color: var(--dim); text-transform: uppercase; }
+  .pn-empty { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--txt); opacity: 0.75; text-align: center; padding: 18px 10px; }
   .title-sans { font-family: var(--sans); font-weight: 900; letter-spacing: 0.05em; line-height: 1.02; }
   .title-mono { font-family: var(--mono); font-weight: 900; letter-spacing: 0.07em; line-height: 1.05; }
   .badge-chamfer {
@@ -94,7 +96,7 @@ const PANEL_CSS = `
     color: var(--inv);
     border-color: var(--ink);
   }
-  .ord-cell-top { display: flex; justify-content: space-between; font-size: 8px; color: var(--dim); letter-spacing: 0.08em; margin-bottom: 2px; }
+  .ord-cell-top { display: flex; justify-content: space-between; font-size: 10px; color: var(--txt); letter-spacing: 0.08em; margin-bottom: 2px; }
   .ord-cell.alert .ord-cell-top, .ord-cell.alert .ord-cell-sub { color: var(--inv); opacity: 0.85; }
   .ord-cell-val { font-size: 17px; font-weight: 900; color: var(--ink); line-height: 1.05; }
   .ord-cell.alert .ord-cell-val { color: var(--inv); }
@@ -102,7 +104,7 @@ const PANEL_CSS = `
   .ord-bar-fill { height: 100%; background: var(--ink); }
   .ord-cell.alert .ord-bar { background: color-mix(in srgb, var(--inv) 30%, transparent); }
   .ord-cell.alert .ord-bar-fill { background: var(--inv); }
-  .ord-cell-sub { font-size: 8.5px; color: var(--txt); display: flex; justify-content: space-between; }
+  .ord-cell-sub { font-size: 10px; color: var(--txt); display: flex; justify-content: space-between; }
   .ord-foot {
     display: flex;
     justify-content: space-between;
@@ -215,7 +217,7 @@ const PANEL_CSS = `
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: 9.5px;
+    font-size: 10px;
     margin-bottom: 3px;
   }
   .sw-right {
@@ -443,7 +445,7 @@ export class McPanelCard extends HTMLElement {
       status_default: "NOMINAL",
       status_rules: [],
       items: [],
-      tap_action: { action: "none" },
+      tap_action: { action: "more-info" },
       hold_action: { action: "none" },
     };
   }
@@ -452,7 +454,7 @@ export class McPanelCard extends HTMLElement {
     if (!config || typeof config !== "object") {
       throw new Error(t(this._hass, "card.invalid_panel_config"));
     }
-    this._config = {
+    this._config = applyDetailPreset("mc-panel-card", config, {
       archetype: "ordnance",
       chamfer: "auto",
       title: "TELEMETRY",
@@ -472,10 +474,10 @@ export class McPanelCard extends HTMLElement {
       items: null,
       metrics: [],
       flags: [],
-      tap_action: { action: "none" },
+      tap_action: { action: "more-info" },
       hold_action: { action: "none" },
-      ...config,
-    };
+      ...withRuleAliases(config),
+    });
     this._render();
   }
 
@@ -928,20 +930,29 @@ export class McPanelCard extends HTMLElement {
     const chamfer = getChamferPolygons(this._resolveChamfer(), this._config.chamfer_size || 14);
 
     let markup = "";
-    switch (this._config.archetype) {
-      case "manifest":
-        markup = this._renderManifest(model, chamfer);
-        break;
-      case "hex-matrix":
-        markup = this._renderHexMatrix(model, chamfer);
-        break;
-      case "alert":
-        markup = this._renderAlertFrame(model);
-        break;
-      case "ordnance":
-      default:
-        markup = this._renderOrdnance(model, chamfer);
-        break;
+    const isEmpty = !this._config.hero_entity
+      && !this._config.status_entity
+      && !model.metrics.length
+      && !model.flags.length
+      && !model.actions.length;
+    if (isEmpty) {
+      markup = `<div class="mc-shell no-pointer" style="background:transparent;"><div class="mc-inner pn-empty">${escapeHtml(t(this._hass, "card.empty_entity"))}</div></div>`;
+    } else {
+      switch (this._config.archetype) {
+        case "manifest":
+          markup = this._renderManifest(model, chamfer);
+          break;
+        case "hex-matrix":
+          markup = this._renderHexMatrix(model, chamfer);
+          break;
+        case "alert":
+          markup = this._renderAlertFrame(model);
+          break;
+        case "ordnance":
+        default:
+          markup = this._renderOrdnance(model, chamfer);
+          break;
+      }
     }
 
     if (this._unbindPointer) {

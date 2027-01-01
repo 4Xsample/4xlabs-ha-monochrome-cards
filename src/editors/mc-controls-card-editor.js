@@ -5,25 +5,34 @@ import {
   McFormHost,
   McRepeatableList,
   buildChamferOptions,
+  buildDetailField,
   renderEditorHeading,
 } from "../core/editor-base.js";
 
 function buildControlsMainSchema(hass) {
   return [
+    buildDetailField(hass),
+    { name: "title", selector: { text: {} } },
     {
-      type: "grid",
-      name: "",
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_extra"),
       schema: [
-        { name: "title", selector: { text: {} } },
-        { name: "code", selector: { text: {} } },
-        { name: "columns", selector: { number: { min: 0, max: 6, mode: "box" } } },
-        { name: "compact", selector: { boolean: {} } },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "code", selector: { text: {} } },
+            { name: "columns", selector: { number: { min: 0, max: 6, mode: "box" } } },
+            { name: "compact", selector: { boolean: {} } },
+          ],
+        },
       ],
     },
     {
       type: "expandable",
       flatten: true,
-      title: t(hass, "editor.common.section_aesthetics"),
+      title: t(hass, "editor.common.section_ornaments_advanced"),
       schema: [
         {
           type: "grid",
@@ -62,7 +71,7 @@ function buildControlItemSchema() {
 
 export class McControlsCardEditor extends McBaseCardEditor {
   _normalizeConfig(config) {
-    return { controls: [], ...config };
+    return { detall: "standard", controls: [], ...config };
   }
 
   _mountEditor() {

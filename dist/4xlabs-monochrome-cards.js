@@ -2,8 +2,8 @@
 
 // --- core/i18n.js ---
 const LOCALES = {
-  "ca": {"meta":{"frame_card_name":"4Xlabs Monochrome Frame","frame_card_description":"Xassís embolcallant amb xamflans a 45°, capçalera esglaonada, marques de registre, peu hex rotatiu i codi de barres Code 128B per a qualsevol targeta de Home Assistant.","header_card_name":"4Xlabs Monochrome Header","header_card_description":"Capçalera i separador industrial de secció amb codi de sector, insígnia opcional d'entitat en viu i estil en línia, barra o esglaonat.","tile_card_name":"4Xlabs Monochrome Tile","tile_card_description":"Targeta compacta d'una entitat amb barra tèrmica opcional, sub-botons interactius i regles visuals d'inversió en negatiu.","status_card_name":"4Xlabs Monochrome Status","status_card_description":"Targeta d'estat focal i alerta amb capçalera esglaonada a 45°, barra de progrés opcional, regles d'estat dinàmiques, botó d'acció interactiu i peu de metadades.","controls_card_name":"4Xlabs Monochrome Controls","controls_card_description":"Botonera monocroma xamfranada per a commutadors, scripts, escenes i accions ràpides amb estat actiu en negatiu.","panel_card_name":"4Xlabs Monochrome Panel","panel_card_description":"Panell de telemetria multi-entitat agnòstic de domini (Ordnance, Manifest, Swiss Hex Matrix) amb barres, lectures, flags, accions integrades i DataMatrix/Code 128B."},"card":{"action_default_header":"ACCIÓ","controls_empty":"Afegeix controls des de l'editor visual.","invalid_frame_config":"Cal una configuració vàlida per a mc-frame-card.","invalid_header_config":"Cal una configuració vàlida per a mc-header-card.","invalid_tile_config":"Cal una configuració vàlida per a mc-tile-card.","invalid_status_config":"Cal una configuració vàlida per a mc-status-card.","invalid_controls_config":"Cal una configuració vàlida per a mc-controls-card.","invalid_panel_config":"Cal una configuració vàlida per a mc-panel-card."},"editor":{"common":{"section_aesthetics":"Estètica i ornaments","section_alerts":"Llindars i format","section_interactions":"Interaccions","chamfer_auto":"Automàtic (segons estil)","chamfer_oct":"Octogonal (4 cantons 45°)","chamfer_asym":"Asimètric (dalt-dret / baix-esquerre)","chamfer_asym_rev":"Asimètric invers (dalt-esquerre / baix-dret)","chamfer_step":"Tall únic superior dret","chamfer_rect":"Recte (0px)","bar_style_ticks":"Tacs tèrmics","bar_style_solid":"Barra contínua","json_array_error":"Ha de ser un array JSON de targetes.","json_parse_error":"Error JSON:","fields":{"title":"Títol","name":"Nom","code":"Codi tècnic","subtitle":"Subtítol","subtitle_entity":"Entitat de subtítol en viu","entity":"Entitat","secondary_entity":"Entitat secundària","attribute":"Atribut (opcional)","icon":"Icona","label":"Etiqueta","jp":"Micro-glif JP","jp_tag":"Glif japonès","jp_glyphs":"Micro-glifs japonesos dels 80","decimals":"Decimals","unit":"Unitat personalitzada","min":"Mín","max":"Màx","show_bar":"Mostrar barra de progrés","bar_style":"Estil de barra","alert_above":"Invertir quan >=","alert_below":"Invertir quan <=","alert_state":"Invertir quan l'estat és igual a","invert_when_on":"Invertir quan està actiu/encès","chamfer":"Estil de xamflà 45°","chamfer_size":"Mida xamflà (px)","hatch_band":"Franja diagonal 45°","hatch_bands":"Bandes diagonals 45°","hex_dump":"Array de bytes hex rotatiu","datamatrix":"DataMatrix 2D SVG viu","barcode":"Codi de barres Code 128B adaptatiu","registration_marks":"Marques de registre (+)","negative_header":"Capçalera en negatiu","signature":"Signatura 4Xsample","tap_action":"Acció toc curt","hold_action":"Acció pulsació llarga","show_state":"Mostrar estat","active_state":"Estat actiu personalitzat"}},"rules":{"section_title":"Regles visuals d'estat","section_hint":"S'avaluen de dalt a baix. Deixa Entitat buida per avaluar l'entitat d'estat o principal de la targeta.","add":"+ Afegir regla","op_eq":"Igual a (=)","op_neq":"Diferent de (!=)","op_gt":"Major que (>)","op_gte":"Major o igual (>=)","op_lt":"Menor que (<)","op_lte":"Menor o igual (<=)","op_contains":"Conté el text","op_truthy":"Està actiu / encès","op_falsy":"Està inactiu / apagat","fields":{"entity":"Entitat (opcional, per defecte la de la targeta)","op":"Condició","value":"Valor a comparar","label":"Text de la insígnia / etiqueta","invert":"Invertir targeta (alerta en negatiu)","subtext":"Subtítol dinàmic","jp":"Micro-glif JP"}},"frame":{"section_chassis":"Xassís monocrom","section_children":"Targetes dins del xassís","style_stepped":"Esglaonat 45° (xassís industrial)","style_ordnance":"Mil-Spec Octogonal","style_manifest":"Etiqueta Tèrmica Asimètrica","fallback_hint":"Editor de reserva fora de Home Assistant (a HA es carrega el selector visual natiu de targetes).","fields":{"frame_style":"Estil de xassís","title":"Títol de capçalera","code":"Codi del mòdul","seamless_children":"Integrar targetes filles (sense doble vora)"}},"header":{"section_main":"Capçalera de secció","style_rule":"Línia prima (minimalista)","style_bar":"Barra xamfranada","style_stepped":"Barra esglaonada 45°","fields":{"header_style":"Estil de capçalera","badge_entity":"Entitat insígnia dreta","negative":"Barra en negatiu"}},"tile":{"section_main":"Targeta compacta","section_sub_buttons":"Sub-botons i mini-indicadors","sub_buttons_hint":"Enganxa commutadors ràpids o indicadors secundaris a la part inferior de la targeta.","add_sub_button":"+ Afegir sub-botó","sub_default":"Sub","layout_horizontal":"Horitzontal (compacte)","layout_vertical":"Vertical (valor gran)","fields":{"layout":"Disposició"},"sub_fields":{"entity":"Entitat","label":"Etiqueta curta","icon":"Icona","show_state":"Mostrar valor d'estat","active_state":"Estat actiu personalitzat","tap_action":"Acció al tocar"}},"status":{"section_main":"Estat focal i progrés","section_action_box":"Caixa d'acció interactiva (opcional)","section_footer":"Entitats de metadades al peu","add_footer":"+ Afegir entitat al peu","fields":{"entity":"Entitat principal","label":"Subtítol / etiqueta focal","status_entity":"Entitat d'estat (insígnia)","status_default":"Text d'estat per defecte","action_header":"Capçalera caixa d'acció","action_text":"Text del botó d'acció (buit per amagar)","action_tap_action":"Acció en prémer el botó"}},"controls":{"section_main":"Disposició de la botonera","section_items":"Botons i commutadors","add_item":"+ Afegir control","default_label":"CMD","fields":{"columns":"Columnes (0 = automàtic)","compact":"Botons compactes","bordered":"Vora exterior del xassís"},"item_fields":{"entity":"Entitat (opcional)","label":"Etiqueta del botó","icon":"Icona","jp":"Micro-glif JP","show_state":"Mostrar estat","active_state":"Estat actiu personalitzat","tap_action":"Acció toc curt","hold_action":"Acció pulsació llarga"}},"panel":{"section_general":"Panell de telemetria","section_items":"Elements del panell","items_hint":"Combina barres numèriques, lectures de text/valor, flags d'estat i botons d'acció integrats.","archetype_ordnance":"Mil-Spec Ordnance (octogonal + DataMatrix)","archetype_manifest":"Thermal Logistics Manifest (etiqueta + barcode)","archetype_hex_matrix":"Swiss Hex Matrix (retícula 2/3 + memòria hex)","archetype_alert_legacy":"Alert Frame (heretat — usa Monochrome Status per a targetes noves)","fields":{"archetype":"Arquetip visual","status_entity":"Entitat d'estat a la capçalera","status_default":"Insígnia d'estat per defecte","hero_entity":"Entitat destacada (hero)","hero_label":"Etiqueta destacada"},"item":{"kind":"Tipus d'element","kind_bar":"Barra numèrica / gauge","kind_value":"Lectura / text (sense barra)","kind_flag":"Pastilla de flag d'estat","kind_action":"Botó d'acció integrat","add":"+ Afegir element","default_label":"ELEMENT"}}}},
-  "en": {"meta":{"frame_card_name":"4Xlabs Monochrome Frame","frame_card_description":"45-degree chamfered industrial chassis wrapper with stepped header, registration marks, rotating hex footer, and Code 128B barcode for any Home Assistant card.","header_card_name":"4Xlabs Monochrome Header","header_card_description":"Compact industrial section header and divider with sector code, optional live entity badge, and stepped or hairline styling.","tile_card_name":"4Xlabs Monochrome Tile","tile_card_description":"Compact single-entity card with optional thermal progress bar, interactive sub-buttons, and visual negative-inversion alert rules.","status_card_name":"4Xlabs Monochrome Status","status_card_description":"Focal status and alert frame with stepped 45-degree header, optional progress bar, dynamic state rules, interactive action button, and metadata footer.","controls_card_name":"4Xlabs Monochrome Controls","controls_card_description":"Chamfered monochrome button deck for switches, scripts, scenes, and quick actions with inverted active feedback.","panel_card_name":"4Xlabs Monochrome Panel","panel_card_description":"Domain-agnostic multi-entity telemetry panel (Ordnance, Manifest, Swiss Hex Matrix) with typed bars, values, flags, inline actions, and live DataMatrix/Code 128B."},"card":{"action_default_header":"ACTION","controls_empty":"Add controls in the visual editor.","invalid_frame_config":"A valid configuration object is required for mc-frame-card.","invalid_header_config":"A valid configuration object is required for mc-header-card.","invalid_tile_config":"A valid configuration object is required for mc-tile-card.","invalid_status_config":"A valid configuration object is required for mc-status-card.","invalid_controls_config":"A valid configuration object is required for mc-controls-card.","invalid_panel_config":"A valid configuration object is required for mc-panel-card."},"editor":{"common":{"section_aesthetics":"Aesthetics and ornaments","section_alerts":"Thresholds and formatting","section_interactions":"Interactions","chamfer_auto":"Automatic (by style)","chamfer_oct":"Octagonal (4 corners 45°)","chamfer_asym":"Asymmetric (top-right / bottom-left)","chamfer_asym_rev":"Reverse asymmetric (top-left / bottom-right)","chamfer_step":"Single top-right notch","chamfer_rect":"Straight (0px)","bar_style_ticks":"Thermal ticks","bar_style_solid":"Solid bar","json_array_error":"Must be a JSON array of card objects.","json_parse_error":"JSON error:","fields":{"title":"Title","name":"Name","code":"Technical code","subtitle":"Subtitle","subtitle_entity":"Live subtitle entity","entity":"Entity","secondary_entity":"Secondary entity","attribute":"Attribute (optional)","icon":"Icon","label":"Label","jp":"JP micro-glyph","jp_tag":"Japanese micro-glyph","jp_glyphs":"1980s Japanese micro-glyphs","decimals":"Decimals","unit":"Custom unit","min":"Min","max":"Max","show_bar":"Show progress bar","bar_style":"Bar style","alert_above":"Invert when >=","alert_below":"Invert when <=","alert_state":"Invert when state equals","invert_when_on":"Invert when active/on","chamfer":"45° chamfer style","chamfer_size":"Chamfer size (px)","hatch_band":"45° diagonal hatch strip","hatch_bands":"45° diagonal hatch bands","hex_dump":"Rotating hex byte array","datamatrix":"Live 2D DataMatrix SVG","barcode":"Adaptive Code 128B barcode","registration_marks":"Registration crosshairs (+)","negative_header":"Inverted header","signature":"4Xsample signature","tap_action":"Tap action","hold_action":"Hold action","show_state":"Show state","active_state":"Active state override"}},"rules":{"section_title":"Visual state rules","section_hint":"Evaluated top-to-bottom. Leave Entity empty to evaluate the card's status or main entity.","add":"+ Add rule","op_eq":"Equals (=)","op_neq":"Not equals (!=)","op_gt":"Greater than (>)","op_gte":"Greater or equal (>=)","op_lt":"Less than (<)","op_lte":"Less or equal (<=)","op_contains":"Contains text","op_truthy":"Is active / on","op_falsy":"Is inactive / off","fields":{"entity":"Entity (optional, defaults to card entity)","op":"Condition","value":"Compare value","label":"Display badge / label","invert":"Invert card (negative alert)","subtext":"Subtitle override","jp":"JP micro-glyph"}},"frame":{"section_chassis":"Monochrome chassis","section_children":"Cards inside chassis","style_stepped":"Stepped 45° (industrial chassis)","style_ordnance":"Mil-Spec Octagonal","style_manifest":"Asymmetric Thermal Label","fallback_hint":"Fallback editor outside Home Assistant (HA loads the native visual card picker).","fields":{"frame_style":"Chassis style","title":"Header title","code":"Module code","seamless_children":"Seamless child cards (no inner border)"}},"header":{"section_main":"Section header","style_rule":"Hairline rule (minimal)","style_bar":"Chamfered bar","style_stepped":"Stepped 45° bar","fields":{"header_style":"Header style","badge_entity":"Right badge entity","negative":"Inverted bar"}},"tile":{"section_main":"Compact tile","section_sub_buttons":"Sub-buttons and mini-indicators","sub_buttons_hint":"Attach quick toggles or secondary indicators to the bottom of the tile.","add_sub_button":"+ Add sub-button","sub_default":"Sub","layout_horizontal":"Horizontal (compact)","layout_vertical":"Vertical (large value)","fields":{"layout":"Layout"},"sub_fields":{"entity":"Entity","label":"Short label","icon":"Icon","show_state":"Show state value","active_state":"Active state override","tap_action":"Tap action"}},"status":{"section_main":"Focal status and progress","section_action_box":"Interactive action box (optional)","section_footer":"Footer metadata entities","add_footer":"+ Add footer entity","fields":{"entity":"Primary value entity","label":"Focal subtitle / label","status_entity":"Status badge entity","status_default":"Default badge text","action_header":"Action box header","action_text":"Action button text (leave empty to hide)","action_tap_action":"Action button tap behavior"}},"controls":{"section_main":"Control deck layout","section_items":"Buttons and toggles","add_item":"+ Add control","default_label":"CMD","fields":{"columns":"Columns (0 = auto-fit)","compact":"Compact buttons","bordered":"Outer chassis border"},"item_fields":{"entity":"Entity (optional)","label":"Button label","icon":"Icon","jp":"JP micro-glyph","show_state":"Show state","active_state":"Active state override","tap_action":"Tap action","hold_action":"Hold action"}},"panel":{"section_general":"Telemetry panel","section_items":"Panel items","items_hint":"Mix numeric bars, clean text/value readouts, status flags, and inline action buttons.","archetype_ordnance":"Mil-Spec Ordnance (octagonal + DataMatrix)","archetype_manifest":"Thermal Logistics Manifest (label + barcode)","archetype_hex_matrix":"Swiss Hex Matrix (2/3 grid + hex memory)","archetype_alert_legacy":"Alert Frame (legacy — use Monochrome Status for new cards)","fields":{"archetype":"Visual archetype","status_entity":"Header status entity","status_default":"Default status badge","hero_entity":"Highlight (hero) entity","hero_label":"Highlight label"},"item":{"kind":"Item type","kind_bar":"Numeric bar / gauge","kind_value":"Value / text readout (no bar)","kind_flag":"Status flag pill","kind_action":"Inline action button","add":"+ Add item","default_label":"ITEM"}}}}
+  "ca": {"meta":{"frame_card_name":"4Xlabs Monochrome Frame","frame_card_description":"Xassís embolcallant amb xamflans a 45°, capçalera esglaonada, marques de registre, peu hex rotatiu i codi de barres Code 128B per a qualsevol targeta de Home Assistant.","header_card_name":"4Xlabs Monochrome Header","header_card_description":"Capçalera i separador industrial de secció amb codi de sector, insígnia opcional d'entitat en viu i estil en línia, barra o esglaonat.","tile_card_name":"4Xlabs Monochrome Tile","tile_card_description":"Targeta compacta d'una entitat amb barra tèrmica opcional, sub-botons interactius i regles visuals d'inversió en negatiu.","status_card_name":"4Xlabs Monochrome Status","status_card_description":"Targeta d'estat focal i alerta amb capçalera esglaonada a 45°, barra de progrés opcional, regles d'estat dinàmiques, botó d'acció interactiu i peu de metadades.","controls_card_name":"4Xlabs Monochrome Controls","controls_card_description":"Botonera monocroma xamfranada per a commutadors, scripts, escenes i accions ràpides amb estat actiu en negatiu.","panel_card_name":"4Xlabs Monochrome Panel","panel_card_description":"Panell de telemetria multi-entitat agnòstic de domini (Ordnance, Manifest, Swiss Hex Matrix) amb barres, lectures, flags, accions integrades i DataMatrix/Code 128B."},"card":{"action_default_header":"ACCIÓ","controls_empty":"Afegeix controls des de l'editor visual.","invalid_frame_config":"Cal una configuració vàlida per a mc-frame-card.","invalid_header_config":"Cal una configuració vàlida per a mc-header-card.","invalid_tile_config":"Cal una configuració vàlida per a mc-tile-card.","invalid_status_config":"Cal una configuració vàlida per a mc-status-card.","invalid_controls_config":"Cal una configuració vàlida per a mc-controls-card.","invalid_panel_config":"Cal una configuració vàlida per a mc-panel-card.","empty_entity":"Sel·lecciona una entitat"},"editor":{"common":{"section_aesthetics":"Estètica i ornaments","section_alerts":"Llindars i format","section_interactions":"Interaccions","chamfer_auto":"Automàtic (segons estil)","chamfer_oct":"Octogonal (4 cantons 45°)","chamfer_asym":"Asimètric (dalt-dret / baix-esquerre)","chamfer_asym_rev":"Asimètric invers (dalt-esquerre / baix-dret)","chamfer_step":"Tall únic superior dret","chamfer_rect":"Recte (0px)","bar_style_ticks":"Tacs tèrmics","bar_style_solid":"Barra contínua","json_array_error":"Ha de ser un array JSON de targetes.","json_parse_error":"Error JSON:","fields":{"title":"Títol","name":"Nom","code":"Codi tècnic","subtitle":"Subtítol","subtitle_entity":"Entitat de subtítol en viu","entity":"Entitat","secondary_entity":"Entitat secundària","attribute":"Atribut (opcional)","icon":"Icona","label":"Etiqueta","jp":"Micro-glif JP","jp_tag":"Glif japonès","jp_glyphs":"Micro-glifs japonesos dels 80","decimals":"Decimals","unit":"Unitat personalitzada","min":"Mín","max":"Màx","show_bar":"Mostrar barra de progrés","bar_style":"Estil de barra","alert_above":"Invertir quan >=","alert_below":"Invertir quan <=","alert_state":"Invertir quan l'estat és igual a","invert_when_on":"Invertir quan està actiu/encès","chamfer":"Estil de xamflà 45°","chamfer_size":"Mida xamflà (px)","hatch_band":"Franja diagonal 45°","hatch_bands":"Bandes diagonals 45°","hex_dump":"Array de bytes hex rotatiu","datamatrix":"DataMatrix 2D SVG viu","barcode":"Codi de barres Code 128B adaptatiu","registration_marks":"Marques de registre (+)","negative_header":"Capçalera en negatiu","signature":"Signatura 4Xsample","tap_action":"Acció toc curt","hold_action":"Acció pulsació llarga","show_state":"Mostrar estat","active_state":"Estat actiu personalitzat","detall":"Nivell de detall"},"section_extra":"Dades i disposició","section_ornaments_advanced":"Ornaments (avançat)","detall_minimal":"Mínim (només llegibilitat)","detall_standard":"Estàndard (per defecte)","detall_full":"Complet (tots els ornaments)"},"rules":{"section_title":"Regles visuals d'estat","section_hint":"S'avaluen de dalt a baix. Deixa Entitat buida per avaluar l'entitat d'estat o principal de la targeta.","add":"+ Afegir regla","op_eq":"Igual a (=)","op_neq":"Diferent de (!=)","op_gt":"Major que (>)","op_gte":"Major o igual (>=)","op_lt":"Menor que (<)","op_lte":"Menor o igual (<=)","op_contains":"Conté el text","op_truthy":"Està actiu / encès","op_falsy":"Està inactiu / apagat","fields":{"entity":"Entitat (opcional, per defecte la de la targeta)","op":"Condició","value":"Valor a comparar","label":"Text de la insígnia / etiqueta","invert":"Invertir targeta (alerta en negatiu)","subtext":"Subtítol dinàmic","jp":"Micro-glif JP"}},"frame":{"section_chassis":"Xassís monocrom","section_children":"Targetes dins del xassís","style_stepped":"Esglaonat 45° (xassís industrial)","style_ordnance":"Mil-Spec Octogonal","style_manifest":"Etiqueta Tèrmica Asimètrica","fallback_hint":"Editor de reserva fora de Home Assistant (a HA es carrega el selector visual natiu de targetes).","fields":{"frame_style":"Estil de xassís","title":"Títol de capçalera","code":"Codi del mòdul","seamless_children":"Integrar targetes filles (sense doble vora)"}},"header":{"section_main":"Capçalera de secció","style_rule":"Línia prima (minimalista)","style_bar":"Barra xamfranada","style_stepped":"Barra esglaonada 45°","fields":{"header_style":"Estil de capçalera","badge_entity":"Entitat insígnia dreta","negative":"Barra en negatiu"}},"tile":{"section_main":"Targeta compacta","section_sub_buttons":"Sub-botons i mini-indicadors","sub_buttons_hint":"Enganxa commutadors ràpids o indicadors secundaris a la part inferior de la targeta.","add_sub_button":"+ Afegir sub-botó","sub_default":"Sub","layout_horizontal":"Horitzontal (compacte)","layout_vertical":"Vertical (valor gran)","fields":{"layout":"Disposició","name":"Etiqueta"},"sub_fields":{"entity":"Entitat","label":"Etiqueta curta","icon":"Icona","show_state":"Mostrar valor d'estat","active_state":"Estat actiu personalitzat","tap_action":"Acció al tocar"},"choice_hint":"Per a un estat amb icona i disposició compacta, usa Tile. Per a una mesura amb barra i alertes, usa Status."},"status":{"section_main":"Estat focal i progrés","section_action_box":"Caixa d'acció interactiva (opcional)","section_footer":"Entitats de metadades al peu","add_footer":"+ Afegir entitat al peu","fields":{"entity":"Entitat principal","label":"Subtítol / etiqueta focal","status_entity":"Entitat d'estat (insígnia)","status_default":"Text d'estat per defecte","action_header":"Capçalera caixa d'acció","action_text":"Text del botó d'acció (buit per amagar)","action_tap_action":"Acció en prémer el botó"},"choice_hint":"Per a una mesura amb barra i alertes, usa Status. Per a un estat amb icona i disposició compacta, usa Tile."},"controls":{"section_main":"Disposició de la botonera","section_items":"Botons i commutadors","add_item":"+ Afegir control","default_label":"CMD","fields":{"columns":"Columnes (0 = automàtic)","compact":"Botons compactes","bordered":"Vora exterior del xassís"},"item_fields":{"entity":"Entitat (opcional)","label":"Etiqueta del botó","icon":"Icona","jp":"Micro-glif JP","show_state":"Mostrar estat","active_state":"Estat actiu personalitzat","tap_action":"Acció toc curt","hold_action":"Acció pulsació llarga"}},"panel":{"section_general":"Panell de telemetria","section_items":"Elements del panell","items_hint":"Combina barres numèriques, lectures de text/valor, flags d'estat i botons d'acció integrats.","archetype_ordnance":"Mil-Spec Ordnance (octogonal + DataMatrix)","archetype_manifest":"Thermal Logistics Manifest (etiqueta + barcode)","archetype_hex_matrix":"Swiss Hex Matrix (retícula 2/3 + memòria hex)","archetype_alert_legacy":"Alert Frame (heretat — usa Monochrome Status per a targetes noves)","fields":{"archetype":"Arquetip visual","status_entity":"Entitat d'estat a la capçalera","status_default":"Insígnia d'estat per defecte","hero_entity":"Entitat destacada (hero)","hero_label":"Etiqueta destacada"},"item":{"kind":"Tipus d'element","kind_bar":"Barra numèrica / gauge","kind_value":"Lectura / text (sense barra)","kind_flag":"Pastilla de flag d'estat","kind_action":"Botó d'acció integrat","add":"+ Afegir element","default_label":"ELEMENT"}}}},
+  "en": {"meta":{"frame_card_name":"4Xlabs Monochrome Frame","frame_card_description":"45-degree chamfered industrial chassis wrapper with stepped header, registration marks, rotating hex footer, and Code 128B barcode for any Home Assistant card.","header_card_name":"4Xlabs Monochrome Header","header_card_description":"Compact industrial section header and divider with sector code, optional live entity badge, and stepped or hairline styling.","tile_card_name":"4Xlabs Monochrome Tile","tile_card_description":"Compact single-entity card with optional thermal progress bar, interactive sub-buttons, and visual negative-inversion alert rules.","status_card_name":"4Xlabs Monochrome Status","status_card_description":"Focal status and alert frame with stepped 45-degree header, optional progress bar, dynamic state rules, interactive action button, and metadata footer.","controls_card_name":"4Xlabs Monochrome Controls","controls_card_description":"Chamfered monochrome button deck for switches, scripts, scenes, and quick actions with inverted active feedback.","panel_card_name":"4Xlabs Monochrome Panel","panel_card_description":"Domain-agnostic multi-entity telemetry panel (Ordnance, Manifest, Swiss Hex Matrix) with typed bars, values, flags, inline actions, and live DataMatrix/Code 128B."},"card":{"action_default_header":"ACTION","controls_empty":"Add controls in the visual editor.","invalid_frame_config":"A valid configuration object is required for mc-frame-card.","invalid_header_config":"A valid configuration object is required for mc-header-card.","invalid_tile_config":"A valid configuration object is required for mc-tile-card.","invalid_status_config":"A valid configuration object is required for mc-status-card.","invalid_controls_config":"A valid configuration object is required for mc-controls-card.","invalid_panel_config":"A valid configuration object is required for mc-panel-card.","empty_entity":"Select an entity"},"editor":{"common":{"section_aesthetics":"Aesthetics and ornaments","section_alerts":"Thresholds and formatting","section_interactions":"Interactions","chamfer_auto":"Automatic (by style)","chamfer_oct":"Octagonal (4 corners 45°)","chamfer_asym":"Asymmetric (top-right / bottom-left)","chamfer_asym_rev":"Reverse asymmetric (top-left / bottom-right)","chamfer_step":"Single top-right notch","chamfer_rect":"Straight (0px)","bar_style_ticks":"Thermal ticks","bar_style_solid":"Solid bar","json_array_error":"Must be a JSON array of card objects.","json_parse_error":"JSON error:","fields":{"title":"Title","name":"Name","code":"Technical code","subtitle":"Subtitle","subtitle_entity":"Live subtitle entity","entity":"Entity","secondary_entity":"Secondary entity","attribute":"Attribute (optional)","icon":"Icon","label":"Label","jp":"JP micro-glyph","jp_tag":"Japanese micro-glyph","jp_glyphs":"1980s Japanese micro-glyphs","decimals":"Decimals","unit":"Custom unit","min":"Min","max":"Max","show_bar":"Show progress bar","bar_style":"Bar style","alert_above":"Invert when >=","alert_below":"Invert when <=","alert_state":"Invert when state equals","invert_when_on":"Invert when active/on","chamfer":"45° chamfer style","chamfer_size":"Chamfer size (px)","hatch_band":"45° diagonal hatch strip","hatch_bands":"45° diagonal hatch bands","hex_dump":"Rotating hex byte array","datamatrix":"Live 2D DataMatrix SVG","barcode":"Adaptive Code 128B barcode","registration_marks":"Registration crosshairs (+)","negative_header":"Inverted header","signature":"4Xsample signature","tap_action":"Tap action","hold_action":"Hold action","show_state":"Show state","active_state":"Active state override","detall":"Detail level"},"section_extra":"Data and layout","section_ornaments_advanced":"Ornaments (advanced)","detall_minimal":"Minimal (legibility only)","detall_standard":"Standard (default)","detall_full":"Full (all ornaments)"},"rules":{"section_title":"Visual state rules","section_hint":"Evaluated top-to-bottom. Leave Entity empty to evaluate the card's status or main entity.","add":"+ Add rule","op_eq":"Equals (=)","op_neq":"Not equals (!=)","op_gt":"Greater than (>)","op_gte":"Greater or equal (>=)","op_lt":"Less than (<)","op_lte":"Less or equal (<=)","op_contains":"Contains text","op_truthy":"Is active / on","op_falsy":"Is inactive / off","fields":{"entity":"Entity (optional, defaults to card entity)","op":"Condition","value":"Compare value","label":"Display badge / label","invert":"Invert card (negative alert)","subtext":"Subtitle override","jp":"JP micro-glyph"}},"frame":{"section_chassis":"Monochrome chassis","section_children":"Cards inside chassis","style_stepped":"Stepped 45° (industrial chassis)","style_ordnance":"Mil-Spec Octagonal","style_manifest":"Asymmetric Thermal Label","fallback_hint":"Fallback editor outside Home Assistant (HA loads the native visual card picker).","fields":{"frame_style":"Chassis style","title":"Header title","code":"Module code","seamless_children":"Seamless child cards (no inner border)"}},"header":{"section_main":"Section header","style_rule":"Hairline rule (minimal)","style_bar":"Chamfered bar","style_stepped":"Stepped 45° bar","fields":{"header_style":"Header style","badge_entity":"Right badge entity","negative":"Inverted bar"}},"tile":{"section_main":"Compact tile","section_sub_buttons":"Sub-buttons and mini-indicators","sub_buttons_hint":"Attach quick toggles or secondary indicators to the bottom of the tile.","add_sub_button":"+ Add sub-button","sub_default":"Sub","layout_horizontal":"Horizontal (compact)","layout_vertical":"Vertical (large value)","fields":{"layout":"Layout","name":"Label"},"sub_fields":{"entity":"Entity","label":"Short label","icon":"Icon","show_state":"Show state value","active_state":"Active state override","tap_action":"Tap action"},"choice_hint":"For a state with an icon and compact layout, use Tile. For a measurement with a bar and alerts, use Status."},"status":{"section_main":"Focal status and progress","section_action_box":"Interactive action box (optional)","section_footer":"Footer metadata entities","add_footer":"+ Add footer entity","fields":{"entity":"Primary value entity","label":"Focal subtitle / label","status_entity":"Status badge entity","status_default":"Default badge text","action_header":"Action box header","action_text":"Action button text (leave empty to hide)","action_tap_action":"Action button tap behavior"},"choice_hint":"For a measurement with a bar and alerts, use Status. For a state with an icon and compact layout, use Tile."},"controls":{"section_main":"Control deck layout","section_items":"Buttons and toggles","add_item":"+ Add control","default_label":"CMD","fields":{"columns":"Columns (0 = auto-fit)","compact":"Compact buttons","bordered":"Outer chassis border"},"item_fields":{"entity":"Entity (optional)","label":"Button label","icon":"Icon","jp":"JP micro-glyph","show_state":"Show state","active_state":"Active state override","tap_action":"Tap action","hold_action":"Hold action"}},"panel":{"section_general":"Telemetry panel","section_items":"Panel items","items_hint":"Mix numeric bars, clean text/value readouts, status flags, and inline action buttons.","archetype_ordnance":"Mil-Spec Ordnance (octagonal + DataMatrix)","archetype_manifest":"Thermal Logistics Manifest (label + barcode)","archetype_hex_matrix":"Swiss Hex Matrix (2/3 grid + hex memory)","archetype_alert_legacy":"Alert Frame (legacy — use Monochrome Status for new cards)","fields":{"archetype":"Visual archetype","status_entity":"Header status entity","status_default":"Default status badge","hero_entity":"Highlight (hero) entity","hero_label":"Highlight label"},"item":{"kind":"Item type","kind_bar":"Numeric bar / gauge","kind_value":"Value / text readout (no bar)","kind_flag":"Status flag pill","kind_action":"Inline action button","add":"+ Add item","default_label":"ITEM"}}}}
 };
 
 const DEFAULT_LANGUAGE = "en";
@@ -386,6 +386,19 @@ function readEntityDisplay(hass, entityId, options = {}) {
   };
 }
 
+/**
+ * Accepta les dues claus històriques de regles visuals: `rules` (tile i panel)
+ * i `status_rules` (status i panel). Retorna una còpia amb les dues claus
+ * sincronitzades quan només n'hi ha una.
+ */
+function withRuleAliases(config) {
+  if (!config || typeof config !== "object") return config;
+  const out = { ...config };
+  if (Array.isArray(out.rules) && out.status_rules === undefined) out.status_rules = out.rules;
+  if (Array.isArray(out.status_rules) && out.rules === undefined) out.rules = out.status_rules;
+  return out;
+}
+
 function evaluateRule(hass, rule, fallbackEntityId = null) {
   if (!rule || typeof rule !== "object") return false;
   const entityId = rule.entity || fallbackEntityId;
@@ -535,6 +548,109 @@ function resolveGenericStatus(hass, config = {}) {
     icon: null,
     matchedRule: false,
   };
+}
+
+// --- core/detail.js ---
+/**
+ * Nivell de detall compartit (`detall`: minimal / standard / full).
+ *
+ * El nivell governa NOMÉS els ornaments d'una targeta (bytes hex, bandes
+ * diagonals, micro-glifs, signatura, xamflà, DataMatrix, codi de barres i
+ * marques de registre). Mai no toca la retícula, els tokens de color, la
+ * tipografia, la jerarquia títol/valor/estat ni la regla de traç.
+ *
+ * Retrocompatibilitat: si `detall` no hi és o val `standard`, no s'aplica cap
+ * canvi i la targeta es comporta exactament com abans.
+ */
+
+const DETAIL_LEVELS = Object.freeze(["minimal", "standard", "full"]);
+
+const DETAIL_PRESETS = Object.freeze({
+  minimal: Object.freeze({
+    hex_dump: false,
+    hatch_bands: false,
+    hatch_band: false,
+    jp_glyphs: false,
+    signature: false,
+    chamfer: "rect",
+    datamatrix: false,
+    barcode: false,
+    registration_marks: false,
+  }),
+  standard: Object.freeze({}),
+  full: Object.freeze({
+    hex_dump: true,
+    hatch_bands: true,
+    hatch_band: true,
+    jp_glyphs: true,
+    signature: true,
+    datamatrix: true,
+    barcode: true,
+    registration_marks: true,
+  }),
+});
+
+/**
+ * Mapa únic d'ornaments que entén cada targeta. Aquí és on viu el "mapa de
+ * booleans per targeta" per no repetir sis vegades les mateixes claus.
+ */
+const CARD_ORNAMENTS = Object.freeze({
+  "mc-tile-card": Object.freeze({ hatch_band: true, jp_glyphs: true, chamfer: true }),
+  "mc-status-card": Object.freeze({
+    hatch_bands: true,
+    registration_marks: true,
+    hex_dump: true,
+    jp_glyphs: true,
+    signature: true,
+  }),
+  "mc-header-card": Object.freeze({ hatch_band: true, jp_glyphs: true, chamfer: true }),
+  "mc-controls-card": Object.freeze({ hatch_bands: true, jp_glyphs: true, chamfer: true }),
+  "mc-frame-card": Object.freeze({
+    chamfer: true,
+    hatch_bands: true,
+    hex_dump: true,
+    barcode: true,
+    registration_marks: true,
+    signature: true,
+    jp_glyphs: true,
+  }),
+  "mc-panel-card": Object.freeze({
+    chamfer: true,
+    hatch_bands: true,
+    hex_dump: true,
+    datamatrix: true,
+    barcode: true,
+    jp_glyphs: true,
+    signature: true,
+    registration_marks: true,
+  }),
+});
+
+/**
+ * Aplica el preset `detall` sobre la configuració ja fusionada amb els valors
+ * per defecte. Un ornament escrit explícitament pel usuari (present a
+ * `rawConfig`) sempre guanya: és l'override dels toggles avançats.
+ *
+ * @param {string} cardId  Tipus de targeta (p. ex. "mc-tile-card").
+ * @param {object} rawConfig  Configuració original rebuda a setConfig.
+ * @param {object} mergedConfig  Configuració amb els valors per defecte.
+ * @returns {object} La mateixa `mergedConfig`, amb els ornaments resolts.
+ */
+function applyDetailPreset(cardId, rawConfig, mergedConfig) {
+  const level = rawConfig?.detall;
+  const preset = DETAIL_PRESETS[level];
+  if (!preset || level === "standard") return mergedConfig;
+  const accepted = CARD_ORNAMENTS[cardId] || {};
+  for (const [key, value] of Object.entries(preset)) {
+    if (!accepted[key]) continue;
+    if (rawConfig && rawConfig[key] !== undefined) continue;
+    mergedConfig[key] = value;
+  }
+  return mergedConfig;
+}
+
+function isValidDetail(value) {
+  return DETAIL_LEVELS.includes(value);
 }
 
 // --- core/graphics.js ---
@@ -1104,6 +1220,25 @@ function buildBarStyleOptions(hass) {
     { value: "ticks", label: t(hass, "editor.common.bar_style_ticks") },
     { value: "solid", label: t(hass, "editor.common.bar_style_solid") },
   ];
+}
+
+/**
+ * Camp `detall` compartit per a tots els editors. Sempre va primer.
+ */
+function buildDetailField(hass) {
+  return {
+    name: "detall",
+    selector: {
+      select: {
+        mode: "dropdown",
+        options: [
+          { value: "minimal", label: t(hass, "editor.common.detall_minimal") },
+          { value: "standard", label: t(hass, "editor.common.detall_standard") },
+          { value: "full", label: t(hass, "editor.common.detall_full") },
+        ],
+      },
+    },
+  };
 }
 
 function buildRuleOperatorOptions(hass) {
@@ -1744,12 +1879,13 @@ class McFrameCard extends HTMLElement {
     if (!config || typeof config !== "object") {
       throw new Error(t(this._hass, "card.invalid_frame_config"));
     }
-    this._config = {
+    this._config = applyDetailPreset("mc-frame-card", config, {
       frame_style: "stepped",
       chamfer: "auto",
       title: "MODULE",
       code: "MOD.01",
       jp_tag: "",
+      jp_glyphs: true,
       negative_header: true,
       hatch_bands: true,
       hex_dump: true,
@@ -1760,7 +1896,7 @@ class McFrameCard extends HTMLElement {
       hex_entities: [],
       cards: config.cards || (config.card ? [config.card] : []),
       ...config,
-    };
+    });
     this._renderChrome();
     this._syncChildren();
   }
@@ -1811,11 +1947,12 @@ class McFrameCard extends HTMLElement {
     const c = this._config;
     const chamfer = getChamferPolygons(this._resolveChamfer(), c.chamfer_size || 14);
     const xSvg = generateCrosshairSvg(9);
-    const jp = c.jp_tag ? ` // ${escapeHtml(c.jp_tag)}` : "";
+    const jpOn = c.jp_glyphs !== false;
+    const jp = jpOn && c.jp_tag ? ` // ${escapeHtml(c.jp_tag)}` : "";
 
     let headerHtml = "";
     if (c.frame_style === "stepped") {
-      headerHtml = renderSteppedHeaderHtml({ title: c.title, code: c.code || "", jpTag: c.jp_tag || "" });
+      headerHtml = renderSteppedHeaderHtml({ title: c.title, code: c.code || "", jpTag: jpOn ? (c.jp_tag || "") : "" });
     } else {
       headerHtml = `
         <div class="fr-head ${c.negative_header ? "neg" : ""}">
@@ -1963,9 +2100,10 @@ const HEADER_CSS = `
     white-space: nowrap;
   }
   .hd-rule-sub {
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 0.1em;
-    color: var(--dim);
+    color: var(--txt);
+    opacity: 0.82;
     margin-top: 2px;
     text-transform: uppercase;
   }
@@ -1985,7 +2123,7 @@ const HEADER_CSS = `
     display: inline-block;
     background: var(--ink);
     color: var(--inv);
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 900;
     padding: 2px 7px;
     letter-spacing: 0.08em;
@@ -2023,8 +2161,9 @@ const HEADER_CSS = `
     align-items: center;
     gap: 8px;
     padding: 0 4px 2px 4px;
-    font-size: 8.5px;
-    color: var(--dim);
+    font-size: 10px;
+    color: var(--txt);
+    opacity: 0.8;
     letter-spacing: 0.08em;
   }
 `;
@@ -2063,7 +2202,7 @@ class McHeaderCard extends HTMLElement {
     if (!config || typeof config !== "object") {
       throw new Error(t(this._hass, "card.invalid_header_config"));
     }
-    this._config = {
+    this._config = applyDetailPreset("mc-header-card", config, {
       header_style: "rule",
       title: "SECTOR 01",
       code: "",
@@ -2072,12 +2211,13 @@ class McHeaderCard extends HTMLElement {
       badge_entity: "",
       icon: "",
       jp_tag: "",
+      jp_glyphs: true,
       negative: false,
       hatch_band: false,
       chamfer: "step",
       tap_action: { action: "none" },
       ...config,
-    };
+    });
     this._render();
   }
 
@@ -2114,7 +2254,8 @@ class McHeaderCard extends HTMLElement {
     const subtitle = [c.subtitle, subInfo?.isAvailable ? subInfo.formatted : ""].filter(Boolean).join(" // ");
     const badgeInfo = c.badge_entity ? readEntityDisplay(this._hass, c.badge_entity) : null;
     const badgeHtml = badgeInfo?.isAvailable ? `<span class="hd-badge">${escapeHtml(badgeInfo.formatted.toUpperCase())}</span>` : "";
-    const codeText = [c.code, c.jp_tag].filter(Boolean).join(" // ");
+    const jpOn = c.jp_glyphs !== false;
+    const codeText = [c.code, jpOn ? c.jp_tag : ""].filter(Boolean).join(" // ");
     const iconHtml = renderIconHtml(c.icon, 16);
     const hatchHtml = c.hatch_band ? `<div class="mc-hatch" style="height:5px;margin-top:4px;"></div>` : "";
     const hasTap = c.tap_action && c.tap_action.action !== "none";
@@ -2123,7 +2264,7 @@ class McHeaderCard extends HTMLElement {
     if (c.header_style === "stepped") {
       body = `
         <div class="hd-root ${hasTap ? "clickable" : ""}">
-          ${renderSteppedHeaderHtml({ title: c.title, code: c.code || "", jpTag: c.jp_tag || "" })}
+          ${renderSteppedHeaderHtml({ title: c.title, code: c.code || "", jpTag: jpOn ? (c.jp_tag || "") : "" })}
           ${subtitle || badgeHtml ? `<div class="hd-step-meta"><span>${escapeHtml(subtitle)}</span>${badgeHtml}</div>` : ""}
           ${hatchHtml}
         </div>
@@ -2278,7 +2419,7 @@ const TILE_CSS = `
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--dim);
+    color: var(--txt);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -2295,12 +2436,23 @@ const TILE_CSS = `
     font-size: 24px;
   }
   .tl-sub {
-    font-size: 9px;
-    color: var(--dim);
+    font-size: 10px;
+    color: var(--txt);
+    opacity: 0.82;
     letter-spacing: 0.06em;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .tl-empty {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--txt);
+    opacity: 0.75;
+    text-align: center;
+    padding: 8px 0;
   }
   .tl-bar {
     height: 5px;
@@ -2329,7 +2481,7 @@ const TILE_CSS = `
     background: var(--paper);
     color: var(--txt);
     font-family: var(--mono);
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.06em;
     padding: 3px 7px;
@@ -2394,7 +2546,7 @@ class McTileCard extends HTMLElement {
     if (!config || typeof config !== "object") {
       throw new Error(t(this._hass, "card.invalid_tile_config"));
     }
-    this._config = {
+    const merged = {
       entity: "",
       name: "",
       code: "",
@@ -2421,8 +2573,9 @@ class McTileCard extends HTMLElement {
       rules: [],
       tap_action: { action: "more-info" },
       hold_action: { action: "none" },
-      ...config,
+      ...withRuleAliases(config),
     };
+    this._config = applyDetailPreset("mc-tile-card", config, merged);
     this._render();
   }
 
@@ -2467,7 +2620,8 @@ class McTileCard extends HTMLElement {
     const displayValue = ruleRes.matched && ruleRes.label ? ruleRes.label : main.formatted;
     const secInfo = c.secondary_entity ? readEntityDisplay(this._hass, c.secondary_entity) : null;
     const subParts = [c.subtitle, ruleRes.subtext, secInfo?.isAvailable ? secInfo.formatted : ""].filter(Boolean);
-    const kicker = [c.code, ruleRes.jp || c.jp_tag].filter(Boolean).join(" // ");
+    const jpOn = c.jp_glyphs !== false;
+    const kicker = [c.code, jpOn ? (ruleRes.jp || c.jp_tag) : ""].filter(Boolean).join(" // ");
 
     const min = Number.isFinite(Number(c.min)) ? Number(c.min) : 0;
     const max = Number.isFinite(Number(c.max)) ? Number(c.max) : 100;
@@ -2498,6 +2652,7 @@ class McTileCard extends HTMLElement {
     const iconHtml = c.icon ? `<span class="tl-icon">${renderIconHtml(c.icon, 18)}</span>` : "";
     const hasTap = c.tap_action && c.tap_action.action !== "none";
     const hasHold = c.hold_action && c.hold_action.action !== "none";
+    const isEmpty = !c.entity && !c.secondary_entity && !subButtons.length;
 
     if (this._unbind) {
       this._unbind();
@@ -2508,6 +2663,7 @@ class McTileCard extends HTMLElement {
       <style>${TILE_CSS}</style>
       <div class="mc-shell ${!hasTap && !hasHold ? "no-pointer" : ""}" style="clip-path:${ch.outer};padding:${ch.borderWidth};">
         <div class="mc-inner tl-inner ${isInverted ? "inv" : ""}" style="clip-path:${ch.inner};">
+          ${isEmpty ? `<div class="tl-empty">${escapeHtml(t(this._hass, "card.empty_entity"))}</div>` : `
           ${c.hatch_band ? `<div class="mc-hatch" style="height:5px;"></div>` : ""}
           ${kicker ? `<div class="tl-top"><span class="tl-kicker">${escapeHtml(kicker)}</span></div>` : ""}
           <div class="tl-row ${c.layout === "vertical" ? "vertical" : ""}">
@@ -2521,7 +2677,7 @@ class McTileCard extends HTMLElement {
             <div class="tl-val">${escapeHtml(displayValue)}</div>
           </div>
           ${barHtml}
-          ${subHtml}
+          ${subHtml}`}
         </div>
       </div>
     `;
@@ -2632,10 +2788,20 @@ const STATUS_CSS = `
     background: var(--ink);
     color: var(--inv);
     padding: 3px 12px;
-    font-size: 9.5px;
+    font-size: 10px;
     font-weight: 900;
     letter-spacing: 0.14em;
     margin-bottom: 10px;
+  }
+  .st-empty {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--txt);
+    opacity: 0.75;
+    text-align: center;
+    padding: 28px 8px;
   }
   .st-focal-row {
     display: flex;
@@ -2781,7 +2947,7 @@ class McStatusCard extends HTMLElement {
     if (!config || typeof config !== "object") {
       throw new Error(t(this._hass, "card.invalid_status_config"));
     }
-    this._config = {
+    this._config = applyDetailPreset("mc-status-card", config, {
       title: "SYSTEM STATUS",
       code: "STS.01",
       entity: "",
@@ -2812,8 +2978,8 @@ class McStatusCard extends HTMLElement {
       signature: true,
       tap_action: { action: "more-info" },
       hold_action: { action: "none" },
-      ...config,
-    };
+      ...withRuleAliases(config),
+    });
     this._render();
   }
 
@@ -2914,6 +3080,7 @@ class McStatusCard extends HTMLElement {
 
     const hasTap = c.tap_action && c.tap_action.action !== "none";
     const hasHold = c.hold_action && c.hold_action.action !== "none";
+    const isEmpty = !c.entity && !c.status_entity && !c.action_text && !footerItems.length;
 
     if (this._unbind) {
       this._unbind();
@@ -2928,6 +3095,7 @@ class McStatusCard extends HTMLElement {
           <div class="st-frame">
             ${renderSteppedHeaderHtml({ title: c.title, code: c.code || "", jpTag: c.jp_glyphs ? (c.jp_tag || "") : "" })}
             ${c.hatch_bands !== false ? `<div class="mc-hatch" style="height:8px;margin-bottom:8px;"></div>` : ""}
+            ${isEmpty ? `<div class="st-empty">${escapeHtml(t(this._hass, "card.empty_entity"))}</div>` : `
 
             <div class="st-stage-outer">
               <div class="st-stage-inner ${stageInverted ? "inv" : ""}">
@@ -2965,7 +3133,7 @@ class McStatusCard extends HTMLElement {
                 ${c.hex_dump !== false ? `<span data-st-hex>HEX ${tele.bytes.slice(0, 4).join(" ")} · CHK:${tele.checksum}</span>` : `<span>${escapeHtml(c.code || c.title)}</span>`}
                 ${c.signature !== false ? generateSignatureSvg(62) : `<span>${escapeHtml(c.code || "")}</span>`}
               </div>
-            ` : ""}
+            ` : ""}`}
           </div>
         </div>
       </div>
@@ -3072,16 +3240,16 @@ const CONTROLS_CSS = `
     white-space: nowrap;
   }
   .ct-btn-state {
-    font-size: 8.5px;
-    opacity: 0.78;
+    font-size: 10px;
+    opacity: 0.85;
     margin-top: 1px;
     letter-spacing: 0.06em;
   }
   .ct-btn-right {
-    font-size: 8px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    opacity: 0.82;
+    opacity: 0.85;
     flex-shrink: 0;
   }
   .ct-dot {
@@ -3143,7 +3311,7 @@ class McControlsCard extends HTMLElement {
     if (!config || typeof config !== "object") {
       throw new Error(t(this._hass, "card.invalid_controls_config"));
     }
-    this._config = {
+    this._config = applyDetailPreset("mc-controls-card", config, {
       title: "",
       code: "",
       columns: 2,
@@ -3155,7 +3323,7 @@ class McControlsCard extends HTMLElement {
       jp_glyphs: false,
       controls: [],
       ...config,
-    };
+    });
     this._render();
   }
 
@@ -3272,6 +3440,7 @@ const PANEL_CSS = `
   ${SHARED_THEME_CSS}
   /* Shared typography helpers */
   .kicker { font-size: 8px; letter-spacing: 0.14em; color: var(--dim); text-transform: uppercase; }
+  .pn-empty { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--txt); opacity: 0.75; text-align: center; padding: 18px 10px; }
   .title-sans { font-family: var(--sans); font-weight: 900; letter-spacing: 0.05em; line-height: 1.02; }
   .title-mono { font-family: var(--mono); font-weight: 900; letter-spacing: 0.07em; line-height: 1.05; }
   .badge-chamfer {
@@ -3340,7 +3509,7 @@ const PANEL_CSS = `
     color: var(--inv);
     border-color: var(--ink);
   }
-  .ord-cell-top { display: flex; justify-content: space-between; font-size: 8px; color: var(--dim); letter-spacing: 0.08em; margin-bottom: 2px; }
+  .ord-cell-top { display: flex; justify-content: space-between; font-size: 10px; color: var(--txt); letter-spacing: 0.08em; margin-bottom: 2px; }
   .ord-cell.alert .ord-cell-top, .ord-cell.alert .ord-cell-sub { color: var(--inv); opacity: 0.85; }
   .ord-cell-val { font-size: 17px; font-weight: 900; color: var(--ink); line-height: 1.05; }
   .ord-cell.alert .ord-cell-val { color: var(--inv); }
@@ -3348,7 +3517,7 @@ const PANEL_CSS = `
   .ord-bar-fill { height: 100%; background: var(--ink); }
   .ord-cell.alert .ord-bar { background: color-mix(in srgb, var(--inv) 30%, transparent); }
   .ord-cell.alert .ord-bar-fill { background: var(--inv); }
-  .ord-cell-sub { font-size: 8.5px; color: var(--txt); display: flex; justify-content: space-between; }
+  .ord-cell-sub { font-size: 10px; color: var(--txt); display: flex; justify-content: space-between; }
   .ord-foot {
     display: flex;
     justify-content: space-between;
@@ -3461,7 +3630,7 @@ const PANEL_CSS = `
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: 9.5px;
+    font-size: 10px;
     margin-bottom: 3px;
   }
   .sw-right {
@@ -3689,7 +3858,7 @@ class McPanelCard extends HTMLElement {
       status_default: "NOMINAL",
       status_rules: [],
       items: [],
-      tap_action: { action: "none" },
+      tap_action: { action: "more-info" },
       hold_action: { action: "none" },
     };
   }
@@ -3698,7 +3867,7 @@ class McPanelCard extends HTMLElement {
     if (!config || typeof config !== "object") {
       throw new Error(t(this._hass, "card.invalid_panel_config"));
     }
-    this._config = {
+    this._config = applyDetailPreset("mc-panel-card", config, {
       archetype: "ordnance",
       chamfer: "auto",
       title: "TELEMETRY",
@@ -3718,10 +3887,10 @@ class McPanelCard extends HTMLElement {
       items: null,
       metrics: [],
       flags: [],
-      tap_action: { action: "none" },
+      tap_action: { action: "more-info" },
       hold_action: { action: "none" },
-      ...config,
-    };
+      ...withRuleAliases(config),
+    });
     this._render();
   }
 
@@ -4174,20 +4343,29 @@ class McPanelCard extends HTMLElement {
     const chamfer = getChamferPolygons(this._resolveChamfer(), this._config.chamfer_size || 14);
 
     let markup = "";
-    switch (this._config.archetype) {
-      case "manifest":
-        markup = this._renderManifest(model, chamfer);
-        break;
-      case "hex-matrix":
-        markup = this._renderHexMatrix(model, chamfer);
-        break;
-      case "alert":
-        markup = this._renderAlertFrame(model);
-        break;
-      case "ordnance":
-      default:
-        markup = this._renderOrdnance(model, chamfer);
-        break;
+    const isEmpty = !this._config.hero_entity
+      && !this._config.status_entity
+      && !model.metrics.length
+      && !model.flags.length
+      && !model.actions.length;
+    if (isEmpty) {
+      markup = `<div class="mc-shell no-pointer" style="background:transparent;"><div class="mc-inner pn-empty">${escapeHtml(t(this._hass, "card.empty_entity"))}</div></div>`;
+    } else {
+      switch (this._config.archetype) {
+        case "manifest":
+          markup = this._renderManifest(model, chamfer);
+          break;
+        case "hex-matrix":
+          markup = this._renderHexMatrix(model, chamfer);
+          break;
+        case "alert":
+          markup = this._renderAlertFrame(model);
+          break;
+        case "ordnance":
+        default:
+          markup = this._renderOrdnance(model, chamfer);
+          break;
+      }
     }
 
     if (this._unbindPointer) {
@@ -4231,6 +4409,7 @@ function buildFrameEditorSchema(hass, data) {
     { name: "chamfer", selector: { select: { mode: "dropdown", options: buildChamferOptions(hass, true) } } },
     { name: "hatch_bands", selector: { boolean: {} } },
     { name: "hex_dump", selector: { boolean: {} } },
+    { name: "jp_glyphs", selector: { boolean: {} } },
     { name: "barcode", selector: { boolean: {} } },
     { name: "signature", selector: { boolean: {} } },
     { name: "seamless_children", selector: { boolean: {} } },
@@ -4242,6 +4421,7 @@ function buildFrameEditorSchema(hass, data) {
   }
 
   return [
+    buildDetailField(hass),
     {
       name: "frame_style",
       selector: {
@@ -4255,19 +4435,26 @@ function buildFrameEditorSchema(hass, data) {
         },
       },
     },
+    { name: "title", selector: { text: {} } },
     {
-      type: "grid",
-      name: "",
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_extra"),
       schema: [
-        { name: "title", selector: { text: {} } },
-        { name: "code", selector: { text: {} } },
-        { name: "jp_tag", selector: { text: {} } },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "code", selector: { text: {} } },
+            { name: "jp_tag", selector: { text: {} } },
+          ],
+        },
       ],
     },
     {
       type: "expandable",
       flatten: true,
-      title: t(hass, "editor.common.section_aesthetics"),
+      title: t(hass, "editor.common.section_ornaments_advanced"),
       schema: [{ type: "grid", name: "", schema: aesthetics }],
     },
   ];
@@ -4283,7 +4470,7 @@ class McFrameCardEditor extends McBaseCardEditor {
   }
 
   _normalizeConfig(config) {
-    return { cards: [], ...config };
+    return { detall: "standard", cards: [], ...config };
   }
 
   set hass(hass) {
@@ -4422,6 +4609,7 @@ function buildHeaderSchema(hass, data) {
   const style = data?.header_style || "rule";
   const aesthetics = [
     { name: "jp_tag", selector: { text: {} } },
+    { name: "jp_glyphs", selector: { boolean: {} } },
     { name: "hatch_band", selector: { boolean: {} } },
   ];
   if (style === "bar") {
@@ -4435,6 +4623,7 @@ function buildHeaderSchema(hass, data) {
     );
   }
   return [
+    buildDetailField(hass),
     {
       type: "grid",
       name: "",
@@ -4453,23 +4642,36 @@ function buildHeaderSchema(hass, data) {
             },
           },
         },
-        { name: "code", selector: { text: {} } },
-        { name: "icon", selector: { icon: {} } },
       ],
     },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "subtitle", selector: { text: {} } },
-        { name: "subtitle_entity", selector: { entity: {} } },
-      ],
-    },
-    { name: "badge_entity", selector: { entity: {} } },
     {
       type: "expandable",
       flatten: true,
-      title: t(hass, "editor.common.section_aesthetics"),
+      title: t(hass, "editor.common.section_extra"),
+      schema: [
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "code", selector: { text: {} } },
+            { name: "icon", selector: { icon: {} } },
+          ],
+        },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "subtitle", selector: { text: {} } },
+            { name: "subtitle_entity", selector: { entity: {} } },
+          ],
+        },
+        { name: "badge_entity", selector: { entity: {} } },
+      ],
+    },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_ornaments_advanced"),
       schema: aesthetics,
     },
     {
@@ -4482,6 +4684,10 @@ function buildHeaderSchema(hass, data) {
 }
 
 class McHeaderCardEditor extends McBaseCardEditor {
+  _normalizeConfig(config) {
+    return { detall: "standard", ...config };
+  }
+
   _mountEditor() {
     if (!this.shadowRoot) return;
     this._lang = resolveLanguage(this._hass);
@@ -4532,37 +4738,44 @@ function buildTileSchema(hass, data) {
   }
 
   return [
+    buildDetailField(hass),
     { name: "entity", selector: { entity: {} } },
+    { name: "name", selector: { text: {} } },
     {
-      type: "grid",
-      name: "",
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_extra"),
       schema: [
-        { name: "name", selector: { text: {} } },
-        { name: "icon", selector: { icon: {} } },
-        { name: "code", selector: { text: {} } },
         {
-          name: "layout",
-          selector: {
-            select: {
-              mode: "dropdown",
-              options: [
-                { value: "horizontal", label: t(hass, "editor.tile.layout_horizontal") },
-                { value: "vertical", label: t(hass, "editor.tile.layout_vertical") },
-              ],
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "icon", selector: { icon: {} } },
+            { name: "code", selector: { text: {} } },
+            {
+              name: "layout",
+              selector: {
+                select: {
+                  mode: "dropdown",
+                  options: [
+                    { value: "horizontal", label: t(hass, "editor.tile.layout_horizontal") },
+                    { value: "vertical", label: t(hass, "editor.tile.layout_vertical") },
+                  ],
+                },
+              },
             },
-          },
+          ],
+        },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "secondary_entity", selector: { entity: {} } },
+            { name: "subtitle", selector: { text: {} } },
+          ],
         },
       ],
     },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "secondary_entity", selector: { entity: {} } },
-        { name: "subtitle", selector: { text: {} } },
-      ],
-    },
-    { type: "grid", name: "", schema: barFields },
     {
       type: "expandable",
       flatten: true,
@@ -4590,9 +4803,14 @@ function buildTileSchema(hass, data) {
       ],
     },
     {
+      type: "grid",
+      name: "",
+      schema: barFields,
+    },
+    {
       type: "expandable",
       flatten: true,
-      title: t(hass, "editor.common.section_aesthetics"),
+      title: t(hass, "editor.common.section_ornaments_advanced"),
       schema: [
         {
           type: "grid",
@@ -4637,7 +4855,7 @@ function buildSubButtonSchema() {
 
 class McTileCardEditor extends McBaseCardEditor {
   _normalizeConfig(config) {
-    return { sub_buttons: [], rules: [], ...config };
+    return { detall: "standard", sub_buttons: [], rules: [], ...withRuleAliases(config) };
   }
 
   _schemaKey(cfg) {
@@ -4651,6 +4869,7 @@ class McTileCardEditor extends McBaseCardEditor {
       <style>${BASE_EDITOR_CSS}</style>
       <div class="mc-ed-section">
         ${renderEditorHeading("hdr-main", t(this._hass, "editor.tile.section_main"))}
+        <div class="mc-ed-hint" id="choice-hint">${escapeHtml(t(this._hass, "editor.tile.choice_hint"))}</div>
         <div id="main-form"></div>
       </div>
       <div class="mc-ed-section" id="sub-buttons-host"></div>
@@ -4711,6 +4930,8 @@ class McTileCardEditor extends McBaseCardEditor {
   _onLanguageChanged() {
     const hdr = this.shadowRoot?.getElementById("hdr-main");
     if (hdr) hdr.textContent = t(this._hass, "editor.tile.section_main");
+    const hint = this.shadowRoot?.getElementById("choice-hint");
+    if (hint) hint.textContent = t(this._hass, "editor.tile.choice_hint");
   }
 }
 
@@ -4727,30 +4948,31 @@ function buildStatusSchema(hass, data) {
   }
 
   return [
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "title", selector: { text: {} } },
-        { name: "code", selector: { text: {} } },
-      ],
-    },
+    buildDetailField(hass),
     { name: "entity", selector: { entity: {} } },
+    { name: "label", selector: { text: {} } },
     {
-      type: "grid",
-      name: "",
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_extra"),
       schema: [
-        { name: "label", selector: { text: {} } },
-        { name: "icon", selector: { icon: {} } },
-      ],
-    },
-    { type: "grid", name: "", schema: barFields },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "status_entity", selector: { entity: {} } },
-        { name: "status_default", selector: { text: {} } },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "title", selector: { text: {} } },
+            { name: "code", selector: { text: {} } },
+            { name: "icon", selector: { icon: {} } },
+          ],
+        },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "status_entity", selector: { entity: {} } },
+            { name: "status_default", selector: { text: {} } },
+          ],
+        },
       ],
     },
     {
@@ -4795,9 +5017,14 @@ function buildStatusSchema(hass, data) {
       ],
     },
     {
+      type: "grid",
+      name: "",
+      schema: barFields,
+    },
+    {
       type: "expandable",
       flatten: true,
-      title: t(hass, "editor.common.section_aesthetics"),
+      title: t(hass, "editor.common.section_ornaments_advanced"),
       schema: [
         {
           type: "grid",
@@ -4842,7 +5069,7 @@ function buildFooterEntitySchema() {
 
 class McStatusCardEditor extends McBaseCardEditor {
   _normalizeConfig(config) {
-    return { status_rules: [], footer_entities: [], ...config };
+    return { detall: "standard", status_rules: [], footer_entities: [], ...withRuleAliases(config) };
   }
 
   _schemaKey(cfg) {
@@ -4856,6 +5083,7 @@ class McStatusCardEditor extends McBaseCardEditor {
       <style>${BASE_EDITOR_CSS}</style>
       <div class="mc-ed-section">
         ${renderEditorHeading("hdr-main", t(this._hass, "editor.status.section_main"))}
+        <div class="mc-ed-hint" id="choice-hint">${escapeHtml(t(this._hass, "editor.status.choice_hint"))}</div>
         <div id="main-form"></div>
       </div>
       <div class="mc-ed-section" id="rules-host"></div>
@@ -4915,26 +5143,36 @@ class McStatusCardEditor extends McBaseCardEditor {
   _onLanguageChanged() {
     const hdr = this.shadowRoot?.getElementById("hdr-main");
     if (hdr) hdr.textContent = t(this._hass, "editor.status.section_main");
+    const hint = this.shadowRoot?.getElementById("choice-hint");
+    if (hint) hint.textContent = t(this._hass, "editor.status.choice_hint");
   }
 }
 
 // --- editors/mc-controls-card-editor.js ---
 function buildControlsMainSchema(hass) {
   return [
+    buildDetailField(hass),
+    { name: "title", selector: { text: {} } },
     {
-      type: "grid",
-      name: "",
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_extra"),
       schema: [
-        { name: "title", selector: { text: {} } },
-        { name: "code", selector: { text: {} } },
-        { name: "columns", selector: { number: { min: 0, max: 6, mode: "box" } } },
-        { name: "compact", selector: { boolean: {} } },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "code", selector: { text: {} } },
+            { name: "columns", selector: { number: { min: 0, max: 6, mode: "box" } } },
+            { name: "compact", selector: { boolean: {} } },
+          ],
+        },
       ],
     },
     {
       type: "expandable",
       flatten: true,
-      title: t(hass, "editor.common.section_aesthetics"),
+      title: t(hass, "editor.common.section_ornaments_advanced"),
       schema: [
         {
           type: "grid",
@@ -4973,7 +5211,7 @@ function buildControlItemSchema() {
 
 class McControlsCardEditor extends McBaseCardEditor {
   _normalizeConfig(config) {
-    return { controls: [], ...config };
+    return { detall: "standard", controls: [], ...config };
   }
 
   _mountEditor() {
@@ -5074,6 +5312,7 @@ function buildPanelFormSchema(hass, data) {
   }
 
   return [
+    buildDetailField(hass),
     {
       name: "archetype",
       selector: { select: { mode: "dropdown", options: archetypeOptions } },
@@ -5082,18 +5321,6 @@ function buildPanelFormSchema(hass, data) {
       type: "grid",
       name: "",
       schema: [
-        { name: "title", selector: { text: {} } },
-        { name: "code", selector: { text: {} } },
-        { name: "subtitle", selector: { text: {} } },
-        { name: "subtitle_entity", selector: { entity: {} } },
-      ],
-    },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "status_entity", selector: { entity: {} } },
-        { name: "status_default", selector: { text: {} } },
         { name: "hero_entity", selector: { entity: {} } },
         { name: "hero_label", selector: { text: {} } },
       ],
@@ -5101,7 +5328,32 @@ function buildPanelFormSchema(hass, data) {
     {
       type: "expandable",
       flatten: true,
-      title: t(hass, "editor.common.section_aesthetics"),
+      title: t(hass, "editor.common.section_extra"),
+      schema: [
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "title", selector: { text: {} } },
+            { name: "code", selector: { text: {} } },
+            { name: "subtitle", selector: { text: {} } },
+            { name: "subtitle_entity", selector: { entity: {} } },
+          ],
+        },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "status_entity", selector: { entity: {} } },
+            { name: "status_default", selector: { text: {} } },
+          ],
+        },
+      ],
+    },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_ornaments_advanced"),
       schema: [
         {
           type: "grid",
@@ -5228,7 +5480,7 @@ function getEffectiveItems(config) {
 
 class McPanelCardEditor extends McBaseCardEditor {
   _normalizeConfig(config) {
-    return { status_rules: [], ...config };
+    return { detall: "standard", status_rules: [], ...config };
   }
 
   _mountEditor() {

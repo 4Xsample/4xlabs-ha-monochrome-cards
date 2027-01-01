@@ -5,6 +5,7 @@ import {
   McBaseCardEditor,
   McFormHost,
   buildChamferOptions,
+  buildDetailField,
   renderEditorHeading,
 } from "../core/editor-base.js";
 
@@ -14,6 +15,7 @@ function buildFrameEditorSchema(hass, data) {
     { name: "chamfer", selector: { select: { mode: "dropdown", options: buildChamferOptions(hass, true) } } },
     { name: "hatch_bands", selector: { boolean: {} } },
     { name: "hex_dump", selector: { boolean: {} } },
+    { name: "jp_glyphs", selector: { boolean: {} } },
     { name: "barcode", selector: { boolean: {} } },
     { name: "signature", selector: { boolean: {} } },
     { name: "seamless_children", selector: { boolean: {} } },
@@ -25,6 +27,7 @@ function buildFrameEditorSchema(hass, data) {
   }
 
   return [
+    buildDetailField(hass),
     {
       name: "frame_style",
       selector: {
@@ -38,19 +41,26 @@ function buildFrameEditorSchema(hass, data) {
         },
       },
     },
+    { name: "title", selector: { text: {} } },
     {
-      type: "grid",
-      name: "",
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_extra"),
       schema: [
-        { name: "title", selector: { text: {} } },
-        { name: "code", selector: { text: {} } },
-        { name: "jp_tag", selector: { text: {} } },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "code", selector: { text: {} } },
+            { name: "jp_tag", selector: { text: {} } },
+          ],
+        },
       ],
     },
     {
       type: "expandable",
       flatten: true,
-      title: t(hass, "editor.common.section_aesthetics"),
+      title: t(hass, "editor.common.section_ornaments_advanced"),
       schema: [{ type: "grid", name: "", schema: aesthetics }],
     },
   ];
@@ -66,7 +76,7 @@ export class McFrameCardEditor extends McBaseCardEditor {
   }
 
   _normalizeConfig(config) {
-    return { cards: [], ...config };
+    return { detall: "standard", cards: [], ...config };
   }
 
   set hass(hass) {

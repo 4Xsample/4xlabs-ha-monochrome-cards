@@ -1,4 +1,6 @@
 import { resolveLanguage, t } from "../core/i18n.js";
+import { withRuleAliases } from "../core/rules.js";
+import { escapeHtml } from "../core/telemetry.js";
 import {
   BASE_EDITOR_CSS,
   McBaseCardEditor,
@@ -6,6 +8,7 @@ import {
   McRepeatableList,
   buildBarStyleOptions,
   buildChamferOptions,
+  buildDetailField,
   buildRuleSchema,
   renderEditorHeading,
 } from "../core/editor-base.js";
@@ -24,37 +27,44 @@ function buildTileSchema(hass, data) {
   }
 
   return [
+    buildDetailField(hass),
     { name: "entity", selector: { entity: {} } },
+    { name: "name", selector: { text: {} } },
     {
-      type: "grid",
-      name: "",
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_extra"),
       schema: [
-        { name: "name", selector: { text: {} } },
-        { name: "icon", selector: { icon: {} } },
-        { name: "code", selector: { text: {} } },
         {
-          name: "layout",
-          selector: {
-            select: {
-              mode: "dropdown",
-              options: [
-                { value: "horizontal", label: t(hass, "editor.tile.layout_horizontal") },
-                { value: "vertical", label: t(hass, "editor.tile.layout_vertical") },
-              ],
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "icon", selector: { icon: {} } },
+            { name: "code", selector: { text: {} } },
+            {
+              name: "layout",
+              selector: {
+                select: {
+                  mode: "dropdown",
+                  options: [
+                    { value: "horizontal", label: t(hass, "editor.tile.layout_horizontal") },
+                    { value: "vertical", label: t(hass, "editor.tile.layout_vertical") },
+                  ],
+                },
+              },
             },
-          },
+          ],
+        },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "secondary_entity", selector: { entity: {} } },
+            { name: "subtitle", selector: { text: {} } },
+          ],
         },
       ],
     },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "secondary_entity", selector: { entity: {} } },
-        { name: "subtitle", selector: { text: {} } },
-      ],
-    },
-    { type: "grid", name: "", schema: barFields },
     {
       type: "expandable",
       flatten: true,
@@ -82,9 +92,14 @@ function buildTileSchema(hass, data) {
       ],
     },
     {
+      type: "grid",
+      name: "",
+      schema: barFields,
+    },
+    {
       type: "expandable",
       flatten: true,
-      title: t(hass, "editor.common.section_aesthetics"),
+      title: t(hass, "editor.common.section_ornaments_advanced"),
       schema: [
         {
           type: "grid",
@@ -129,7 +144,7 @@ function buildSubButtonSchema() {
 
 export class McTileCardEditor extends McBaseCardEditor {
   _normalizeConfig(config) {
-    return { sub_buttons: [], rules: [], ...config };
+    return { detall: "standard", sub_buttons: [], rules: [], ...withRuleAliases(config) };
   }
 
   _schemaKey(cfg) {
@@ -143,6 +158,7 @@ export class McTileCardEditor extends McBaseCardEditor {
       <style>${BASE_EDITOR_CSS}</style>
       <div class="mc-ed-section">
         ${renderEditorHeading("hdr-main", t(this._hass, "editor.tile.section_main"))}
+        <div class="mc-ed-hint" id="choice-hint">${escapeHtml(t(this._hass, "editor.tile.choice_hint"))}</div>
         <div id="main-form"></div>
       </div>
       <div class="mc-ed-section" id="sub-buttons-host"></div>
@@ -203,5 +219,7 @@ export class McTileCardEditor extends McBaseCardEditor {
   _onLanguageChanged() {
     const hdr = this.shadowRoot?.getElementById("hdr-main");
     if (hdr) hdr.textContent = t(this._hass, "editor.tile.section_main");
+    const hint = this.shadowRoot?.getElementById("choice-hint");
+    if (hint) hint.textContent = t(this._hass, "editor.tile.choice_hint");
   }
 }

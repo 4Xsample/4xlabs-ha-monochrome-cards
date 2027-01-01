@@ -1,6 +1,7 @@
 import { bindTapAndHold, executeHaAction } from "../core/actions.js";
+import { applyDetailPreset } from "../core/detail.js";
 import { t } from "../core/i18n.js";
-import { evaluateAlertCondition, readEntityDisplay, resolveGenericStatus } from "../core/rules.js";
+import { evaluateAlertCondition, readEntityDisplay, resolveGenericStatus, withRuleAliases } from "../core/rules.js";
 import { escapeHtml, getRotatingHexWindow } from "../core/telemetry.js";
 import {
   SHARED_THEME_CSS,
@@ -95,10 +96,20 @@ const STATUS_CSS = `
     background: var(--ink);
     color: var(--inv);
     padding: 3px 12px;
-    font-size: 9.5px;
+    font-size: 10px;
     font-weight: 900;
     letter-spacing: 0.14em;
     margin-bottom: 10px;
+  }
+  .st-empty {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--txt);
+    opacity: 0.75;
+    text-align: center;
+    padding: 28px 8px;
   }
   .st-focal-row {
     display: flex;
@@ -244,7 +255,7 @@ export class McStatusCard extends HTMLElement {
     if (!config || typeof config !== "object") {
       throw new Error(t(this._hass, "card.invalid_status_config"));
     }
-    this._config = {
+    this._config = applyDetailPreset("mc-status-card", config, {
       title: "SYSTEM STATUS",
       code: "STS.01",
       entity: "",
@@ -275,8 +286,8 @@ export class McStatusCard extends HTMLElement {
       signature: true,
       tap_action: { action: "more-info" },
       hold_action: { action: "none" },
-      ...config,
-    };
+      ...withRuleAliases(config),
+    });
     this._render();
   }
 
@@ -377,6 +388,7 @@ export class McStatusCard extends HTMLElement {
 
     const hasTap = c.tap_action && c.tap_action.action !== "none";
     const hasHold = c.hold_action && c.hold_action.action !== "none";
+    const isEmpty = !c.entity && !c.status_entity && !c.action_text && !footerItems.length;
 
     if (this._unbind) {
       this._unbind();
@@ -391,6 +403,7 @@ export class McStatusCard extends HTMLElement {
           <div class="st-frame">
             ${renderSteppedHeaderHtml({ title: c.title, code: c.code || "", jpTag: c.jp_glyphs ? (c.jp_tag || "") : "" })}
             ${c.hatch_bands !== false ? `<div class="mc-hatch" style="height:8px;margin-bottom:8px;"></div>` : ""}
+            ${isEmpty ? `<div class="st-empty">${escapeHtml(t(this._hass, "card.empty_entity"))}</div>` : `
 
             <div class="st-stage-outer">
               <div class="st-stage-inner ${stageInverted ? "inv" : ""}">
@@ -428,7 +441,7 @@ export class McStatusCard extends HTMLElement {
                 ${c.hex_dump !== false ? `<span data-st-hex>HEX ${tele.bytes.slice(0, 4).join(" ")} · CHK:${tele.checksum}</span>` : `<span>${escapeHtml(c.code || c.title)}</span>`}
                 ${c.signature !== false ? generateSignatureSvg(62) : `<span>${escapeHtml(c.code || "")}</span>`}
               </div>
-            ` : ""}
+            ` : ""}`}
           </div>
         </div>
       </div>

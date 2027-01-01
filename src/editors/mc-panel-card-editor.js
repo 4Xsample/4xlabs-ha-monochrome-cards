@@ -5,6 +5,7 @@ import {
   McFormHost,
   McRepeatableList,
   buildChamferOptions,
+  buildDetailField,
   buildRuleSchema,
   renderEditorHeading,
 } from "../core/editor-base.js";
@@ -58,6 +59,7 @@ function buildPanelFormSchema(hass, data) {
   }
 
   return [
+    buildDetailField(hass),
     {
       name: "archetype",
       selector: { select: { mode: "dropdown", options: archetypeOptions } },
@@ -66,18 +68,6 @@ function buildPanelFormSchema(hass, data) {
       type: "grid",
       name: "",
       schema: [
-        { name: "title", selector: { text: {} } },
-        { name: "code", selector: { text: {} } },
-        { name: "subtitle", selector: { text: {} } },
-        { name: "subtitle_entity", selector: { entity: {} } },
-      ],
-    },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "status_entity", selector: { entity: {} } },
-        { name: "status_default", selector: { text: {} } },
         { name: "hero_entity", selector: { entity: {} } },
         { name: "hero_label", selector: { text: {} } },
       ],
@@ -85,7 +75,32 @@ function buildPanelFormSchema(hass, data) {
     {
       type: "expandable",
       flatten: true,
-      title: t(hass, "editor.common.section_aesthetics"),
+      title: t(hass, "editor.common.section_extra"),
+      schema: [
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "title", selector: { text: {} } },
+            { name: "code", selector: { text: {} } },
+            { name: "subtitle", selector: { text: {} } },
+            { name: "subtitle_entity", selector: { entity: {} } },
+          ],
+        },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "status_entity", selector: { entity: {} } },
+            { name: "status_default", selector: { text: {} } },
+          ],
+        },
+      ],
+    },
+    {
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_ornaments_advanced"),
       schema: [
         {
           type: "grid",
@@ -212,7 +227,7 @@ function getEffectiveItems(config) {
 
 export class McPanelCardEditor extends McBaseCardEditor {
   _normalizeConfig(config) {
-    return { status_rules: [], ...config };
+    return { detall: "standard", status_rules: [], ...config };
   }
 
   _mountEditor() {

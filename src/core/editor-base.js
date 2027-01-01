@@ -162,6 +162,25 @@ export function buildBarStyleOptions(hass) {
   ];
 }
 
+/**
+ * Camp `detall` compartit per a tots els editors. Sempre va primer.
+ */
+export function buildDetailField(hass) {
+  return {
+    name: "detall",
+    selector: {
+      select: {
+        mode: "dropdown",
+        options: [
+          { value: "minimal", label: t(hass, "editor.common.detall_minimal") },
+          { value: "standard", label: t(hass, "editor.common.detall_standard") },
+          { value: "full", label: t(hass, "editor.common.detall_full") },
+        ],
+      },
+    },
+  };
+}
+
 export function buildRuleOperatorOptions(hass) {
   return [
     { value: "eq", label: t(hass, "editor.rules.op_eq") },

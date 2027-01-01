@@ -21,7 +21,8 @@
     "invalid_tile_config": "Cal una configuració vàlida per a mc-tile-card.",
     "invalid_status_config": "Cal una configuració vàlida per a mc-status-card.",
     "invalid_controls_config": "Cal una configuració vàlida per a mc-controls-card.",
-    "invalid_panel_config": "Cal una configuració vàlida per a mc-panel-card."
+    "invalid_panel_config": "Cal una configuració vàlida per a mc-panel-card.",
+    "empty_entity": "Sel·lecciona una entitat"
   },
   "editor": {
     "common": {
@@ -75,8 +76,14 @@
         "tap_action": "Acció toc curt",
         "hold_action": "Acció pulsació llarga",
         "show_state": "Mostrar estat",
-        "active_state": "Estat actiu personalitzat"
-      }
+        "active_state": "Estat actiu personalitzat",
+        "detall": "Nivell de detall"
+      },
+      "section_extra": "Dades i disposició",
+      "section_ornaments_advanced": "Ornaments (avançat)",
+      "detall_minimal": "Mínim (només llegibilitat)",
+      "detall_standard": "Estàndard (per defecte)",
+      "detall_full": "Complet (tots els ornaments)"
     },
     "rules": {
       "section_title": "Regles visuals d'estat",
@@ -135,7 +142,8 @@
       "layout_horizontal": "Horitzontal (compacte)",
       "layout_vertical": "Vertical (valor gran)",
       "fields": {
-        "layout": "Disposició"
+        "layout": "Disposició",
+        "name": "Etiqueta"
       },
       "sub_fields": {
         "entity": "Entitat",
@@ -144,7 +152,8 @@
         "show_state": "Mostrar valor d'estat",
         "active_state": "Estat actiu personalitzat",
         "tap_action": "Acció al tocar"
-      }
+      },
+      "choice_hint": "Per a un estat amb icona i disposició compacta, usa Tile. Per a una mesura amb barra i alertes, usa Status."
     },
     "status": {
       "section_main": "Estat focal i progrés",
@@ -159,7 +168,8 @@
         "action_header": "Capçalera caixa d'acció",
         "action_text": "Text del botó d'acció (buit per amagar)",
         "action_tap_action": "Acció en prémer el botó"
-      }
+      },
+      "choice_hint": "Per a una mesura amb barra i alertes, usa Status. Per a un estat amb icona i disposició compacta, usa Tile."
     },
     "controls": {
       "section_main": "Disposició de la botonera",

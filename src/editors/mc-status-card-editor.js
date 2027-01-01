@@ -1,10 +1,13 @@
 import { resolveLanguage, t } from "../core/i18n.js";
+import { withRuleAliases } from "../core/rules.js";
+import { escapeHtml } from "../core/telemetry.js";
 import {
   BASE_EDITOR_CSS,
   McBaseCardEditor,
   McFormHost,
   McRepeatableList,
   buildBarStyleOptions,
+  buildDetailField,
   buildRuleSchema,
   renderEditorHeading,
 } from "../core/editor-base.js";
@@ -21,30 +24,31 @@ function buildStatusSchema(hass, data) {
   }
 
   return [
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "title", selector: { text: {} } },
-        { name: "code", selector: { text: {} } },
-      ],
-    },
+    buildDetailField(hass),
     { name: "entity", selector: { entity: {} } },
+    { name: "label", selector: { text: {} } },
     {
-      type: "grid",
-      name: "",
+      type: "expandable",
+      flatten: true,
+      title: t(hass, "editor.common.section_extra"),
       schema: [
-        { name: "label", selector: { text: {} } },
-        { name: "icon", selector: { icon: {} } },
-      ],
-    },
-    { type: "grid", name: "", schema: barFields },
-    {
-      type: "grid",
-      name: "",
-      schema: [
-        { name: "status_entity", selector: { entity: {} } },
-        { name: "status_default", selector: { text: {} } },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "title", selector: { text: {} } },
+            { name: "code", selector: { text: {} } },
+            { name: "icon", selector: { icon: {} } },
+          ],
+        },
+        {
+          type: "grid",
+          name: "",
+          schema: [
+            { name: "status_entity", selector: { entity: {} } },
+            { name: "status_default", selector: { text: {} } },
+          ],
+        },
       ],
     },
     {
@@ -89,9 +93,14 @@ function buildStatusSchema(hass, data) {
       ],
     },
     {
+      type: "grid",
+      name: "",
+      schema: barFields,
+    },
+    {
       type: "expandable",
       flatten: true,
-      title: t(hass, "editor.common.section_aesthetics"),
+      title: t(hass, "editor.common.section_ornaments_advanced"),
       schema: [
         {
           type: "grid",
@@ -136,7 +145,7 @@ function buildFooterEntitySchema() {
 
 export class McStatusCardEditor extends McBaseCardEditor {
   _normalizeConfig(config) {
-    return { status_rules: [], footer_entities: [], ...config };
+    return { detall: "standard", status_rules: [], footer_entities: [], ...withRuleAliases(config) };
   }
 
   _schemaKey(cfg) {
@@ -150,6 +159,7 @@ export class McStatusCardEditor extends McBaseCardEditor {
       <style>${BASE_EDITOR_CSS}</style>
       <div class="mc-ed-section">
         ${renderEditorHeading("hdr-main", t(this._hass, "editor.status.section_main"))}
+        <div class="mc-ed-hint" id="choice-hint">${escapeHtml(t(this._hass, "editor.status.choice_hint"))}</div>
         <div id="main-form"></div>
       </div>
       <div class="mc-ed-section" id="rules-host"></div>
@@ -209,5 +219,7 @@ export class McStatusCardEditor extends McBaseCardEditor {
   _onLanguageChanged() {
     const hdr = this.shadowRoot?.getElementById("hdr-main");
     if (hdr) hdr.textContent = t(this._hass, "editor.status.section_main");
+    const hint = this.shadowRoot?.getElementById("choice-hint");
+    if (hint) hint.textContent = t(this._hass, "editor.status.choice_hint");
   }
 }

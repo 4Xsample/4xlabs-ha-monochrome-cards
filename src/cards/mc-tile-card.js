@@ -1,6 +1,7 @@
 import { bindTapAndHold, executeHaAction } from "../core/actions.js";
+import { applyDetailPreset } from "../core/detail.js";
 import { t } from "../core/i18n.js";
-import { evaluateAlertCondition, evaluateRules, readEntityDisplay } from "../core/rules.js";
+import { evaluateAlertCondition, evaluateRules, readEntityDisplay, withRuleAliases } from "../core/rules.js";
 import { escapeHtml } from "../core/telemetry.js";
 import {
   SHARED_THEME_CSS,
@@ -97,7 +98,7 @@ const TILE_CSS = `
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--dim);
+    color: var(--txt);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -114,12 +115,23 @@ const TILE_CSS = `
     font-size: 24px;
   }
   .tl-sub {
-    font-size: 9px;
-    color: var(--dim);
+    font-size: 10px;
+    color: var(--txt);
+    opacity: 0.82;
     letter-spacing: 0.06em;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .tl-empty {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--txt);
+    opacity: 0.75;
+    text-align: center;
+    padding: 8px 0;
   }
   .tl-bar {
     height: 5px;
@@ -148,7 +160,7 @@ const TILE_CSS = `
     background: var(--paper);
     color: var(--txt);
     font-family: var(--mono);
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.06em;
     padding: 3px 7px;
@@ -213,7 +225,7 @@ export class McTileCard extends HTMLElement {
     if (!config || typeof config !== "object") {
       throw new Error(t(this._hass, "card.invalid_tile_config"));
     }
-    this._config = {
+    const merged = {
       entity: "",
       name: "",
       code: "",
@@ -240,8 +252,9 @@ export class McTileCard extends HTMLElement {
       rules: [],
       tap_action: { action: "more-info" },
       hold_action: { action: "none" },
-      ...config,
+      ...withRuleAliases(config),
     };
+    this._config = applyDetailPreset("mc-tile-card", config, merged);
     this._render();
   }
 
@@ -286,7 +299,8 @@ export class McTileCard extends HTMLElement {
     const displayValue = ruleRes.matched && ruleRes.label ? ruleRes.label : main.formatted;
     const secInfo = c.secondary_entity ? readEntityDisplay(this._hass, c.secondary_entity) : null;
     const subParts = [c.subtitle, ruleRes.subtext, secInfo?.isAvailable ? secInfo.formatted : ""].filter(Boolean);
-    const kicker = [c.code, ruleRes.jp || c.jp_tag].filter(Boolean).join(" // ");
+    const jpOn = c.jp_glyphs !== false;
+    const kicker = [c.code, jpOn ? (ruleRes.jp || c.jp_tag) : ""].filter(Boolean).join(" // ");
 
     const min = Number.isFinite(Number(c.min)) ? Number(c.min) : 0;
     const max = Number.isFinite(Number(c.max)) ? Number(c.max) : 100;
@@ -317,6 +331,7 @@ export class McTileCard extends HTMLElement {
     const iconHtml = c.icon ? `<span class="tl-icon">${renderIconHtml(c.icon, 18)}</span>` : "";
     const hasTap = c.tap_action && c.tap_action.action !== "none";
     const hasHold = c.hold_action && c.hold_action.action !== "none";
+    const isEmpty = !c.entity && !c.secondary_entity && !subButtons.length;
 
     if (this._unbind) {
       this._unbind();
@@ -327,6 +342,7 @@ export class McTileCard extends HTMLElement {
       <style>${TILE_CSS}</style>
       <div class="mc-shell ${!hasTap && !hasHold ? "no-pointer" : ""}" style="clip-path:${ch.outer};padding:${ch.borderWidth};">
         <div class="mc-inner tl-inner ${isInverted ? "inv" : ""}" style="clip-path:${ch.inner};">
+          ${isEmpty ? `<div class="tl-empty">${escapeHtml(t(this._hass, "card.empty_entity"))}</div>` : `
           ${c.hatch_band ? `<div class="mc-hatch" style="height:5px;"></div>` : ""}
           ${kicker ? `<div class="tl-top"><span class="tl-kicker">${escapeHtml(kicker)}</span></div>` : ""}
           <div class="tl-row ${c.layout === "vertical" ? "vertical" : ""}">
@@ -340,7 +356,7 @@ export class McTileCard extends HTMLElement {
             <div class="tl-val">${escapeHtml(displayValue)}</div>
           </div>
           ${barHtml}
-          ${subHtml}
+          ${subHtml}`}
         </div>
       </div>
     `;
