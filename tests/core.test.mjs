@@ -372,3 +372,47 @@ test("McFormHost updates data in-place without recreating ha-form element (prese
     globalThis.document = prevDocument;
   }
 });
+
+test("detall presets only touch ornaments and stay backward compatible", async () => {
+  const { applyDetailPreset } = await import("../src/core/detail.js");
+  const { withRuleAliases } = await import("../src/core/rules.js");
+
+  // Sense detall: res no canvia (comportament d'abans)
+  const base = { hex_dump: true, hatch_bands: true, chamfer: "asym" };
+  const untouched = applyDetailPreset("mc-status-card", { entity: "sensor.x" }, { ...base });
+  assert.deepEqual(untouched, base);
+
+  // standard: idèntic al comportament actual
+  const standard = applyDetailPreset("mc-status-card", { detall: "standard" }, { ...base });
+  assert.deepEqual(standard, base);
+
+  // minimal: apaga els ornaments de la targeta i posa xamflà recte
+  const minimal = applyDetailPreset("mc-status-card", { detall: "minimal" }, { ...base });
+  assert.equal(minimal.hex_dump, false);
+  assert.equal(minimal.hatch_bands, false);
+  assert.equal(minimal.signature, false);
+
+  // Un toggle explícit fa d'override del preset
+  const override = applyDetailPreset("mc-status-card", { detall: "minimal", hex_dump: true }, { ...base });
+  assert.equal(override.hex_dump, true);
+  assert.equal(override.hatch_bands, false);
+
+  // El mapa per targeta impedeix tocar claus que la targeta no té
+  const tileMin = applyDetailPreset("mc-tile-card", { detall: "minimal" }, { chamfer: "asym", hatch_band: false });
+  assert.equal(tileMin.chamfer, "rect");
+  assert.equal(tileMin.hex_dump, undefined);
+  assert.equal(tileMin.datamatrix, undefined);
+
+  // full: encén tots els ornaments que la targeta accepta
+  const full = applyDetailPreset("mc-frame-card", { detall: "full" }, { barcode: false, signature: false });
+  assert.equal(full.barcode, true);
+  assert.equal(full.signature, true);
+  assert.equal(full.registration_marks, true);
+  assert.equal(full.chamfer, undefined);
+
+  // Àlies rules / status_rules acceptades en tots dos sentits
+  const r = [{ op: "gt", value: "10", label: "ALT" }];
+  assert.deepEqual(withRuleAliases({ rules: r }).status_rules, r);
+  assert.deepEqual(withRuleAliases({ status_rules: r }).rules, r);
+  assert.deepEqual(withRuleAliases({ rules: r, status_rules: r }).rules, r);
+});

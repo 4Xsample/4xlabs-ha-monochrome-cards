@@ -51,6 +51,19 @@ export function readEntityDisplay(hass, entityId, options = {}) {
   };
 }
 
+/**
+ * Accepta les dues claus històriques de regles visuals: `rules` (tile i panel)
+ * i `status_rules` (status i panel). Retorna una còpia amb les dues claus
+ * sincronitzades quan només n'hi ha una.
+ */
+export function withRuleAliases(config) {
+  if (!config || typeof config !== "object") return config;
+  const out = { ...config };
+  if (Array.isArray(out.rules) && out.status_rules === undefined) out.status_rules = out.rules;
+  if (Array.isArray(out.status_rules) && out.rules === undefined) out.rules = out.status_rules;
+  return out;
+}
+
 export function evaluateRule(hass, rule, fallbackEntityId = null) {
   if (!rule || typeof rule !== "object") return false;
   const entityId = rule.entity || fallbackEntityId;

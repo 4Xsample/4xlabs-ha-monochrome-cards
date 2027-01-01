@@ -13,6 +13,7 @@ const MODULES = [
   "core/i18n.js",
   "core/telemetry.js",
   "core/rules.js",
+  "core/detail.js",
   "core/graphics.js",
   "core/actions.js",
   "core/editor-base.js",
