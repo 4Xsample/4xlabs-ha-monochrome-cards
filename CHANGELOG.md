@@ -3,7 +3,7 @@
 Tots els canvis rellevants del paquet **4Xlabs Monochrome Cyberpunk Cards** es documenten en aquest fitxer.
 El workflow de GitHub Actions extreu automàticament la secció de cada etiqueta `v*` com a release notes per a GitHub i HACS.
 
-## [Unreleased]
+## [v0.3.0-rc.1] - 2027-01-01
 
 ### Afegit
 - Camp `detall` (`minimal` / `standard` / `full`) com a primer camp de l'editor de totes les targetes: governa només els ornaments (bytes hex, bandes diagonals, micro-glifs, signatura, xamflà, DataMatrix, codi de barres i marques de registre) amb un mapa únic per targeta (`src/core/detail.js`). Si `detall` no hi és, el comportament és l'actual.
