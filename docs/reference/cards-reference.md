@@ -2,7 +2,7 @@
 
 Data de verificació: **26 de desembre de 2026**.
 
-**Índex:** [Tokens CSS compatibilitzats](#tokens-css-compatibilitzats) · [Motor de regles visuals](#motor-de-regles-visuals) · [`custom:mc-frame-card`](#custommc-frame-card) · [`custom:mc-header-card`](#custommc-header-card) · [`custom:mc-tile-card`](#custommc-tile-card) · [`custom:mc-status-card`](#custommc-status-card) · [`custom:mc-controls-card`](#custommc-controls-card) · [`custom:mc-panel-card`](#custommc-panel-card) · [Accions i Sections](#accions-i-sections)
+**Índex:** [Tokens CSS compatibilitzats](#tokens-css-compatibilitzats) · [Nivell de detall](#nivell-de-detall-detall) · [Motor de regles visuals](#motor-de-regles-visuals) · [`custom:mc-frame-card`](#custommc-frame-card) · [`custom:mc-header-card`](#custommc-header-card) · [`custom:mc-tile-card`](#custommc-tile-card) · [`custom:mc-status-card`](#custommc-status-card) · [`custom:mc-controls-card`](#custommc-controls-card) · [`custom:mc-panel-card`](#custommc-panel-card) · [Accions i Sections](#accions-i-sections)
 
 ## Tokens CSS compatibilitzats
 
@@ -16,6 +16,12 @@ Totes sis targetes hereten els colors del tema actiu de Home Assistant amb la pr
 | `--rule` | `--mc-rule` | `color-mix(in srgb, var(--ink) 45%, transparent)` |
 | `--ghost` | `--mc-ghost` | `color-mix(in srgb, var(--ink) 24%, transparent)` |
 | `--faint` | `--mc-faint` | `color-mix(in srgb, var(--ink) 10%, transparent)` |
+
+## Nivell de detall (`detall`)
+
+Totes sis targetes accepten `detall: minimal | standard | full`. Governa només els ornaments (bytes hex, `hatch_band`/`hatch_bands`, `jp_glyphs`, `signature`, `chamfer`, `datamatrix`, `barcode` i `registration_marks`); la retícula, els tokens de color, la tipografia, la jerarquia títol/valor/estat i la regla de traç sempre queden visibles. Si `detall` no apareix a la configuració, la targeta es comporta exactament com abans. Els booleans individuals escrits a la configuració fan d'override sobre el preset.
+
+Per triar entre targetes, consulta [Quina targeta trio per a què](tria-de-targeta.md).
 
 ## Motor de regles visuals
 

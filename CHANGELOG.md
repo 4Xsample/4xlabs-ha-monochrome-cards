@@ -6,6 +6,17 @@ El workflow de GitHub Actions extreu automàticament la secció de cada etiqueta
 ## [Unreleased]
 
 ### Afegit
+- Camp `detall` (`minimal` / `standard` / `full`) com a primer camp de l'editor de totes les targetes: governa només els ornaments (bytes hex, bandes diagonals, micro-glifs, signatura, xamflà, DataMatrix, codi de barres i marques de registre) amb un mapa únic per targeta (`src/core/detail.js`). Si `detall` no hi és, el comportament és l'actual.
+- Guia `docs/reference/tria-de-targeta.md` («Quina targeta trio per a què») amb una frase d'orientació als editors de Tile i Status.
+- Estat buit «Sel·lecciona una entitat» a les targetes acabat d'afegir (Tile, Status i Panel).
+- Proves del motor de detall i dels àlies de regles.
+
+### Canviat
+- Els editors mostren a dalt només l'essencial (entitat, etiqueta, detall i barra) i pleguen la resta en seccions. Els interruptors d'ornaments queden plegats a *Ornaments (avançat)* i fan d'override sobre `detall`.
+- `tap_action` per defecte `more-info` quan hi ha entitat principal (Panel inclòs).
+- Llegibilitat mínima de 10px als textos de contingut; `--dim` queda reservat per a metadades.
+- Acceptades les dues claus de regles visuals (`rules` i `status_rules`) a totes les targetes i editors.
+
 - Família ampliada a **6 targetes especialitzades** dins el mateix bundle HACS:
   - `custom:mc-status-card`: targeta d'estat focal i alerta amb capçalera esglaonada a 45°, barra de progrés integrada, motor de regles visuals multi-entitat, caixa d'acció clicable real i peu de metadades.
   - `custom:mc-tile-card`: targeta compacta d'1 entitat amb barra tèrmica opcional, sub-botons interactius i inversió en negatiu.
