@@ -19,7 +19,7 @@ Totes sis targetes es compilen en un únic mòdul ES sense dependències externe
 
 ## Estat del projecte
 
-- **Maduresa:** projecte mantingut i verificat localment.
+- **Maduresa:** projecte mantingut i verificat localment. Hi ha una beta oberta a la branca `beta/detall-usabilitat` (MR !1 cap a `main`) amb el nivell de detall `detall`, l'editor reorganitzat i el paquet d'usabilitat, pendent de validació.
 - **Versió de release actual:** `0.2.0` (canvis nous de la família de 6 targetes integrats a `main`, pendents de nova etiqueta de release).
 - **Funciona:** totes 6 targetes i 6 editors visuals in-place, motor de regles visuals multi-entitat, `getGridOptions()`, internacionalització automàtica (`ca` i `en`, amb reserva en anglès), codi de barres Code 128B adaptatiu, visors hex rotatius, 14 proves unitàries, validador d’integritat i previsualitzacions renderitzades amb Chromium.
 
@@ -40,10 +40,11 @@ Per instal·lar a Home Assistant via HACS (Plugin) o manualment amb `/local/4xla
 1. [Guia d’instal·lació i configuració](docs/guides/install.md) — instal·lació via HACS, instal·lació manual i ús de l’editor visual.
 2. [Guia de traduccions i creació d’idiomes](docs/guides/translations.md) — plantilla JSON, descripció de tots els camps i consells per afegir idiomes nous.
 3. [Referència de targetes i opcions](docs/reference/cards-reference.md) — paràmetres, regles visuals, tokens `--mc-*` i exemples YAML de les 6 targetes.
-4. [Decisions de disseny](docs/decision-log.md) — separació respecte al tema, família de targetes especialitzades, editors in-place i motor de regles.
-5. [Registre de canvis](CHANGELOG.md) — històric de versions i notes de llançament usades per GitHub Releases i HACS.
-6. [Fonts i referències](docs/SOURCES.md) — identitat visual 4Xlabs, API de Lovelace Custom Cards i HACS.
-7. [Context de treball](docs/PROJECT_CONTEXT.md) — estat actual i següents passos.
+4. [Quina targeta trio per a què](docs/reference/tria-de-targeta.md) — guia curta per triar targeta segons el cas i nivell de detall `detall`.
+5. [Decisions de disseny](docs/decision-log.md) — separació respecte al tema, família de targetes especialitzades, editors in-place, motor de regles i nivell de detall.
+6. [Registre de canvis](CHANGELOG.md) — històric de versions i notes de llançament usades per GitHub Releases i HACS.
+7. [Fonts i referències](docs/SOURCES.md) — identitat visual 4Xlabs, API de Lovelace Custom Cards i HACS.
+8. [Context de treball](docs/PROJECT_CONTEXT.md) — estat actual i següents passos.
 
 ## Estructura del repositori
 
@@ -77,7 +78,9 @@ Per instal·lar a Home Assistant via HACS (Plugin) o manualment amb `/local/4xla
     ├── guides/
     │   ├── install.md
     │   └── translations.md
-    ├── reference/cards-reference.md
+    ├── reference/
+    │   ├── cards-reference.md
+    │   └── tria-de-targeta.md
     └── screenshots/
 ```
 

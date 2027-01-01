@@ -1,6 +1,7 @@
 # Quina targeta trio per a què
 
-Guia curta per triar entre les targetes de la família Monochrome Cyberpunk.
+Guia ràpida per triar la targeta adequada segons el cas d'ús, entre les sis de la família Monochrome Cyberpunk (`mc-frame-card`, `mc-header-card`, `mc-tile-card`, `mc-status-card`, `mc-controls-card` i `mc-panel-card`), i per entendre el nivell de detall `detall`.
+Estat: **beta** (`beta/detall-usabilitat`, MR !1).
 Data de verificació: **1 de gener de 2027**.
 
 | Si vols… | Tria | Per què |
